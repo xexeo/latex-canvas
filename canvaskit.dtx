@@ -13,7 +13,7 @@
 %
 %\iffalse
 %<package>\NeedsTeXFormat{LaTeX2e}[2020/10/01]
-%<package>\ProvidesPackage{canvas}[2026/12/02 v1.0.0 Planning canvases drawn with TikZ]
+%<package>\ProvidesPackage{canvaskit}[2026/12/02 v1.0.0 Planning canvases drawn with TikZ]
 %<*driver>
 \documentclass[a4paper]{ltxdoc}
 \usepackage{iftex}
@@ -24,7 +24,7 @@
 \usepackage{array,longtable,booktabs}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
-\usepackage{canvas}
+\usepackage{canvaskit}
 \usepackage[hidelinks]{hyperref}
 \EnableCrossrefs
 \CodelineIndex
@@ -58,16 +58,16 @@
   kgsrc/.style={kg,dashed,fill=white,draw=black!55,text width=27mm},
   kgedge/.style={-{Stealth[length=2mm]},draw=black!60},
   kglab/.style={font=\sffamily\tiny,fill=white,inner sep=1pt,text=black!75}}
-\title{The \textsf{canvas} package\\[.3em]
+\title{The \textsf{canvaskit} package\\[.3em]
   \large Planning canvases drawn with Ti\emph{k}Z\\
   User Manual and Documented Implementation}
 \author{Geraldo Xexéo}
 \date{Version \fileversion, \filedate}
-\GetFileInfo{canvas.sty}
+\GetFileInfo{canvaskit.sty}
 \makeindex
 \MakeShortVerb{\|}
 \begin{document}
-\DocInput{canvas.dtx}
+\DocInput{canvaskit.dtx}
 \clearpage
 \part{References and indexes}\label{part:reference}
 \begin{thebibliography}{99}\small
@@ -192,7 +192,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % \maketitle
 %
 % \begin{abstract}
-% \textsf{canvas} draws planning canvases (the Business Model Canvas, the
+% \textsf{canvaskit} draws planning canvases (the Business Model Canvas, the
 % Lean Canvas, the Software Project Canvas and others) with Ti\emph{k}Z, one
 % canvas per page, from cards written in the \LaTeX\ source.  Region labels
 % and guide questions exist in English and Portuguese; text that does not
@@ -571,7 +571,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % \begin{verbatim}
 % \documentclass{article}
 % \usepackage[a4paper,landscape,margin=10mm]{geometry}
-% \usepackage{canvas}
+% \usepackage{canvaskit}
 % \pagestyle{empty}
 % \begin{document}
 % \begin{bmc}[title=City bike sharing,author=Team A,date=2026-12-02]
@@ -597,8 +597,8 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 %
 % The package requires \textsf{tikz} (and so \textsf{xcolor} and
 % \textsf{pgfkeys}) and \textsf{graphicx}, and works with pdf\LaTeX,
-% Lua\LaTeX\ and Xe\LaTeX.  It is generated from |canvas.dtx| by
-% |tex canvas.ins|.
+% Lua\LaTeX\ and Xe\LaTeX.  It is generated from |canvaskit.dtx| by
+% |tex canvaskit.ins|.
 %
 % \section{Environments and cards}
 %
@@ -678,13 +678,13 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 %
 % \section{Options}\label{sec:options}
 %
-% Options are keys given to the environment, to |\canvasset| (for all
+% Options are keys given to the environment, to |\canvaskitset| (for all
 % following canvases) or to |\usepackage| (for the whole document).
 % Table~\ref{tab:options} lists them.
 %
-% \DescribeMacro{\canvasset}
-% |\canvasset|\marg{keys} sets keys for the canvases that follow, in the
-% current group.  Explicit keys of an environment win over |\canvasset|,
+% \DescribeMacro{\canvaskitset}
+% |\canvaskitset|\marg{keys} sets keys for the canvases that follow, in the
+% current group.  Explicit keys of an environment win over |\canvaskitset|,
 % which wins over the options of the canvas type.
 %
 % \begin{longtable}{@{}L{22mm}L{36mm}L{18mm}L{67mm}@{}}
@@ -1242,7 +1242,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 \RequirePackage{tikz}
 \RequirePackage{graphicx}
 \def\cnv@version{1.0.0}
-\newcommand*\canvasversion{\cnv@version}
+\newcommand*\canvaskitversion{\cnv@version}
 %    \end{macrocode}
 %
 % \section{Utilities}
@@ -1335,7 +1335,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % Every option of Table~\ref{tab:options} is a key of the family
 % |/canvas|.  Boolean keys use |.is if| and default to |true|.
 %    \begin{macrocode}
-\pgfkeys{/canvas/.is family,/canvas/.cd,
+\pgfkeys{/canvaskit/.is family,/canvaskit/.cd,
   lang/.store in=\cnv@lang,
   language/.style={lang=#1},
   en/.style={lang=en},english/.style={lang=en},
@@ -1364,10 +1364,10 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   order/.is if=cnv@order,    order/.default=true,
   border/.is if=cnv@border,  border/.default=true,
   hints/.is if=cnv@hints,    hints/.default=true,
-  .unknown/.code={\PackageError{canvas}%
+  .unknown/.code={\PackageError{canvaskit}%
     {Unknown option `\pgfkeyscurrentname'}%
     {See the table of options in the canvas manual.}}}
-\def\cnv@setkeys#1{\pgfkeys{/canvas/.cd,#1}}
+\def\cnv@setkeys#1{\pgfkeys{/canvaskit/.cd,#1}}
 \def\cnv@setkeyscs#1{%
   \edef\cnv@tmp{\unexpanded\expandafter\expandafter\expandafter
     {\csname#1\endcsname}}%
@@ -1380,10 +1380,10 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 \def\cnv@userkeys{}
 %    \end{macrocode}
 %
-% \begin{macro}{\canvasset}
+% \begin{macro}{\canvaskitset}
 % Global settings are validated at once and stored for later canvases.
 %    \begin{macrocode}
-\newcommand\canvasset[1]{%
+\newcommand\canvaskitset[1]{%
   \begingroup\cnv@setkeys{#1}\endgroup
   \edef\cnv@userkeys{\unexpanded\expandafter{\cnv@userkeys},%
     \unexpanded{#1}}}
@@ -1476,10 +1476,10 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 %
 % \begin{macro}{\DeclareCanvasType}
 % A type starts with no regions and no variants.  Its keys are in the
-% family |/canvas/type|.
+% family |/canvaskit/type|.
 %    \begin{macrocode}
 \def\cnv@types{}
-\pgfkeys{/canvas/type/.is family,/canvas/type/.cd,
+\pgfkeys{/canvaskit/type/.is family,/canvaskit/type/.cd,
   name en/.code=\cnv@csgdef{cnv@X@\cnv@curtype @name@en}{#1},
   name pt/.code=\cnv@csgdef{cnv@X@\cnv@curtype @name@pt}{#1},
   name/.style={name en=#1,name pt=#1},
@@ -1489,12 +1489,12 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   parent/.code=\cnv@csxdef{cnv@T@\cnv@curtype @parent}{#1},
   environment/.code={\edef\cnv@tmp{\noexpand\DeclareCanvasEnvironment
     {#1}{\cnv@curtype}}\cnv@tmp},
-  .unknown/.code={\PackageError{canvas}%
+  .unknown/.code={\PackageError{canvaskit}%
     {Unknown canvas type key `\pgfkeyscurrentname'}{}}}
 \NewDocumentCommand\DeclareCanvasType{mm}{%
   \edef\cnv@curtype{#1}%
   \cnv@ifcs{cnv@T@#1@regions}%
-    {\PackageWarning{canvas}{Canvas type `#1' redeclared}}%
+    {\PackageWarning{canvaskit}{Canvas type `#1' redeclared}}%
     {\cnv@listadd{cnv@types}{#1}}%
   \cnv@csgdef{cnv@T@#1@regions}{}%
   \cnv@csgdef{cnv@T@#1@variants}{}%
@@ -1503,7 +1503,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   \cnv@csgdef{cnv@T@#1@variant}{}%
   \cnv@csgdef{cnv@T@#1@parent}{}%
   \cnv@csgdef{cnv@X@#1@name@en}{#1}%
-  \pgfkeys{/canvas/type/.cd,#2}}
+  \pgfkeys{/canvaskit/type/.cd,#2}}
 %    \end{macrocode}
 % \end{macro}
 %
@@ -1513,21 +1513,21 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % A region is an identifier, a label in each language and optional keys.
 % The identifier is also its own alias.
 %    \begin{macrocode}
-\pgfkeys{/canvas/decl/.is family,/canvas/decl/.cd,
+\pgfkeys{/canvaskit/decl/.is family,/canvaskit/decl/.cd,
   alias/.code=\DeclareCanvasAlias{\cnv@curtype}{\cnv@curregion}{#1},
   order/.code=\DeclareCanvasOrder{\cnv@curtype}{\cnv@curregion}{#1},
   guide en/.code=\cnv@csgdef{cnv@G@\cnv@curtype @\cnv@curregion @en}{#1},
   guide pt/.code=\cnv@csgdef{cnv@G@\cnv@curtype @\cnv@curregion @pt}{#1},
   hint en/.code=\cnv@csgdef{cnv@X@\cnv@curtype @\cnv@curregion -hint@en}{#1},
   hint pt/.code=\cnv@csgdef{cnv@X@\cnv@curtype @\cnv@curregion -hint@pt}{#1},
-  .unknown/.code={\PackageError{canvas}%
+  .unknown/.code={\PackageError{canvaskit}%
     {Unknown region key `\pgfkeyscurrentname'}{}}}
 \NewDocumentCommand\DeclareCanvasRegion{O{}mmmm}{%
   \cnv@listaddnew{cnv@T@#2@regions}{#3}%
   \DeclareCanvasText{#2}{#3}{#4}{#5}%
   \DeclareCanvasAlias{#2}{#3}{#3}%
   \edef\cnv@curtype{#2}\edef\cnv@curregion{#3}%
-  \pgfkeys{/canvas/decl/.cd,#1}}
+  \pgfkeys{/canvaskit/decl/.cd,#1}}
 %    \end{macrocode}
 % \end{macro}
 %
@@ -1557,7 +1557,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   \cnv@ifcs{cnv@A@\cnv@type @\cnv@key}%
     {\edef\cnv@rid{\csname cnv@A@\cnv@type @\cnv@key\endcsname}}%
     {\let\cnv@rid\@empty
-     \PackageError{canvas}%
+     \PackageError{canvaskit}%
        {Unknown region `\cnv@key' in canvas `\cnv@type'}%
        {Known regions: \csname cnv@T@\cnv@type @regions\endcsname.}}}
 %    \end{macrocode}
@@ -1603,7 +1603,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
     \edef\cnv@thevariant
       {\csname cnv@VA@\cnv@basetype @\cnv@thevariant\endcsname}}{}%
   \cnv@ifcs{cnv@V@\cnv@basetype @\cnv@thevariant @layout}{}{%
-    \PackageError{canvas}%
+    \PackageError{canvaskit}%
       {Unknown variant `\cnv@thevariant' of canvas `\cnv@basetype'}%
       {Known variants: \csname cnv@T@\cnv@basetype @variants\endcsname.}%
     \edef\cnv@thevariant{\csname cnv@T@\cnv@basetype @variant\endcsname}}%
@@ -1704,7 +1704,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 \NewDocumentCommand\DeclareCanvasEnvironment{mm}{%
   \@ifundefined{#1}%
     {\NewDocumentEnvironment{#1}{O{}}{\cnv@begin{#2}{##1}}{\cnv@end}}%
-    {\PackageWarning{canvas}{Environment `#1' already exists;
+    {\PackageWarning{canvaskit}{Environment `#1' already exists;
        use \string\begin{canvas}{#2} instead}}}
 \NewDocumentEnvironment{canvas}{O{}mO{}}{\cnv@begin{#2}{#1,#3}}{\cnv@end}
 %    \end{macrocode}
@@ -1724,7 +1724,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   \cnv@setkeys{#2}}
 \def\cnv@begin#1#2{%
   \cnv@ifcs{cnv@T@#1@regions}{\edef\cnv@basetype{#1}}{%
-    \PackageError{canvas}{Unknown canvas type `#1'}%
+    \PackageError{canvaskit}{Unknown canvas type `#1'}%
       {Known types: \cnv@types. Using `bmc'.}%
     \def\cnv@basetype{bmc}}%
   \let\cnv@type\cnv@basetype
@@ -1734,7 +1734,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   \cnv@setkeyscs{cnv@V@\cnv@basetype @\cnv@thevariant @keys}%
   \cnv@setkeys{#2}%
   \cnv@ifcs{cnv@card@\cnv@style}{}{%
-    \PackageError{canvas}{Unknown card style `\cnv@style'}%
+    \PackageError{canvaskit}{Unknown card style `\cnv@style'}%
       {Use list, plain or notes.}%
     \def\cnv@style{list}}%
   \cnv@resolvelang
@@ -1745,7 +1745,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 \def\cnv@end{%
   \egroup
   \ifdim\dimexpr\ht\cnv@junkbox+\dp\cnv@junkbox\relax>\z@
-    \PackageWarning{canvas}%
+    \PackageWarning{canvaskit}%
       {Material outside \string\card\space ignored in canvas `\cnv@type'}%
   \fi
   \cnv@render
@@ -1790,7 +1790,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   \@for\cnv@i:=\cnv@tmp\do{%
     \expandafter\ifx\csname cnv@c@\cnv@i\endcsname\@empty\else
       \expandafter\ifx\csname cnv@d@\cnv@i\endcsname\relax
-        \PackageWarning{canvas}{Region `\cnv@i' has cards, but variant
+        \PackageWarning{canvaskit}{Region `\cnv@i' has cards, but variant
           `\cnv@thevariant' of canvas `\cnv@type' does not draw it}%
       \fi
     \fi}}
@@ -1810,7 +1810,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
         {\cnv@onecard{#1}{#3}}%
     \fi
   \else
-    \PackageError{canvas}{\string\canvascard\space outside a canvas}{}%
+    \PackageError{canvaskit}{\string\canvascard\space outside a canvas}{}%
   \fi}
 \NewDocumentCommand\canvascard{}{\cnv@card}
 %    \end{macrocode}
@@ -1930,7 +1930,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   \else
     \expandafter\@secondoftwo
   \fi}
-\def\CanvasRegionStyle#1{\pgfkeys{/canvas/region/every region/.style={#1}}}
+\def\CanvasRegionStyle#1{\pgfkeys{/canvaskit/region/every region/.style={#1}}}
 %    \end{macrocode}
 % \end{macro}\end{macro}\end{macro}
 %
@@ -1992,7 +1992,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % |\CanvasRegion|\oarg{keys}\marg{id}\marg{x}\marg{y}\marg{w}\marg{h}\marg{slot}
 % draws one region: box, title, hint, guide and cards.
 %    \begin{macrocode}
-\pgfkeys{/canvas/region/.is family,/canvas/region/.cd,
+\pgfkeys{/canvaskit/region/.is family,/canvaskit/region/.cd,
   title/.store in=\cnv@r@title,
   align/.store in=\cnv@r@align,
   label/.store in=\cnv@r@label,
@@ -2009,7 +2009,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   side/.store in=\cnv@r@side,
   style/.store in=\cnv@r@style,
   every region/.style={},
-  .unknown/.code={\PackageError{canvas}%
+  .unknown/.code={\PackageError{canvaskit}%
     {Unknown region style key `\pgfkeyscurrentname'}{}}}
 \def\cnv@r@defaults{title=top,align=left,label=,subtitle=,hint=,fill=,
   draw=cnv@line,rounded=0,title color=cnv@title,title size=1.08,
@@ -2058,7 +2058,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % |\cnv@rkeys| applies region keys; the defaults come first, then the
 % layout's |every region| style, then the keys of this region.
 %    \begin{macrocode}
-\def\cnv@rkeys#1{\pgfkeys{/canvas/region/.cd,#1}}
+\def\cnv@rkeys#1{\pgfkeys{/canvaskit/region/.cd,#1}}
 %    \end{macrocode}
 %
 % \begin{macro}{\cnv@titlebox}
@@ -2290,12 +2290,12 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % ``\meta{label} \meta{value}'' on one line; |\CanvasField| writes a small
 % label above the value (Business Model Canvas style).
 %    \begin{macrocode}
-\pgfkeys{/canvas/bar/.is family,/canvas/bar/.cd,
+\pgfkeys{/canvaskit/bar/.is family,/canvaskit/bar/.cd,
   fill/.store in=\cnv@b@fill,text/.store in=\cnv@b@text,
   draw/.store in=\cnv@b@draw}
 \NewDocumentCommand\CanvasBar{O{}mmmmmm}{%
   \ifcnv@header\begingroup
-  \pgfkeys{/canvas/bar/.cd,fill=cnv@head,text=cnv@headtext,draw=none,#1}%
+  \pgfkeys{/canvaskit/bar/.cd,fill=cnv@head,text=cnv@headtext,draw=none,#1}%
   \cnv@rect{#2}{#3}{#4}{#5}%
   \edef\cnv@tmp{fill=\cnv@b@fill,draw=\cnv@b@draw,line width=\the\cnv@lw}%
   \expandafter\cnv@pathbox\expandafter{\cnv@tmp}%
@@ -2346,7 +2346,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % \begin{macro}{\CanvasText}
 % A free label on the grid, one line, scaled down to fit its rectangle.
 %    \begin{macrocode}
-\pgfkeys{/canvas/text/.is family,/canvas/text/.cd,
+\pgfkeys{/canvaskit/text/.is family,/canvaskit/text/.cd,
   align/.store in=\cnv@t@align,size/.store in=\cnv@t@size,
   color/.store in=\cnv@t@color,
   bold/.code={\def\cnv@t@series{\bfseries}},
@@ -2354,7 +2354,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 \NewDocumentCommand\CanvasText{O{}mmmm+m}{%
   \begingroup
   \def\cnv@t@series{}\def\cnv@t@shape{}%
-  \pgfkeys{/canvas/text/.cd,align=left,size=1,color=cnv@text,#1}%
+  \pgfkeys{/canvaskit/text/.cd,align=left,size=1,color=cnv@text,#1}%
   \cnv@rect{#2}{#3}{#4}{#5}%
   \setbox\cnv@box\hbox{\begingroup\cnv@setfont{\cnv@t@size}%
     \cnv@t@series\cnv@t@shape\color{\cnv@t@color}#6\endgroup}%
@@ -3265,9 +3265,9 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % \iffalse
 %<*readme>
 %<<CNVREADMEEND
-# canvas
+# canvaskit
 
-<!-- Generated from canvas.dtx; edit the DTX source. -->
+<!-- Generated from canvaskit.dtx; edit the DTX source. -->
 
 Planning canvases drawn with TikZ: the Business Model Canvas, the Lean
 Canvas, the Software Project Canvas and others, one canvas per page, filled
@@ -3276,7 +3276,7 @@ from cards written in the LaTeX source.
 ```latex
 \documentclass{article}
 \usepackage[a4paper,landscape,margin=10mm]{geometry}
-\usepackage{canvas}
+\usepackage{canvaskit}
 \pagestyle{empty}
 \begin{document}
 \begin{bmc}[title=City bike sharing,author=Team A,date=2026-12-02]
@@ -3320,32 +3320,32 @@ footer of every canvas; it claims no ownership of them. Keep the footer
 
 ## Installation
 
-The package is distributed as `canvas.dtx` and `canvas.ins`:
+The package is distributed as `canvaskit.dtx` and `canvaskit.ins`:
 
 ```sh
-tex canvas.ins          # writes canvas.sty and the other extracted files
+tex canvaskit.ins          # writes canvaskit.sty and the other extracted files
 ```
 
-Copy `canvas.sty` to a directory searched by TeX, for example
-`TEXMFHOME/tex/latex/canvas/`.
+Copy `canvaskit.sty` to a directory searched by TeX, for example
+`TEXMFHOME/tex/latex/canvaskit/`.
 
 ## Documentation
 
-- `canvas.pdf`: user manual, canvas theory and documented implementation.
-- `canvas-quickref-en.pdf`, `canvas-quickref-pt.pdf`: quick references.
-- `canvas-examples.pdf`: every canvas and variant, in colour.
+- `canvaskit.pdf`: user manual, canvas theory and documented implementation.
+- `canvaskit-quickref-en.pdf`, `canvaskit-quickref-pt.pdf`: quick references.
+- `canvaskit-examples.pdf`: every canvas and variant, in colour.
 
 To build them:
 
 ```sh
-tex canvas.ins
-pdflatex canvas.dtx
-makeindex -s gind.ist -o canvas.ind canvas.idx
-makeindex -s gglo.ist -o canvas.gls canvas.glo
-pdflatex canvas.dtx
-pdflatex canvas-quickref-en.tex
-pdflatex canvas-quickref-pt.tex
-pdflatex canvas-examples.tex
+tex canvaskit.ins
+pdflatex canvaskit.dtx
+makeindex -s gind.ist -o canvaskit.ind canvaskit.idx
+makeindex -s gglo.ist -o canvaskit.gls canvaskit.glo
+pdflatex canvaskit.dtx
+pdflatex canvaskit-quickref-en.tex
+pdflatex canvaskit-quickref-pt.tex
+pdflatex canvaskit-examples.tex
 ```
 
 or `make all` (Unix) or `build.bat` (Windows).
@@ -3354,9 +3354,9 @@ or `make all` (Unix) or `build.bat` (Windows).
 
 | File | Role |
 |------|------|
-| `canvas.dtx` | Single source: code, manual and the extracted files |
-| `canvas.ins` | Installer; regenerated from `canvas.dtx` |
-| `README.md`, `canvas-quickref-*.tex`, `canvas-examples.tex` | Extracted from `canvas.dtx` |
+| `canvaskit.dtx` | Single source: code, manual and the extracted files |
+| `canvaskit.ins` | Installer; regenerated from `canvaskit.dtx` |
+| `README.md`, `canvaskit-quickref-*.tex`, `canvaskit-examples.tex` | Extracted from `canvaskit.dtx` |
 
 ## Licence
 
@@ -3368,7 +3368,7 @@ Copyright (C) 2026 Geraldo Xexéo.
 %</readme>
 %<*quickrefen>
 %<<CNVQUICKENEND
-% Generated from canvas.dtx. Edit the DTX source.
+% Generated from canvaskit.dtx. Edit the DTX source.
 % !TeX program = pdflatex
 \documentclass[10pt,a4paper]{article}
 \usepackage{iftex}
@@ -3377,7 +3377,7 @@ Copyright (C) 2026 Geraldo Xexéo.
 \usepackage[english]{babel}
 \usepackage[a4paper,margin=14mm]{geometry}
 \usepackage{array,booktabs}
-\usepackage{canvas}
+\usepackage{canvaskit}
 \usepackage[hidelinks]{hyperref}
 \pagestyle{empty}
 \setlength\parindent{0pt}
@@ -3388,13 +3388,13 @@ Copyright (C) 2026 Geraldo Xexéo.
 \raggedright
 {\LARGE\bfseries\sffamily canvas}\enspace
 {\large\sffamily quick reference}\hfill
-{\sffamily version \canvasversion}\par
+{\sffamily version \canvaskitversion}\par
 \smallskip\hrule\medskip
 
 \sect{Minimal document}
 \begin{verbatim}
 \usepackage[a4paper,landscape,margin=10mm]{geometry}
-\usepackage{canvas}
+\usepackage{canvaskit}
 ...
 \begin{bmc}[title=City bike sharing,author=Team A,date=2026-12-02]
   \card{segments}{Commuters without a car}
@@ -3429,8 +3429,8 @@ identifier or an alias (\verb|partners|, \verb|Key Partners|,
 synonym.  Empty regions show their guide question.
 
 \sect{Options}
-Give them to the environment, to \verb|\canvasset{...}| or to
-\verb|\usepackage[...]{canvas}|.
+Give them to the environment, to \verb|\canvaskitset{...}| or to
+\verb|\usepackage[...]{canvaskit}|.
 
 \begin{tabular}{@{}L{24mm}L{52mm}L{24mm}L{60mm}@{}}
 \toprule
@@ -3496,13 +3496,13 @@ Layout commands: \verb|\CanvasFrame{head}{foot}|,
 \vfill
 {\footnotesize The canvases belong to their authors and keep their
 licences; the package prints their attribution in every footer.  Manual:
-\texttt{canvas.pdf}.  Examples: \texttt{canvas-examples.pdf}.}
+\texttt{canvaskit.pdf}.  Examples: \texttt{canvaskit-examples.pdf}.}
 \end{document}
 %CNVQUICKENEND
 %</quickrefen>
 %<*quickrefpt>
 %<<CNVQUICKPTEND
-% Generated from canvas.dtx. Edit the DTX source.
+% Generated from canvaskit.dtx. Edit the DTX source.
 % !TeX program = pdflatex
 \documentclass[10pt,a4paper]{article}
 \usepackage{iftex}
@@ -3511,7 +3511,7 @@ licences; the package prints their attribution in every footer.  Manual:
 \usepackage[brazilian]{babel}
 \usepackage[a4paper,margin=14mm]{geometry}
 \usepackage{array,booktabs}
-\usepackage{canvas}
+\usepackage{canvaskit}
 \usepackage[hidelinks]{hyperref}
 \pagestyle{empty}
 \setlength\parindent{0pt}
@@ -3522,14 +3522,14 @@ licences; the package prints their attribution in every footer.  Manual:
 \raggedright
 {\LARGE\bfseries\sffamily canvas}\enspace
 {\large\sffamily referência rápida}\hfill
-{\sffamily versão \canvasversion}\par
+{\sffamily versão \canvaskitversion}\par
 \smallskip\hrule\medskip
 
 \sect{Documento mínimo}
 \begin{verbatim}
 \usepackage[a4paper,landscape,margin=10mm]{geometry}
 \usepackage[brazilian]{babel}
-\usepackage{canvas}
+\usepackage{canvaskit}
 ...
 \begin{bmc}[title=Bicicletas compartilhadas,author=Equipe A]
   \card{segmentos}{Quem vai ao trabalho sem carro}
@@ -3564,8 +3564,8 @@ identificador ou um apelido (\verb|partners|, \verb|Key Partners|,
 é um sinônimo.  Regiões vazias mostram a sua pergunta-guia.
 
 \sect{Opções}
-Use-as no ambiente, em \verb|\canvasset{...}| ou em
-\verb|\usepackage[...]{canvas}|.
+Use-as no ambiente, em \verb|\canvaskitset{...}| ou em
+\verb|\usepackage[...]{canvaskit}|.
 
 \begin{tabular}{@{}L{24mm}L{52mm}L{24mm}L{60mm}@{}}
 \toprule
@@ -3632,15 +3632,15 @@ Comandos de leiaute: \texttt{\textbackslash CanvasFrame\{cab\}\{rodapé\}},
 \vfill
 {\footnotesize Os canvas pertencem aos seus autores e mantêm as suas
 licenças; o pacote imprime a atribuição no rodapé de cada canvas.
-Manual: \texttt{canvas.pdf}.  Exemplos: \texttt{canvas-examples.pdf}.}
+Manual: \texttt{canvaskit.pdf}.  Exemplos: \texttt{canvaskit-examples.pdf}.}
 \end{document}
 %CNVQUICKPTEND
 %</quickrefpt>
 %<*examples>
 %<<CNVEXAMPLESEND
-% Generated from canvas.dtx. Edit the DTX source.
+% Generated from canvaskit.dtx. Edit the DTX source.
 % !TeX program = pdflatex
-% Every canvas and variant of the canvas package, one per page.
+% Every canvas and variant of the canvaskit package, one per page.
 % All projects, people and figures are fictional.
 \documentclass{article}
 \usepackage{iftex}
@@ -3648,9 +3648,9 @@ Manual: \texttt{canvas.pdf}.  Exemplos: \texttt{canvas-examples.pdf}.}
 \usepackage{lmodern}
 \usepackage[brazilian,english]{babel}
 \usepackage[a4paper,landscape,margin=10mm]{geometry}
-\usepackage{canvas}
+\usepackage{canvaskit}
 \pagestyle{empty}
-\canvasset{height=page}
+\canvaskitset{height=page}
 
 % A canvas declared with the public API (see the manual).
 \DeclareCanvasType{retro}{name en=Retrospective,
@@ -3956,26 +3956,26 @@ Manual: \texttt{canvas.pdf}.  Exemplos: \texttt{canvas-examples.pdf}.}
 %</examples>
 %<*installer>
 %<<CNVINSTALLEREND
-% Generated from canvas.dtx. Edit the DTX installer block.
+% Generated from canvaskit.dtx. Edit the DTX installer block.
 \input docstrip.tex
 \keepsilent
 \askforoverwritefalse
 \preamble
-This is a generated file. Edit canvas.dtx, not this file.
+This is a generated file. Edit canvaskit.dtx, not this file.
 Copyright (C) 2026 by Geraldo Xexeo.
 Distributed under the MIT License.
 The canvases drawn by this package belong to their authors and keep
-their own licences; see the manual, canvas.pdf.
+their own licences; see the manual, canvaskit.pdf.
 \endpreamble
-\generate{\file{canvas.sty}{\from{canvas.dtx}{package}}}
+\generate{\file{canvaskit.sty}{\from{canvaskit.dtx}{package}}}
 \nopreamble
 \nopostamble
 \generate{
-  \file{README.md}{\from{canvas.dtx}{readme}}
-  \file{canvas-quickref-en.tex}{\from{canvas.dtx}{quickrefen}}
-  \file{canvas-quickref-pt.tex}{\from{canvas.dtx}{quickrefpt}}
-  \file{canvas-examples.tex}{\from{canvas.dtx}{examples}}
-  \file{canvas.ins}{\from{canvas.dtx}{installer}}
+  \file{README.md}{\from{canvaskit.dtx}{readme}}
+  \file{canvaskit-quickref-en.tex}{\from{canvaskit.dtx}{quickrefen}}
+  \file{canvaskit-quickref-pt.tex}{\from{canvaskit.dtx}{quickrefpt}}
+  \file{canvaskit-examples.tex}{\from{canvaskit.dtx}{examples}}
+  \file{canvaskit.ins}{\from{canvaskit.dtx}{installer}}
 }
 \endbatchfile
 %CNVINSTALLEREND
