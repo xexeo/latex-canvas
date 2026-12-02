@@ -1,0 +1,104 @@
+%%
+%% This is file `canvaskit-empathy.def',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% canvaskit.dtx  (with options: `empathy')
+%% This is a generated file. Edit canvaskit.dtx, not this file.
+%% Copyright (C) 2026 by Geraldo Xexeo.
+%% Distributed under the MIT License.
+%% The canvases drawn by this package belong to their authors and keep
+%% their own licences; see the manual, canvaskit.pdf.
+\ProvidesFile{canvaskit-empathy.def}[2026/12/02 v2.0.0 canvaskit: Empathy Map]
+\DeclareCanvasType{empathy}{environment=empathymap}
+\DeclareCanvasRegion[alias={persona,user,usuario}]{empathy}{persona}
+\DeclareCanvasRegion[alias={diz}]{empathy}{says}
+\DeclareCanvasRegion[alias={pensa,think}]{empathy}{thinks}
+\DeclareCanvasRegion[alias={faz}]{empathy}{does}
+\DeclareCanvasRegion[alias={sente,feel}]{empathy}{feels}
+\DeclareCanvasRegion[alias={quem,whoareweempathizingwith},order=1]
+  {empathy}{who}
+\DeclareCanvasRegion[alias={precisafazer,needtodo,goal},order=2]
+  {empathy}{need}
+\DeclareCanvasRegion[alias={ve,veem},order=3]{empathy}{see}
+\DeclareCanvasRegion[alias={dizem},order=4]{empathy}{say}
+\DeclareCanvasRegion[alias={fazem},order=5]{empathy}{do}
+\DeclareCanvasRegion[alias={ouvem,ouve},order=6]{empathy}{hear}
+\DeclareCanvasRegion[alias={thinkandfeel,pensamesentem,pensaesente},order=7]
+  {empathy}{thinkfeel}
+\DeclareCanvasRegion[alias={dores}]{empathy}{pains}
+\DeclareCanvasRegion[alias={ganhos}]{empathy}{gains}
+\DeclareCanvasPalette{empathy}{default}{%
+  \CanvasSlotHTML{1}{DEEAF6}{2F5597}\CanvasSlotHTML{2}{FFF2CC}{9C6500}%
+  \CanvasSlotHTML{3}{E2F0D9}{3B6E22}\CanvasSlotHTML{4}{F8D9D9}{A32020}%
+  \CanvasSlotHTML{5}{EDE4F5}{6A3D9A}\CanvasSlotHTML{6}{F2F2F2}{404040}%
+  \CanvasColor{line}{black!40}}
+\gdef\ckEMheader{%
+  \CanvasFrame{5.4}{3}%
+  \CanvasName{0}{0}{40}{5}%
+  \CanvasField{40}{0}{44}{5}{designedfor}{title}%
+  \CanvasField{84}{0}{16}{5}{on}{date}%
+  \CanvasRegionStyle{title color=band}%
+  \pgfmathsetmacro\ckH{\CanvasBottom-\CanvasTop}}
+\DeclareCanvasLayout{empathy}{classic}{100}{60}{%
+  \ckEMheader
+  \pgfmathsetmacro\ckHH{\ckH/2}\pgfmathsetmacro\ckM{\CanvasTop+\ckHH}%
+  \pgfmathsetmacro\ckRr{\CanvasParam{persona}{.19}*\ckH}%
+  \pgfmathsetmacro\ckTw{50-\ckRr*\CanvasUnit/\CanvasXUnit-1}%
+  \pgfmathsetmacro\ckTx{100-\ckTw}\pgfmathsetmacro\ckBot{\ckM+\ckHH}%
+  \CanvasRegion[path={(0,\CanvasTop) rectangle (50,\ckM)}]
+    {says}{0}{\CanvasTop}{\ckTw}{\ckHH}{1}%
+  \CanvasRegion[align=right,path={(50,\CanvasTop) rectangle (100,\ckM)}]
+    {thinks}{\ckTx}{\CanvasTop}{\ckTw}{\ckHH}{2}%
+  \CanvasRegion[path={(0,\ckM) rectangle (50,\ckBot)}]
+    {does}{0}{\ckM}{\ckTw}{\ckHH}{3}%
+  \CanvasRegion[align=right,path={(50,\ckM) rectangle (100,\ckBot)}]
+    {feels}{\ckTx}{\ckM}{\ckTw}{\ckHH}{4}%
+  \pgfmathsetlengthmacro\ckR{\ckRr*\CanvasUnit}%
+  \pgfmathsetmacro\ckXa{50-.68*\ckRr}\pgfmathsetmacro\ckYa{\ckM-.6*\ckRr}%
+  \pgfmathsetmacro\ckW{1.36*\ckRr}\pgfmathsetmacro\ckHa{1.2*\ckRr}%
+  \CanvasRegion[path={(50,\ckM) circle[radius=\ckR]},align=center,
+    fill=cnv@field,draw=cnv@band6]{persona}{\ckXa}{\ckYa}{\ckW}{\ckHa}{6}%
+  \CanvasFooter}
+\DeclareCanvasLayout{empathy}{xplane}{100}{60}{%
+  \ckEMheader
+  \CanvasRegionStyle{title color=band,title size=1}%
+  \pgfmathsetmacro\ckG{\CanvasParam{goal}{.17}*\ckH}%
+  \pgfmathsetmacro\ckP{\CanvasParam{painsgains}{.19}*\ckH}%
+  \pgfmathsetmacro\ckC{\ckH-\ckG-\ckP}%
+  \pgfmathsetmacro\ckYC{\CanvasTop+\ckG}\pgfmathsetmacro\ckYP{\ckYC+\ckC}%
+  \pgfmathsetmacro\ckYM{\ckYC+\ckC/2}%
+  \CanvasRegion{who}{0}{\CanvasTop}{50}{\ckG}{6}%
+  \CanvasRegion{need}{50}{\CanvasTop}{50}{\ckG}{6}%
+  \path[fill=cnv@fill1,draw=cnv@line,line width=.6pt]
+    (0,\ckYC) rectangle (100,\ckYP);
+  \path[draw=cnv@line,line width=.6pt] (0,\ckYC) -- (100,\ckYP)
+    (100,\ckYC) -- (0,\ckYP);
+  \pgfmathsetmacro\ckQ{\ckC/4}%
+  \pgfmathsetmacro\ckYa{\ckYC+.2}\pgfmathsetmacro\ckYb{\ckYM-\ckQ}%
+  \pgfmathsetmacro\ckYd{\ckYP-.15*\ckC}%
+  \pgfmathsetmacro\ckHq{.15*\ckC-.2}\pgfmathsetmacro\ckHs{2*\ckQ}%
+  \CanvasRegion[fill=none,draw=none,align=center]{see}{30}{\ckYa}{40}{\ckHq}{1}%
+  \CanvasRegion[fill=none,draw=none]{say}{0.3}{\ckYb}{23}{\ckHs}{1}%
+  \CanvasRegion[fill=none,draw=none,align=center]{do}{30}{\ckYd}{40}{\ckHq}{1}%
+  \CanvasRegion[fill=none,draw=none,align=right]{hear}{76.7}{\ckYb}{23}{\ckHs}{1}%
+  \pgfmathsetmacro\ckRr{.34*\ckC}%
+  \pgfmathsetlengthmacro\ckR{\ckRr*\CanvasUnit}%
+  \pgfmathsetmacro\ckXa{50-.7*\ckRr}\pgfmathsetmacro\ckYe{\ckYM-.62*\ckRr}%
+  \pgfmathsetmacro\ckW{1.4*\ckRr}\pgfmathsetmacro\ckHe{1.24*\ckRr}%
+  \CanvasRegion[path={(50,\ckYM) circle[radius=\ckR]},align=center,
+    fill=cnv@field]{thinkfeel}{\ckXa}{\ckYe}{\ckW}{\ckHe}{5}%
+  \CanvasRegion{pains}{0}{\ckYP}{50}{\ckP}{4}%
+  \CanvasRegion{gains}{50}{\ckYP}{50}{\ckP}{3}%
+  \CanvasFooter}
+\DeclareCanvasVariantAlias{empathy}{default,original,standard}{classic}
+\DeclareCanvasVariantAlias{empathy}{gray,2017,canvas}{xplane}
+\CanvasGeometry{empathy}{a4}{gw=100,gh=68.6,persona=.19,goal=.17,
+  painsgains=.19}
+\CanvasGeometry{empathy}{letter}{gw=100,gh=75.5,persona=.18,goal=.16,
+  painsgains=.19,font=1.05}
+
+\endinput
+%%
+%% End of file `canvaskit-empathy.def'.
