@@ -1,0 +1,40 @@
+MIT License
+
+Copyright (c) 2026 Geraldo Xexéo
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-----------------------------------------------------------------------------
+The canvases drawn by this package belong to their authors and keep their own
+licences, listed in README.md and in the manual (canvas.pdf, section
+"Credits and licences"):
+
+  Business Model Canvas      Strategyzer AG                CC BY-SA 3.0
+  Lean Canvas                Ash Maurya, LeanStack         CC BY-SA 3.0
+  Software Project Canvas    Geraldo Xexéo                 CC BY-SA 4.0
+  Data Warehouse Project
+    Canvas                   Geraldo Xexéo                 CC BY-SA 4.0
+  Data Science Canvas        Geraldo Xexéo                 CC BY-SA 4.0
+  HoPE Canvas                Claudio Dipolitto             no licence stated
+  SEMAT Canvas               Geraldo Xexéo                 (c) 2016
+  ENDO-GDC                   B. B. Taucei, G. Xexéo        MIT
+
+The MIT licence above covers the code and documentation of the package,
+including the guide questions and hints, which were written for it. It does
+not relicense the canvases themselves.
