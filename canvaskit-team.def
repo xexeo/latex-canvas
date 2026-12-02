@@ -1,0 +1,81 @@
+%%
+%% This is file `canvaskit-team.def',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% canvaskit.dtx  (with options: `team')
+%% This is a generated file. Edit canvaskit.dtx, not this file.
+%% Copyright (C) 2026 by Geraldo Xexeo.
+%% Distributed under the MIT License.
+%% The canvases drawn by this package belong to their authors and keep
+%% their own licences; see the manual, canvaskit.pdf.
+\ProvidesFile{canvaskit-team.def}[2026/12/02 v2.0.0 canvaskit example: Team Canvas]
+\DeclareCanvasType{team}{environment=teamcanvas}
+\DeclareCanvasRegion[alias={pessoas,roles},label en=People \& Roles,
+  label pt=Pessoas e Pap\'eis,guide en={Who is on the team, and what does
+  each person do?},guide pt={Quem est\'a no time e o que cada um faz?}]
+  {team}{people}
+\DeclareCanvasRegion[alias={objetivoscomuns},label en=Common Goals,
+  label pt=Objetivos Comuns,guide en={What do we want to achieve
+  together?},guide pt={O que queremos alcan\c{c}ar juntos?}]{team}{goals}
+\DeclareCanvasRegion[alias={objetivospessoais},label en=Personal Goals,
+  label pt=Objetivos Pessoais,guide en={What does each of us want from
+  this?},guide pt={O que cada um quer com isto?}]{team}{personal}
+\DeclareCanvasRegion[alias={proposito,why},label en=Purpose,
+  label pt=Prop\'osito,guide en={Why are we doing this?},
+  guide pt={Por que fazemos isto?}]{team}{purpose}
+\DeclareCanvasRegion[alias={valores},label en=Values,label pt=Valores,
+  guide en={What do we stand for?},guide pt={O que defendemos?}]
+  {team}{values}
+\DeclareCanvasRegion[alias={necessidades,expectativas},
+  label en=Needs \& Expectations,label pt=Necessidades e Expectativas,
+  guide en={What does each of us need to succeed?},
+  guide pt={Do que cada um precisa para ter sucesso?}]{team}{needs}
+\DeclareCanvasRegion[alias={regras,atividades},label en=Rules \&
+  Activities,label pt=Regras e Atividades,guide en={How do we work and
+  communicate?},guide pt={Como trabalhamos e nos comunicamos?}]
+  {team}{rules}
+\DeclareCanvasRegion[alias={forcas,ativos},label en=Strengths \& Assets,
+  label pt=For\c{c}as e Ativos,guide en={What helps us?},
+  guide pt={O que nos ajuda?}]{team}{strengths}
+\DeclareCanvasRegion[alias={fraquezas,riscos},label en=Weaknesses \&
+  Risks,label pt=Fraquezas e Riscos,guide en={What could stop us?},
+  guide pt={O que pode nos impedir?}]{team}{weaknesses}
+\DeclareCanvasLabels{team}{en}{name=Team Canvas,
+  credit={After The Team Canvas by Alexey Ivanov and Dmitry Voloshchuk,
+    CC BY-SA 4.0 (simplified layout)}}
+\DeclareCanvasLabels{team}{pt}{name=Canvas do Time,
+  credit={Adaptado de The Team Canvas, de Alexey Ivanov e Dmitry
+    Voloshchuk, CC BY-SA 4.0 (leiaute simplificado)}}
+\DeclareCanvasPalette{team}{default}{%
+  \CanvasSlotHTML{1}{E3F2FD}{1565C0}\CanvasSlotHTML{2}{FFF8E1}{B26A00}%
+  \CanvasSlotHTML{3}{E8F5E9}{2E7D32}\CanvasColor{line}{white}}
+\DeclareCanvasLayout{team}{standard}{100}{60}{%
+  \CanvasFrame{5}{3}%
+  \CanvasName{0}{0}{50}{4.6}%
+  \CanvasField{50}{0}{50}{4.6}{designedfor}{title}%
+  \pgfmathsetmacro\TeamH{\CanvasBottom-\CanvasTop}%
+  \pgfmathsetmacro\TeamA{\CanvasParam{top}{.3}*\TeamH}%
+  \pgfmathsetmacro\TeamB{(\TeamH-\TeamA)/2}%
+  \pgfmathsetmacro\TeamY{\CanvasTop+\TeamA}%
+  \pgfmathsetmacro\TeamZ{\TeamY+\TeamB}%
+  \CanvasRegionStyle{title color=band}%
+  \CanvasRegion{people}{0}{\CanvasTop}{33.3}{\TeamA}{1}%
+  \CanvasRegion{goals}{33.3}{\CanvasTop}{33.4}{\TeamA}{2}%
+  \CanvasRegion{personal}{66.7}{\CanvasTop}{33.3}{\TeamA}{1}%
+  \CanvasRegion{strengths}{0}{\TeamY}{33.3}{\TeamB}{3}%
+  \CanvasRegion[align=center]{purpose}{33.3}{\TeamY}{33.4}{\TeamB}{2}%
+  \CanvasRegion{needs}{66.7}{\TeamY}{33.3}{\TeamB}{3}%
+  \CanvasRegion{weaknesses}{0}{\TeamZ}{33.3}{\TeamB}{3}%
+  \CanvasRegion[align=center]{values}{33.3}{\TeamZ}{33.4}{\TeamB}{2}%
+  \CanvasRegion{rules}{66.7}{\TeamZ}{33.3}{\TeamB}{3}%
+  \CanvasFooter}
+\DeclareCanvasVariant{team}{workshop}{team}{standard}{style=notes,
+  guides=always}
+\CanvasGeometry{team}{a4}{gw=100,gh=68.6,top=.3}
+\CanvasGeometry{team}{letter}{gw=100,gh=75.5,top=.32}
+
+\endinput
+%%
+%% End of file `canvaskit-team.def'.
