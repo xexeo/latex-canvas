@@ -1,0 +1,49 @@
+%%
+%% This is file `canvaskit-ds.def',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% canvaskit.dtx  (with options: `ds')
+%% This is a generated file. Edit canvaskit.dtx, not this file.
+%% Copyright (C) 2026 by Geraldo Xexeo.
+%% Distributed under the MIT License.
+%% The canvases drawn by this package belong to their authors and keep
+%% their own licences; see the manual, canvaskit.pdf.
+\ProvidesFile{canvaskit-ds.def}[2026/12/02 v2.0.0 canvaskit: Data Science Canvas]
+\usecanvas{spc}
+\DeclareCanvasType{ds}{environment=dscanvas}
+\DeclareCanvasRegion[alias={partes,partesinteressadas}]{ds}{stakeholders}
+\DeclareCanvasRegion[alias={problemas,questions}]{ds}{problems}
+\DeclareCanvasRegion[alias={dados,dadosnecessarios,dataneeded}]{ds}{data}
+\DeclareCanvasRegion[alias={fontes,fontesdedados,datasources}]{ds}{sources}
+\DeclareCanvasRegion[alias={visualizacoes,visualisations,charts}]
+  {ds}{visualizations}
+\DeclareCanvasRegion[alias={passos,entregas,deliverables}]{ds}{steps}
+\DeclareCanvasPalette{ds}{default}{\ckXpalette}
+\DeclareCanvasLayout{ds}{standard}{100}{60}{%
+  \ckXframe
+  \pgfmathsetmacro\ckRA{\CanvasParam{top}{.25}*\ckH}%
+  \pgfmathsetmacro\ckRB{\CanvasParam{middle}{.49}*\ckH}%
+  \pgfmathsetmacro\ckRC{\ckH-\ckRA-\ckRB}%
+  \pgfmathsetmacro\ckYB{\CanvasTop+\ckRA}%
+  \pgfmathsetmacro\ckYC{\ckYB+\ckRB}%
+  \CanvasBand{0}{\CanvasTop}{2.3}{\ckRA}{6}{who}%
+  \CanvasRegion{stakeholders}{2.3}{\CanvasTop}{97.7}{\ckRA}{6}%
+  \CanvasBand{0}{\ckYB}{2.3}{\ckRB}{1}{why}%
+  \CanvasRegion{problems}{2.3}{\ckYB}{22.7}{\ckRB}{1}%
+  \CanvasBand{25}{\ckYB}{2.3}{\ckRB}{3}{what}%
+  \CanvasRegion{data}{27.3}{\ckYB}{22.7}{\ckRB}{3}%
+  \CanvasBand{50}{\ckYB}{2.3}{\ckRB}{5}{where}%
+  \CanvasRegion{sources}{52.3}{\ckYB}{22.7}{\ckRB}{5}%
+  \CanvasBand{75}{\ckYB}{2.3}{\ckRB}{2}{how}%
+  \CanvasRegion{visualizations}{77.3}{\ckYB}{22.7}{\ckRB}{2}%
+  \CanvasBand{0}{\ckYC}{2.3}{\ckRC}{4}{when}%
+  \CanvasRegion{steps}{2.3}{\ckYC}{97.7}{\ckRC}{4}%
+  \CanvasFooter}
+\CanvasGeometry{ds}{a4}{gw=100,gh=68.6,top=.25,middle=.49}
+\CanvasGeometry{ds}{letter}{gw=100,gh=75.5,top=.24,middle=.52,font=1.05}
+
+\endinput
+%%
+%% End of file `canvaskit-ds.def'.
