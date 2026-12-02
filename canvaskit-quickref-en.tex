@@ -6,40 +6,43 @@
 \ifPDFTeX\usepackage[T1]{fontenc}\fi
 \usepackage{lmodern}
 \usepackage[english]{babel}
-\usepackage[a4paper,margin=14mm]{geometry}
+\usepackage[a4paper,margin=13mm]{geometry}
 \usepackage{array,booktabs}
 \usepackage{canvaskit}
 \usepackage[hidelinks]{hyperref}
 \pagestyle{empty}
 \setlength\parindent{0pt}
-\setlength\parskip{.35em}
+\setlength\parskip{.3em}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand\sect[1]{\par\medskip{\large\bfseries\sffamily #1}\par\smallskip}
 \begin{document}
 \raggedright
-{\LARGE\bfseries\sffamily canvas}\enspace
+{\LARGE\bfseries\sffamily canvaskit}\enspace
 {\large\sffamily quick reference}\hfill
 {\sffamily version \canvaskitversion}\par
 \smallskip\hrule\medskip
 
 \sect{Minimal document}
 \begin{verbatim}
-\usepackage[a4paper,landscape,margin=10mm]{geometry}
-\usepackage{canvaskit}
-...
+\usepackage{canvaskit}             % any paper, portrait or landscape
 \begin{bmc}[title=City bike sharing,author=Team A,date=2026-12-02]
   \card{segments}{Commuters without a car}
   \card[red]{value}{A bike within five minutes of home}
-\end{bmc}
+\end{bmc}                          % a landscape page of its own
 \end{verbatim}
 
 \sect{Canvases}
-\begin{tabular}{@{}lL{50mm}L{80mm}@{}}
+{\small\begin{tabular}{@{}lL{48mm}L{95mm}@{}}
 \toprule
 Environment & Canvas & Variants\\
 \midrule
 \verb|bmc| & Business Model Canvas & \canvasvariants{bmc}\\
+\verb|vpc| & Value Proposition Canvas & \canvasvariants{vpc}\\
 \verb|leancanvas| & Lean Canvas & \canvasvariants{lean}\\
+\verb|empathymap| & Empathy Map & \canvasvariants{empathy}\\
+\verb|journeymap| & Customer Journey Map & \canvasvariants{cjm}\\
+\verb|swot| & SWOT / TOWS & \canvasvariants{swot}\\
+\verb|pmcanvas| & Project Model Canvas & \canvasvariants{pmc}\\
 \verb|spc| & Software Project Canvas & \canvasvariants{spc}\\
 \verb|dwcanvas| & Data Warehouse Project Canvas & \canvasvariants{dw}\\
 \verb|dscanvas| & Data Science Canvas & \canvasvariants{ds}\\
@@ -47,85 +50,111 @@ Environment & Canvas & Variants\\
 \verb|sematcanvas| & SEMAT Canvas & \canvasvariants{semat}\\
 \verb|endogdc| & ENDO-GDC & \canvasvariants{endogdc}\\
 \midrule
-\multicolumn{3}{@{}L{170mm}@{}}{Any type:
-  \texttt{\textbackslash begin\{canvas\}[keys]\{type\} ...
-  \textbackslash end\{canvas\}}}\\
+\multicolumn{3}{@{}L{175mm}@{}}{Any type:
+  \texttt{\textbackslash begin\{canvas\}[keys]\{type\}} \dots\
+  \texttt{\textbackslash end\{canvas\}}.  Load early:
+  \texttt{\textbackslash usecanvas\{vpc,swot\}} or
+  \texttt{\textbackslash usepackage[vpc,swot]\{canvaskit\}}.}\\
 \bottomrule
-\end{tabular}
+\end{tabular}\par}
 
 \sect{Cards}
-\verb|\card[colour]{region}{text}| adds a card.  The region is an
-identifier or an alias (\verb|partners|, \verb|Key Partners|,
-\verb|parcerias|); case and spaces do not matter.  \verb|\canvascard| is a
-synonym.  Empty regions show their guide question.
+\verb|\card[colour]{region}{text}| adds a card; \verb|\card[color=red,stage=2]{actions}{text}|
+gives keys.  The region is an identifier or an alias (\verb|partners|,
+\verb|Key Partners|, \verb|parcerias|); case and spaces do not matter.
+Journey map cells: \verb|\card{actions/2}|, \verb|\card{actions/Buy}|.
+\verb|\canvascard| is a synonym.  Empty regions show their guide question.
+
+\sect{Page and inline}
+\begin{tabular}{@{}L{40mm}L{136mm}@{}}
+\verb|mode=auto| (default) & inline inside a box (minipage, figure, cell)
+  or with \verb|width|/\verb|height|; a page of its own otherwise\\
+\verb|page| / \verb|mode=page| & landscape page, \verb|margin| (10\,mm);
+  turned with \verb|/Rotate 90| in portrait documents\\
+\verb|inline| / \verb|mode=inline| & a box \verb|\linewidth| wide
+  (\verb|width=|), proportions kept, no page break\\
+\verb|paper=auto|, \verb|a4|, \verb|letter| & geometry tuned for the
+  paper; \verb|auto| follows the page\\
+\end{tabular}
 
 \sect{Options}
 Give them to the environment, to \verb|\canvaskitset{...}| or to
 \verb|\usepackage[...]{canvaskit}|.
 
-\begin{tabular}{@{}L{24mm}L{52mm}L{24mm}L{60mm}@{}}
+{\small\begin{tabular}{@{}L{22mm}L{56mm}L{20mm}L{70mm}@{}}
 \toprule
 Key & Values & Key & Values\\
 \midrule
 \verb|lang| & \verb|en|, \verb|pt|, \verb|auto| & \verb|title| & text\\
 \verb|variant| & a variant name & \verb|author| & text\\
-\verb|color| & \verb|default|, \verb|bw|, palette, colour & \verb|date| &
+\verb|theme| & \verb|default|, \verb|bw|, \verb|gray|, own & \verb|date| &
   text\\
-\verb|guides| & \verb|auto|, \verb|always|, \verb|never| & \verb|version|
-  & text\\
-\verb|style| & \verb|list|, \verb|plain|, \verb|notes| & \verb|header| &
+\verb|color| & \verb|default|, palette, a colour (tint) &
+  \verb|version| & text\\
+\verb|guides| & \verb|auto|, \verb|always|, \verb|never| & \verb|header|
+  & \verb|true|, \verb|false|\\
+\verb|style| & \verb|list|, \verb|plain|, \verb|notes| & \verb|credit| &
   \verb|true|, \verb|false|\\
-\verb|notecolor| & a colour & \verb|credit| & \verb|true|, \verb|false|\\
-\verb|width| & a dimension (\verb|\linewidth|) & \verb|order| &
-  \verb|true|, \verb|false|\\
-\verb|height| & \verb|auto|, \verb|page|, a dimension & \verb|roof| &
+\verb|notecolor| & a colour & \verb|order| & \verb|true|, \verb|false|\\
+\verb|width|, \verb|height| & \verb|auto|, a dimension & \verb|roof| &
   \verb|true|, \verb|false| (HoPE)\\
 \verb|fontsize| & \verb|auto|, a dimension & \verb|hints| & \verb|true|,
   \verb|false|\\
-\verb|font| & \verb|\sffamily| & \verb|border| & \verb|true|,
+\verb|minfontsize| & \verb|4pt| & \verb|border| & \verb|true|,
   \verb|false|\\
+\verb|font| & \verb|\sffamily| & \verb|margin| & \verb|10mm|\\
+\verb|stages| & journey map stages & \verb|emotions| & \(-3\dots3\) per
+  stage\\
+\verb|axes| & \verb|true|, \verb|false| (SWOT) & \verb|background|,
+  \verb|decoration| & TikZ code\\
 \bottomrule
-\end{tabular}
+\end{tabular}\par}
 
 \sect{Languages}
 \verb|\canvaslabel{type}{key}{lang}{text}| and
 \verb|\canvasguide{type}{region}{lang}{text}| change a text or add a
-language; missing texts fall back to English.
+language; a file \verb|canvaskit-<lang>.ldf| adds a whole language.
+Missing texts fall back to English.
 
-\sect{Declaring a canvas}
-{\small\begin{tabular}{@{}L{100mm}L{76mm}@{}}
-\verb|\DeclareCanvasType{type}{keys}| & \verb|name en|, \verb|name pt|,
-  \verb|environment|, \verb|parent|, \verb|ratio|, \verb|options|\\
-\verb|\DeclareCanvasText{type}{key}{en}{pt}| & texts such as
-  \verb|credit|, \verb|design|\\
-\verb|\DeclareCanvasRegion[keys]{type}{id}{en}{pt}| & \verb|alias|,
-  \verb|order|, \verb|guide en|, \verb|guide pt|, \verb|hint en|,
-  \verb|hint pt|\\
+\sect{Defining a canvas}
+Write a file \verb|canvaskit-<name>.def| and load it with
+\verb|\usecanvas{<name>}| (see \verb|canvaskit-team.def| and the manual).
+{\small\begin{tabular}{@{}L{104mm}L{72mm}@{}}
+\verb|\DeclareCanvasType{type}{keys}| & \verb|environment|,
+  \verb|parent|, \verb|options|, \verb|variant|\\
+\verb|\DeclareCanvasRegion[keys]{type}{id}| & \verb|alias|,
+  \verb|order|, \verb|label en|, \verb|guide pt|, \verb|hint en|\\
+\verb|\DeclareCanvasLabels{type}{lang}{key=text,...}| & also
+  \verb|\DeclareCanvasGuides|\\
 \verb|\DeclareCanvasPalette{type}{name}{code}| & \verb|\CanvasSlot|,
-  \verb|\CanvasColor| (and \verb|HTML| forms)\\
-\verb|\DeclareCanvasLayout{type}{name}{gw}{gh}{code}| & TikZ code on a
-  \(gw\times gh\) grid, \(y\) downwards\\
+  \verb|\CanvasColor|; \verb|\DeclareCanvasTheme{name}{code}|\\
+\verb|\DeclareCanvasLayout{type}{name}{gw}{gh}{code}| & TikZ code on
+  the grid, \(y\) downwards\\
 \verb|\DeclareCanvasVariant{type}{name}{target}{layout}{keys}| & plus
   \verb|\DeclareCanvasVariantAlias|\\
+\verb|\CanvasGeometry[variant]{type}{a4|\(\mid\)\verb|letter}{gw=,gh=,...}|
+  & read with \verb|\CanvasParam{name}{default}|\\
+\verb|\DeclareCanvasKey{key}{default}| & \verb|\CanvasKeyValue|,
+  \verb|\CanvasIfKey|\\
+\verb|\DeclareCanvasSetup{type}{code}| & regions from instance keys\\
+\verb|\DeclareCanvasDecoration{type}{name}{code}| & drawn by
+  \verb|\CanvasDecoration{name}|\\
 \end{tabular}\par}
 
 \begin{flushleft}
 Layout commands: \verb|\CanvasFrame{head}{foot}|,
-\verb|\CanvasRegion[keys]{id}{x}{y}{w}{h}{slot}|,
+\verb|\CanvasRegion[keys]{id}{x}{y}{w}{h}{slot}| (keys include
+\verb|path|, \verb|text|, \verb|align|, \verb|title|),
 \verb|\CanvasBand|, \verb|\CanvasHBand|, \verb|\CanvasBar|,
 \verb|\CanvasField|, \verb|\CanvasName|, \verb|\CanvasText|,
-\verb|\CanvasFooter|, \verb|\CanvasRegionStyle|, \verb|\CanvasIf|.
+\verb|\CanvasFooter|, \verb|\CanvasRegionStyle|, \verb|\CanvasIf|,
+\verb|\CanvasTop|, \verb|\CanvasBottom|, \verb|\CanvasUnit|,
+\verb|\CanvasPoint|.
 \end{flushleft}
-
-\sect{Example}
-\begin{leancanvas}[order,title=StudyBuddy,height=70mm]
-  \card{problem}{Students study alone before exams}
-  \card{segments}{First-year students}
-  \card{uvp}{Find a study partner in your course in one minute}
-\end{leancanvas}
 
 \vfill
 {\footnotesize The canvases belong to their authors and keep their
 licences; the package prints their attribution in every footer.  Manual:
-\texttt{canvaskit.pdf}.  Examples: \texttt{canvaskit-examples.pdf}.}
+\texttt{canvaskit.pdf}.  Examples: \texttt{canvaskit-examples-a4.pdf},
+\texttt{canvaskit-examples-letter.pdf}.}
 \end{document}
