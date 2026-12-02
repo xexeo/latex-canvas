@@ -1,0 +1,86 @@
+%%
+%% This is file `canvaskit-spc.def',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% canvaskit.dtx  (with options: `spc')
+%% This is a generated file. Edit canvaskit.dtx, not this file.
+%% Copyright (C) 2026 by Geraldo Xexeo.
+%% Distributed under the MIT License.
+%% The canvases drawn by this package belong to their authors and keep
+%% their own licences; see the manual, canvaskit.pdf.
+\ProvidesFile{canvaskit-spc.def}[2026/12/02 v2.0.0 canvaskit: Software Project Canvas]
+\gdef\ckXpalette{%
+  \CanvasSlotHTML{1}{F4C7BF}{ED553B}\CanvasSlotHTML{2}{FFF0B7}{E0A526}%
+  \CanvasSlotHTML{3}{AAEDE7}{2E9C91}\CanvasSlotHTML{4}{C8E6FF}{3085CB}%
+  \CanvasSlotHTML{5}{C3EDB1}{5E9A44}\CanvasSlotHTML{6}{9AC6E8}{173F5F}%
+  \CanvasColorHTML{head}{434343}\CanvasColor{line}{white}%
+  \CanvasColor{guide}{black!58}}
+\gdef\ckXframe{%
+  \CanvasFrame{4.4}{3.2}%
+  \CanvasBar{0}{0}{69.6}{3.9}{project}{title}%
+  \CanvasBar{69.6}{0}{30.4}{3.9}{launch}{date}%
+  \pgfmathsetmacro\ckH{\CanvasBottom-\CanvasTop}%
+  \pgfmathsetmacro\ckHH{\ckH*\CanvasParam{split}{.5}}%
+  \pgfmathsetmacro\ckHL{\ckH-\ckHH}%
+  \pgfmathsetmacro\ckM{\CanvasTop+\ckHH}}
+\gdef\ckXcol#1#2#3#4#5{%
+  \pgfmathsetmacro\ckX{20*#1}%
+  \pgfmathsetmacro\ckXB{20*#1+2.3}%
+  \CanvasBand{\ckX}{\CanvasTop}{2.3}{\ckH}{#2}{#3}%
+  \CanvasRegion[hint=#4-hint]{#4}{\ckXB}{\CanvasTop}{17.7}{\ckHH}{#2}%
+  \CanvasRegion[hint=#5-hint]{#5}{\ckXB}{\ckM}{17.7}{\ckHL}{#2}}
+\gdef\ckXcolsplit#1#2#3#4#5#6#7{%
+  \pgfmathsetmacro\ckX{20*#1}%
+  \pgfmathsetmacro\ckXB{20*#1+2.3}%
+  \CanvasBand{\ckX}{\CanvasTop}{2.3}{\ckHH}{#2}{#3}%
+  \CanvasRegion[hint=#4-hint]{#4}{\ckXB}{\CanvasTop}{17.7}{\ckHH}{#2}%
+  \CanvasBand{\ckX}{\ckM}{2.3}{\ckHL}{#5}{#6}%
+  \CanvasRegion[hint=#7-hint]{#7}{\ckXB}{\ckM}{17.7}{\ckHL}{#5}}
+\DeclareCanvasType{spc}{environment=spc}
+\DeclareCanvasRegion[alias={problemas,oportunidades,opportunities}]
+  {spc}{problems}
+\DeclareCanvasRegion[alias={objetivos,metas,targets}]{spc}{goals}
+\DeclareCanvasRegion[alias={rnf,restricoes,constraints}]{spc}{nfr}
+\DeclareCanvasRegion[alias={rf,requisitos,requirements,functional}]{spc}{fr}
+\DeclareCanvasRegion[alias={partes,partesinteressadas}]{spc}{stakeholders}
+\DeclareCanvasRegion[alias={equipe}]{spc}{team}
+\DeclareCanvasRegion[alias={premissas,subsidios,inputs}]{spc}{assumptions}
+\DeclareCanvasRegion[alias={entregas}]{spc}{deliverables}
+\DeclareCanvasRegion[alias={riscos}]{spc}{risks}
+\DeclareCanvasRegion[alias={esforco}]{spc}{effort}
+\DeclareCanvasPalette{spc}{default}{\ckXpalette}
+\DeclareCanvasLayout{spc}{original}{100}{60}{%
+  \ckXframe
+  \ckXcol{0}{1}{why}{problems}{goals}%
+  \ckXcol{1}{2}{what}{nfr}{fr}%
+  \ckXcol{2}{3}{who}{stakeholders}{team}%
+  \ckXcolsplit{3}{4}{how}{assumptions}{5}{when}{deliverables}%
+  \ckXcol{4}{6}{howmuch}{risks}{effort}%
+  \CanvasFooter}
+\DeclareCanvasLayout{spc}{stakeholders}{100}{60}{%
+  \ckXframe
+  \ckXcol{0}{3}{who}{stakeholders}{team}%
+  \ckXcol{1}{1}{why}{problems}{goals}%
+  \ckXcol{2}{2}{what}{nfr}{fr}%
+  \ckXcolsplit{3}{4}{how}{assumptions}{5}{when}{deliverables}%
+  \ckXcol{4}{6}{howmuch}{risks}{effort}%
+  \CanvasFooter}
+\DeclareCanvasLayout{spc}{problems}{100}{60}{%
+  \ckXframe
+  \ckXcol{0}{1}{why}{problems}{goals}%
+  \ckXcol{1}{3}{who}{stakeholders}{team}%
+  \ckXcol{2}{2}{what}{nfr}{fr}%
+  \ckXcolsplit{3}{4}{how}{assumptions}{5}{when}{deliverables}%
+  \ckXcol{4}{6}{howmuch}{risks}{effort}%
+  \CanvasFooter}
+\DeclareCanvasVariant{spc}{datawarehouse}{dw}{original}{}
+\DeclareCanvasVariantAlias{spc}{default,standard}{original}
+\DeclareCanvasVariantAlias{spc}{dw,warehouse}{datawarehouse}
+\CanvasGeometry{spc}{a4}{gw=100,gh=68.6}
+\CanvasGeometry{spc}{letter}{gw=100,gh=75.5,font=1.05}
+
+\endinput
+%%
+%% End of file `canvaskit-spc.def'.
