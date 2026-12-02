@@ -1,7 +1,7 @@
 
-# canvas
+# canvaskit
 
-<!-- Generated from canvas.dtx; edit the DTX source. -->
+<!-- Generated from canvaskit.dtx; edit the DTX source. -->
 
 Planning canvases drawn with TikZ: the Business Model Canvas, the Lean
 Canvas, the Software Project Canvas and others, one canvas per page, filled
@@ -10,7 +10,7 @@ from cards written in the LaTeX source.
 ```latex
 \documentclass{article}
 \usepackage[a4paper,landscape,margin=10mm]{geometry}
-\usepackage{canvas}
+\usepackage{canvaskit}
 \pagestyle{empty}
 \begin{document}
 \begin{bmc}[title=City bike sharing,author=Team A,date=2026-12-02]
@@ -54,32 +54,32 @@ footer of every canvas; it claims no ownership of them. Keep the footer
 
 ## Installation
 
-The package is distributed as `canvas.dtx` and `canvas.ins`:
+The package is distributed as `canvaskit.dtx` and `canvaskit.ins`:
 
 ```sh
-tex canvas.ins          # writes canvas.sty and the other extracted files
+tex canvaskit.ins          # writes canvaskit.sty and the other extracted files
 ```
 
-Copy `canvas.sty` to a directory searched by TeX, for example
-`TEXMFHOME/tex/latex/canvas/`.
+Copy `canvaskit.sty` to a directory searched by TeX, for example
+`TEXMFHOME/tex/latex/canvaskit/`.
 
 ## Documentation
 
-- `canvas.pdf`: user manual, canvas theory and documented implementation.
-- `canvas-quickref-en.pdf`, `canvas-quickref-pt.pdf`: quick references.
-- `canvas-examples.pdf`: every canvas and variant, in colour.
+- `canvaskit.pdf`: user manual, canvas theory and documented implementation.
+- `canvaskit-quickref-en.pdf`, `canvaskit-quickref-pt.pdf`: quick references.
+- `canvaskit-examples.pdf`: every canvas and variant, in colour.
 
 To build them:
 
 ```sh
-tex canvas.ins
-pdflatex canvas.dtx
-makeindex -s gind.ist -o canvas.ind canvas.idx
-makeindex -s gglo.ist -o canvas.gls canvas.glo
-pdflatex canvas.dtx
-pdflatex canvas-quickref-en.tex
-pdflatex canvas-quickref-pt.tex
-pdflatex canvas-examples.tex
+tex canvaskit.ins
+pdflatex canvaskit.dtx
+makeindex -s gind.ist -o canvaskit.ind canvaskit.idx
+makeindex -s gglo.ist -o canvaskit.gls canvaskit.glo
+pdflatex canvaskit.dtx
+pdflatex canvaskit-quickref-en.tex
+pdflatex canvaskit-quickref-pt.tex
+pdflatex canvaskit-examples.tex
 ```
 
 or `make all` (Unix) or `build.bat` (Windows).
@@ -88,9 +88,9 @@ or `make all` (Unix) or `build.bat` (Windows).
 
 | File | Role |
 |------|------|
-| `canvas.dtx` | Single source: code, manual and the extracted files |
-| `canvas.ins` | Installer; regenerated from `canvas.dtx` |
-| `README.md`, `canvas-quickref-*.tex`, `canvas-examples.tex` | Extracted from `canvas.dtx` |
+| `canvaskit.dtx` | Single source: code, manual and the extracted files |
+| `canvaskit.ins` | Installer; regenerated from `canvaskit.dtx` |
+| `README.md`, `canvaskit-quickref-*.tex`, `canvaskit-examples.tex` | Extracted from `canvaskit.dtx` |
 
 ## Licence
 
