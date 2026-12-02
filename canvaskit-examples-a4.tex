@@ -1,0 +1,298 @@
+
+% Generated from canvaskit.dtx. Edit the DTX source.
+% !TeX program = pdflatex
+% Every canvas and variant of the canvaskit package on A4 paper.
+% All projects, people and figures are fictional.
+\documentclass[a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\newcommand\ExamplePaper{A4}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}
+\usepackage[brazilian,english]{babel}
+\usepackage[hidelinks]{hyperref}
+\usepackage[all]{canvaskit}
+\usecanvas{team}
+\setlength\parskip{.4em}
+\newcommand\Note[1]{\par\noindent\textsf{\small #1}\par}
+\begin{document}
+\title{\textsf{canvaskit} examples on \ExamplePaper}
+\author{Every canvas and variant; all projects are fictional}
+\date{Version \canvaskitversion}
+\maketitle
+
+This document is portrait.  Every canvas below the inline examples gets a
+landscape page of its own (page mode); the PDF page is turned, so a viewer
+shows it upright.  The geometry tuned for \ExamplePaper\ is chosen
+automatically (\texttt{paper=auto}).
+
+\section*{Inline: a minipage beside text}
+
+\noindent
+\begin{minipage}[c]{.48\textwidth}
+\begin{swot}[title=Campus cafeteria]
+  \card{s}{Central location}
+  \card{w}{Long queues at noon}
+  \card{o}{Mobile ordering}
+  \card{t}{New food court}
+\end{swot}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\textwidth}
+The SWOT analysis on the left sits in a minipage of 48\,\% of the text
+width.  Inside a box the canvas is drawn inline: as wide as the line,
+with the proportions of its geometry, and it never breaks across pages.
+Its base font is small, so short cards work best; text that does not fit
+its region shrinks.
+\end{minipage}
+
+\section*{Inline: two canvases side by side}
+
+\noindent
+\begin{minipage}[t]{.49\textwidth}
+\begin{vpc}[variant=profile,title=Commuter]
+  \card{jobs}{Get to work on time}
+  \card{pains}{Traffic jams}
+  \card{gains}{Exercise on the way}
+\end{vpc}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\textwidth}
+\begin{vpc}[variant=map,title=Bike sharing]
+  \card{products}{Docked bikes, app}
+  \card{painrelievers}{Bike lanes, no parking}
+  \card{gaincreators}{Ride counter in the app}
+\end{vpc}
+\end{minipage}
+
+\section*{Inline: a figure with a caption}
+
+\begin{figure}[h]
+\centering
+\begin{empathymap}[title=First-year student]
+  \card{says}{``I don't want to bother the teacher''}
+  \card{thinks}{Am I the only one who does not get it?}
+  \card{does}{Studies alone at night}
+  \card{feels}{Anxious before tests}
+  \card{persona}{Ana, 18}
+\end{empathymap}
+\caption{An Empathy Map in a figure (inline mode).}
+\end{figure}
+
+\section*{Page mode}
+The following pages show every canvas and variant on its own page, with
+colour, theme and language options.
+
+\begin{bmc}[title=City bike sharing,author=Team A,date=2026-12-02,
+    version=3,order]
+  \card{partners}{City council}
+  \card{partners}{Bike maker}
+  \card{activities}{Fleet maintenance}
+  \card{activities}{Rebalancing bikes}
+  \card{resources}{Bikes and docks}
+  \card{resources}{App}
+  \card{value}{A bike within five minutes of home}
+  \card[red]{value}{No parking, no theft}
+  \card{relationships}{Self-service}
+  \card{channels}{App and docking stations}
+  \card{segments}{Commuters without a car}
+  \card{segments}{Tourists}
+  \card{costs}{Bikes, docks, staff}
+  \card{revenue}{Monthly pass}
+  \card{revenue}{Advertising on docks}
+\end{bmc}
+
+\begin{bmc}[variant=questions,theme=bw,title=Black and white theme]
+  \card{value}{Guides stay visible in filled regions (variant
+    \texttt{questions})}
+\end{bmc}
+
+\begin{bmc}[lang=pt,theme=gray,style=notes,title=Tema cinza e notas]
+  \card{proposta}{Bicicleta a cinco minutos de casa}
+  \card[orange!30]{segmentos}{Quem vai ao trabalho sem carro}
+\end{bmc}
+
+\begin{vpc}[title=Bike sharing]
+  \card{products}{Docked bikes}
+  \card{products}{App}
+  \card{gaincreators}{Ride counter}
+  \card{painrelievers}{No parking needed}
+  \card{gains}{Exercise on the way}
+  \card{pains}{Traffic jams}
+  \card{jobs}{Get to work on time}
+\end{vpc}
+
+\begin{vpc}[variant=profile,lang=pt,title=Ciclista]
+  \card{tarefas}{Chegar ao trabalho na hora}
+  \card{dores}{Engarrafamento}
+  \card{ganhos}{Exerc\'icio no caminho}
+\end{vpc}
+
+\begin{vpc}[variant=map,color=teal,title=Tinted with teal]
+  \card{products}{Docked bikes}
+  \card{painrelievers}{No parking needed}
+\end{vpc}
+
+\begin{leancanvas}[title=StudyBuddy,order]
+  \card{problem}{Students study alone before exams}
+  \card{solution}{Match students by course and schedule}
+  \card{metrics}{Weekly study sessions}
+  \card{uvp}{Find a study partner in your course in one minute}
+  \card{advantage}{Data from the university}
+  \card{channels}{Course pages}
+  \card{segments}{First-year students}
+  \card{costs}{Hosting, two developers}
+  \card{revenue}{Licence to universities}
+\end{leancanvas}
+
+\begin{leancanvas}[variant=current,lang=pt,title=StudyBuddy]
+  \card{problema}{Estudar sozinho antes das provas}
+  \card{alternativas}{Grupos de mensagens}
+  \card{conceito}{Tinder dos estudos}
+  \card{adotantes}{Calouros de c\'alculo}
+\end{leancanvas}
+
+\begin{empathymap}[title=First-year student]
+  \card{persona}{Ana, 18, first in her family at university}
+  \card{says}{``I don't want to bother the teacher''}
+  \card{thinks}{Am I the only one who does not get it?}
+  \card{does}{Studies alone at night}
+  \card{feels}{Anxious before tests}
+\end{empathymap}
+
+\begin{empathymap}[variant=xplane,title=First-year student]
+  \card{who}{Ana, 18, first in her family at university}
+  \card{need}{Pass calculus in the first term}
+  \card{see}{Classmates who seem to understand}
+  \card{say}{``I'll study on the weekend''}
+  \card{do}{Skips office hours}
+  \card{hear}{``Calculus fails half the class''}
+  \card{thinkfeel}{Fear of letting her family down}
+  \card{pains}{Fear of failing}
+  \card{gains}{A study group}
+\end{empathymap}
+
+\begin{journeymap}[stages={Discover,Enrol,Study,Graduate},
+    emotions={1,-2,0,3},title={Ana, first-year student}]
+  \card{actions/1}{Sees the course online}
+  \card{actions/2}{Fills paper forms}
+  \card{actions/Study}{Attends classes}
+  \card{actions/4}{Defends final project}
+  \card{touchpoints/1}{Website}
+  \card{touchpoints/2}{Secretary's office}
+  \card{thoughts/2}{Why so much paper?}
+  \card[stage=Graduate]{thoughts}{It was worth it}
+  \card{pains/2}{Long queues}
+  \card{opportunities/2}{Online enrolment}
+\end{journeymap}
+
+\begin{journeymap}[lang=pt,title=Jornada padr\~ao (etapas do arquivo de idioma)]
+  \card{acoes/1}{V\^e um an\'uncio}
+  \card{acoes/compra}{Paga pelo aplicativo}
+\end{journeymap}
+
+\begin{swot}[title=Campus cafeteria]
+  \card{s}{Central location}
+  \card{s}{Loyal customers}
+  \card{w}{Long queues at noon}
+  \card{o}{Mobile ordering}
+  \card{t}{New food court}
+\end{swot}
+
+\begin{swot}[variant=plain,lang=pt,title=FOFA sem eixos]
+  \card{forcas}{Localiza\c{c}\~ao central}
+  \card{fraquezas}{Filas ao meio-dia}
+\end{swot}
+
+\begin{swot}[variant=tows,title=Campus cafeteria]
+  \card{s}{Central location}
+  \card{w}{Long queues}
+  \card{o}{Mobile ordering}
+  \card{t}{New food court}
+  \card{so}{Order ahead, pick up at the counter}
+  \card{wo}{App removes the queue}
+  \card{st}{Loyalty card against the food court}
+  \card{wt}{Second counter at noon}
+\end{swot}
+
+\begin{pmcanvas}[lang=pt,author=Ana Souza,title=Matr\'icula online em um
+    dia]
+  \card{justificativas}{Filas de uma semana}
+  \card{objsmart}{Matr\'icula em um dia at\'e mar\c{c}o de 2027}
+  \card{beneficios}{Menos filas, menos papel}
+  \card{produto}{Sistema de matr\'icula online}
+  \card{requisitos}{Login institucional}
+  \card{stakeholders}{Secretaria, alunos}
+  \card{equipe}{Dois desenvolvedores, uma analista}
+  \card{premissas}{Sistema acad\^emico tem API}
+  \card{entregas}{Prot\'otipo, piloto, implanta\c{c}\~ao}
+  \card{restricoes}{Or\c{c}amento fixo}
+  \card{riscos}{Integra\c{c}\~ao com o legado}
+  \card{linhadotempo}{Piloto em dezembro}
+  \card{custos}{R\$ 120 mil}
+\end{pmcanvas}
+
+\begin{pmcanvas}[variant=questions,author=Ana Souza,
+    title=Online enrolment in one day]
+  \card{product}{Online enrolment system}
+  \card{risks}{Legacy integration}
+\end{pmcanvas}
+
+\begin{spc}[title=Online enrolment,date=March 2027]
+  \card{problems}{Queues at the secretary's office}
+  \card{goals}{Enrolment in one day}
+  \card{stakeholders}{Students, secretary}
+  \card{risks}{Legacy integration}
+\end{spc}
+
+\begin{spc}[variant=stakeholders,title=Online enrolment]
+  \card{stakeholders}{Students, secretary}
+\end{spc}
+
+\begin{spc}[variant=problems,lang=pt,title=Matr\'icula online]
+  \card{problems}{Filas na secretaria}
+\end{spc}
+
+\begin{dwcanvas}[title=Student success]
+  \card{bi}{Dropout by course and term}
+  \card{sources}{Academic records}
+\end{dwcanvas}
+
+\begin{dscanvas}[title=Dropout prediction]
+  \card{problems}{Which students are likely to drop out?}
+  \card{sources}{Enrolment and grades, 2015--2026}
+\end{dscanvas}
+
+\begin{hopecanvas}[title=Sokrates]
+  \card{purpose}{Every student learns to ask good questions}
+  \card{value}{A tutor that asks instead of answering}
+\end{hopecanvas}
+
+\begin{hopecanvas}[variant=sokrates2026,roof=false,style=list]
+  \card{value}{A tutor that asks instead of answering}
+\end{hopecanvas}
+
+\begin{sematcanvas}[title=Library loans]
+  \card{sponsor}{Library director}
+  \card{opportunity}{Loans by phone}
+  \card{team}{Three developers}
+\end{sematcanvas}
+
+\begin{sematcanvas}[variant=areas,title=Library loans]
+  \card{sponsor}{Library director}
+\end{sematcanvas}
+
+\begin{endogdc}[lang=pt]
+  \card{problema}{Ciclo da \'agua}
+  \card{mecanicas}{Cartas de evapora\c{c}\~ao e chuva}
+\end{endogdc}
+
+\begin{teamcanvas}[title=Sokrates team]
+  \card{people}{Ana --- design}
+  \card{people}{Rui --- data}
+  \card{purpose}{Teach with AI, responsibly}
+  \card{values}{Openness}
+\end{teamcanvas}
+
+\begin{teamcanvas}[variant=workshop,lang=pt,title=Equipe Sokrates]
+  \card{proposito}{Ensinar com IA de forma respons\'avel}
+\end{teamcanvas}
+\end{document}
