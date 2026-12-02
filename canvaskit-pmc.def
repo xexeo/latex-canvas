@@ -1,0 +1,90 @@
+%%
+%% This is file `canvaskit-pmc.def',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% canvaskit.dtx  (with options: `pmc')
+%% This is a generated file. Edit canvaskit.dtx, not this file.
+%% Copyright (C) 2026 by Geraldo Xexeo.
+%% Distributed under the MIT License.
+%% The canvases drawn by this package belong to their authors and keep
+%% their own licences; see the manual, canvaskit.pdf.
+\ProvidesFile{canvaskit-pmc.def}[2026/12/02 v2.0.0 canvaskit: Project Model Canvas]
+\DeclareCanvasType{pmc}{environment=pmcanvas}
+\DeclareCanvasRegion[alias={justificativas,justificativa,past,passado}]
+  {pmc}{justifications}
+\DeclareCanvasRegion[alias={objsmart,smart,objetivo,objetivosmart,goal}]
+  {pmc}{objective}
+\DeclareCanvasRegion[alias={beneficios,future,futuro}]{pmc}{benefits}
+\DeclareCanvasRegion[alias={produto}]{pmc}{product}
+\DeclareCanvasRegion[alias={requisitos}]{pmc}{requirements}
+\DeclareCanvasRegion[alias={stakeholdersexternos,fatoresexternos,
+  externalfactors}]{pmc}{stakeholders}
+\DeclareCanvasRegion[alias={equipe}]{pmc}{team}
+\DeclareCanvasRegion[alias={premissas}]{pmc}{assumptions}
+\DeclareCanvasRegion[alias={gruposdeentregas,grupodeentregas,entregas,
+  deliverablegroups}]{pmc}{deliverables}
+\DeclareCanvasRegion[alias={restricoes}]{pmc}{constraints}
+\DeclareCanvasRegion[alias={riscos}]{pmc}{risks}
+\DeclareCanvasRegion[alias={linhadotempo,cronograma,schedule}]{pmc}{timeline}
+\DeclareCanvasRegion[alias={custos}]{pmc}{costs}
+\DeclareCanvasPalette{pmc}{default}{%
+  \CanvasSlotHTML{1}{FFE699}{C99700}\CanvasSlotHTML{2}{DCC8F7}{7E4FC0}%
+  \CanvasSlotHTML{3}{FFD5AE}{D9731F}\CanvasSlotHTML{4}{B5E3FF}{1C88C7}%
+  \CanvasSlotHTML{5}{CFF0A6}{5A9A12}\CanvasColor{line}{black!25}%
+  \CanvasColorHTML{bg}{FFFFFF}}
+\gdef\ckPMC#1{%
+  \CanvasFrame{5.4}{3}%
+  \CanvasField{0}{0}{25}{5}{gp}{author}%
+  \CanvasField{25}{0}{75}{5}{pitch}{title}%
+  \CanvasRegionStyle{title color=band}%
+  \pgfmathsetmacro\ckA{\CanvasTop+#1}%
+  \ifdim#1pt>0pt
+    \pgfmathsetmacro\ckQh{#1}%
+    \CanvasHBand[align=center]{0}{\CanvasTop}{20}{\ckQh}{1}{why}%
+    \CanvasHBand[align=center]{20}{\CanvasTop}{20}{\ckQh}{2}{what}%
+    \CanvasHBand[align=center]{40}{\CanvasTop}{20}{\ckQh}{3}{who}%
+    \CanvasHBand[align=center]{60}{\CanvasTop}{20}{\ckQh}{4}{how}%
+    \CanvasHBand[align=center]{80}{\CanvasTop}{20}{\ckQh}{5}{whenhowmuch}%
+  \fi
+  \pgfmathsetmacro\ckH{\CanvasBottom-\ckA}%
+  \pgfmathsetmacro\ckJa{\ckH*\CanvasParam{c1a}{.27}}%
+  \pgfmathsetmacro\ckJb{\ckH*\CanvasParam{c1b}{.22}}%
+  \pgfmathsetmacro\ckJc{\ckH-\ckJa-\ckJb}%
+  \pgfmathsetmacro\ckYb{\ckA+\ckJa}\pgfmathsetmacro\ckYc{\ckYb+\ckJb}%
+  \CanvasRegion[subtitle=justifications-sub]{justifications}%
+    {0}{\ckA}{20}{\ckJa}{1}%
+  \CanvasRegion{objective}{0}{\ckYb}{20}{\ckJb}{1}%
+  \CanvasRegion[subtitle=benefits-sub]{benefits}{0}{\ckYc}{20}{\ckJc}{1}%
+  \pgfmathsetmacro\ckRb{\ckH-\ckJa}%
+  \CanvasRegion{product}{20}{\ckA}{20}{\ckJa}{2}%
+  \CanvasRegion{requirements}{20}{\ckYb}{20}{\ckRb}{2}%
+  \pgfmathsetmacro\ckSa{\ckH*\CanvasParam{c3a}{.40}}%
+  \pgfmathsetmacro\ckSc{\ckH*\CanvasParam{c34c}{.24}}%
+  \pgfmathsetmacro\ckSb{\ckH-\ckSa-\ckSc}%
+  \pgfmathsetmacro\ckYs{\ckA+\ckSa}\pgfmathsetmacro\ckYr{\ckYs+\ckSb}%
+  \CanvasRegion[subtitle=stakeholders-sub]{stakeholders}%
+    {40}{\ckA}{20}{\ckSa}{3}%
+  \CanvasRegion{team}{40}{\ckYs}{20}{\ckSb}{3}%
+  \CanvasRegion{assumptions}{60}{\ckA}{20}{\ckSa}{4}%
+  \CanvasRegion{deliverables}{60}{\ckYs}{20}{\ckSb}{4}%
+  \CanvasRegion{constraints}{40}{\ckYr}{40}{\ckSc}{4}%
+  \pgfmathsetmacro\ckTa{\ckH*\CanvasParam{c5a}{.35}}%
+  \pgfmathsetmacro\ckTc{\ckH*\CanvasParam{c5c}{.24}}%
+  \pgfmathsetmacro\ckTb{\ckH-\ckTa-\ckTc}%
+  \pgfmathsetmacro\ckYt{\ckA+\ckTa}\pgfmathsetmacro\ckYu{\ckYt+\ckTb}%
+  \CanvasRegion{risks}{80}{\ckA}{20}{\ckTa}{5}%
+  \CanvasRegion{timeline}{80}{\ckYt}{20}{\ckTb}{5}%
+  \CanvasRegion{costs}{80}{\ckYu}{20}{\ckTc}{5}%
+  \CanvasFooter[name]}
+\DeclareCanvasLayout{pmc}{original}{100}{60}{\ckPMC{0}}
+\DeclareCanvasLayout{pmc}{questions}{100}{60}{\ckPMC{2.8}}
+\DeclareCanvasVariantAlias{pmc}{default,standard,template}{original}
+\DeclareCanvasVariantAlias{pmc}{perguntas}{questions}
+\CanvasGeometry{pmc}{a4}{gw=100,gh=68.6}
+\CanvasGeometry{pmc}{letter}{gw=100,gh=75.5,font=1.05}
+
+\endinput
+%%
+%% End of file `canvaskit-pmc.def'.
