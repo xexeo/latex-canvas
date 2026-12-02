@@ -1,0 +1,66 @@
+%%
+%% This is file `canvaskit-bmc.def',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% canvaskit.dtx  (with options: `bmc')
+%% This is a generated file. Edit canvaskit.dtx, not this file.
+%% Copyright (C) 2026 by Geraldo Xexeo.
+%% Distributed under the MIT License.
+%% The canvases drawn by this package belong to their authors and keep
+%% their own licences; see the manual, canvaskit.pdf.
+\ProvidesFile{canvaskit-bmc.def}[2026/12/02 v2.0.0 canvaskit: Business Model Canvas]
+\DeclareCanvasType{bmc}{environment=bmc}
+\DeclareCanvasRegion[alias={keypartners,parcerias,parceiros},order=8]{bmc}{partners}
+\DeclareCanvasRegion[alias={keyactivities,atividades},order=7]{bmc}{activities}
+\DeclareCanvasRegion[alias={keyresources,recursos},order=6]{bmc}{resources}
+\DeclareCanvasRegion[alias={valuepropositions,proposition,proposta,
+  propostadevalor,valor},order=2]{bmc}{value}
+\DeclareCanvasRegion[alias={customerrelationships,relacionamento,
+  relacionamentos},order=4]{bmc}{relationships}
+\DeclareCanvasRegion[alias={canais},order=3]{bmc}{channels}
+\DeclareCanvasRegion[alias={customersegments,segmentos,clientes},order=1]
+  {bmc}{segments}
+\DeclareCanvasRegion[alias={coststructure,custos},order=9]{bmc}{costs}
+\DeclareCanvasRegion[alias={revenuestreams,receitas,receita},order=5]
+  {bmc}{revenue}
+\DeclareCanvasPalette{bmc}{default}{%
+  \CanvasSlotHTML{1}{DEEAF6}{2F5597}\CanvasSlotHTML{2}{FFF2CC}{9C6500}%
+  \CanvasSlotHTML{3}{E2F0D9}{3B6E22}\CanvasSlotHTML{4}{F8D9D9}{A32020}%
+  \CanvasSlotHTML{5}{DCEFD3}{2E6B30}\CanvasColor{line}{black!25}}
+\gdef\ckBMCheader{%
+  \CanvasFrame{5.4}{3}%
+  \CanvasName{0}{0}{33}{5}%
+  \CanvasField{33}{0}{31}{5}{designedfor}{title}%
+  \CanvasField{64}{0}{16}{5}{designedby}{author}%
+  \CanvasField{80}{0}{11}{5}{on}{date}%
+  \CanvasField{91}{0}{9}{5}{iteration}{version}%
+  \CanvasRegionStyle{title color=band}%
+  \pgfmathsetmacro\ckA{\CanvasTop}%
+  \pgfmathsetmacro\ckB{\CanvasTop+\CanvasParam{split}{.67}*%
+    (\CanvasBottom-\CanvasTop)}%
+  \pgfmathsetmacro\ckH{\ckB-\ckA}%
+  \pgfmathsetmacro\ckHH{\ckH/2}%
+  \pgfmathsetmacro\ckM{\ckA+\ckHH}%
+  \pgfmathsetmacro\ckF{\CanvasBottom-\ckB}}
+\DeclareCanvasLayout{bmc}{standard}{100}{60}{%
+  \ckBMCheader
+  \CanvasRegion{partners}{0}{\ckA}{20}{\ckH}{1}%
+  \CanvasRegion{activities}{20}{\ckA}{20}{\ckHH}{1}%
+  \CanvasRegion{resources}{20}{\ckM}{20}{\ckHH}{1}%
+  \CanvasRegion{value}{40}{\ckA}{20}{\ckH}{2}%
+  \CanvasRegion{relationships}{60}{\ckA}{20}{\ckHH}{3}%
+  \CanvasRegion{channels}{60}{\ckM}{20}{\ckHH}{3}%
+  \CanvasRegion{segments}{80}{\ckA}{20}{\ckH}{3}%
+  \CanvasRegion{costs}{0}{\ckB}{50}{\ckF}{4}%
+  \CanvasRegion{revenue}{50}{\ckB}{50}{\ckF}{5}%
+  \CanvasFooter}
+\DeclareCanvasVariant{bmc}{questions}{bmc}{standard}{guides=always}
+\DeclareCanvasVariantAlias{bmc}{default,original}{standard}
+\CanvasGeometry{bmc}{a4}{gw=100,gh=68.6,split=.67}
+\CanvasGeometry{bmc}{letter}{gw=100,gh=75.5,split=.70,font=1.05}
+
+\endinput
+%%
+%% End of file `canvaskit-bmc.def'.
