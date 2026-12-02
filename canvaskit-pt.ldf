@@ -1,0 +1,319 @@
+%%
+%% This is file `canvaskit-pt.ldf',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% canvaskit.dtx  (with options: `pt')
+%% This is a generated file. Edit canvaskit.dtx, not this file.
+%% Copyright (C) 2026 by Geraldo Xexeo.
+%% Distributed under the MIT License.
+%% The canvases drawn by this package belong to their authors and keep
+%% their own licences; see the manual, canvaskit.pdf.
+\ProvidesFile{canvaskit-pt.ldf}[2026/12/02 v2.0.0 canvaskit: textos em portugues]
+\DeclareCanvasLabels{*}{pt}{project=PROJETO:,
+  launch=DATA DO LAN\c{C}AMENTO:,designedfor=Projetado para,
+  designedby=Projetado por,on=Data,iteration=Vers\~ao,persona=Persona,
+  why=POR QU\^E?,what=O QU\^E?,who=QUEM?,how=COMO?,when=QUANDO?,
+  where=ONDE?,howmuch=QUANTO?,whenhowmuch=QUANDO E QUANTO?}
+\DeclareCanvasLabels{bmc}{pt}{name=Canvas de Modelo de Neg\'ocios,
+  credit={The Business Model Canvas, de Strategyzer AG (strategyzer.com),
+    licenciado sob CC BY-SA 3.0},
+  partners=Parcerias Principais,activities=Atividades-Chave,
+  resources=Recursos Principais,value=Proposta de Valor,
+  relationships=Relacionamento com Clientes,channels=Canais,
+  segments=Segmentos de Clientes,costs=Estrutura de Custos,
+  revenue=Fontes de Receita}
+\DeclareCanvasGuides{bmc}{pt}{
+  partners={Quem nos ajuda? Que fornecedores e aliados fazem o que n\~ao
+    fazemos sozinhos?},
+  activities={O que precisamos fazer bem para entregar a proposta de
+    valor?},
+  resources={De que ativos (pessoas, dados, dinheiro, conhecimento) o
+    modelo depende?},
+  value={Que problema resolvemos e que benef\'{\i}cio entregamos a cada
+    segmento?},
+  relationships={Como conquistamos, mantemos e ampliamos cada segmento?},
+  channels={Como alcan\c{c}amos os clientes e entregamos o valor?},
+  segments={Para quem criamos valor? Quem \'e mais importante?},
+  costs={Quais os principais custos, e que atividades e recursos os
+    geram?},
+  revenue={Pelo que os clientes v\~ao pagar, e como?}}
+\DeclareCanvasLabels{lean}{pt}{name=Lean Canvas,
+  credit={Lean Canvas, de Ash Maurya (leanstack.com), adaptado do Business
+    Model Canvas; CC BY-SA 3.0},
+  iteration=Itera\c{c}\~ao,problem=Problema,
+  alternatives=Alternativas Existentes,solution=Solu\c{c}\~ao,
+  metrics=M\'etricas-Chave,uvp=Proposta \'Unica de Valor,
+  concept=Conceito de Alto N\'{\i}vel,advantage=Vantagem Injusta,
+  channels=Canais,segments=Segmentos de Clientes,
+  earlyadopters=Primeiros Adotantes,costs=Estrutura de Custos,
+  revenue=Fontes de Receita}
+\DeclareCanvasGuides{lean}{pt}{
+  problem={Os tr\^es principais problemas do segmento.},
+  alternatives={Como esses problemas s\~ao resolvidos hoje?},
+  solution={As tr\^es principais funcionalidades que atacam os
+    problemas.},
+  metrics={Que poucos n\'umeros mostram que est\'a funcionando?},
+  uvp={Uma mensagem clara: por que voc\^e \'e diferente e merece
+    aten\c{c}\~ao.},
+  concept={Uma analogia do tipo \emph{X para Y}.},
+  advantage={Algo que n\~ao pode ser facilmente copiado ou comprado.},
+  channels={Caminhos at\'e os clientes.},
+  segments={Clientes e usu\'arios-alvo.},
+  earlyadopters={Quem mais sofre o problema e vai experimentar primeiro?},
+  costs={Aquisi\c{c}\~ao de clientes, distribui\c{c}\~ao, hospedagem,
+    pessoas.},
+  revenue={Modelo de receita, valor do cliente no tempo, receita,
+    margem.}}
+\DeclareCanvasLabels{spc}{pt}{name=Software Project Canvas,
+  project=SISTEMA:,
+  credit={Software Project Canvas \textcopyright{} 2021 de Geraldo
+    Xex\'eo, licenciado sob CC BY-SA 4.0},
+  design={Design original de Yasmin Lima},
+  problems=Problemas \& Oportunidades,goals=Objetivos \& Metas,
+  nfr=Requisitos N\~ao Funcionais \& Restri\c{c}\~oes,
+  fr=Requisitos Funcionais,stakeholders=Partes Interessadas,team=Equipe,
+  assumptions=Subs\'{\i}dios \& Premissas,deliverables=Entregas,
+  risks=Riscos,effort=Esfor\c{c}o,
+  problems-hint={Reclama\c{c}\~oes \textbar{} Sugest\~oes de Melhoria},
+  goals-hint={Que interven\c{c}\~oes devem ser feitas no neg\'ocio
+    \textbar{} O que o neg\'ocio deve passar a fazer \textbar{} Que
+    resultados de neg\'ocio devem ser alcan\c{c}ados},
+  nfr-hint={Desempenho exigido \textbar{} Caracter\'{\i}sticas n\~ao
+    funcionais},
+  fr-hint={O que o software vai fazer \textbar{} Funcionalidades},
+  stakeholders-hint={Quem \'e afetado \textbar{} Quem afeta \textbar{}
+    Quem compra \textbar{} Quem vai usar},
+  team-hint={Quem vai desenvolver},
+  assumptions-hint={O que \'e necess\'ario para fazer o software
+    \textbar{} O que \'e necess\'ario para o projeto acontecer \textbar{}
+    O que \'e necess\'ario para o produto dar certo},
+  deliverables-hint={Roadmap do produto \textbar{} Prazos para entrega
+    dos requisitos},
+  risks-hint={Causas \textbar{} Chance \textbar{} Impacto},
+  effort-hint={Pap\'eis \textbar{} Pessoas/m\^es}}
+\DeclareCanvasLabels{dw}{pt}{name=Data Warehouse Project Canvas,
+  project=PROJETO:,
+  credit={Data Warehouse Project Canvas \textcopyright{} 2021 de Geraldo
+    Xex\'eo, licenciado sob CC BY-SA 4.0},
+  problems=Problemas \& Oportunidades,benefits=Benef\'{\i}cios,
+  sources=Sistemas Fonte,bi=Demandas de BI,
+  stakeholders=Partes Interessadas,team=Equipe,
+  commitments=Compromissos \& Premissas,deliverables=Entregas,
+  risks=Riscos,investment=Investimento,
+  benefits-hint={Soft \textbar{} Hard; qualitativos \textbar{}
+    quantitativos; subjetivos \textbar{} objetivos},
+  sources-hint={Sistemas e outras fontes de dados que podem ser usados},
+  bi-hint={Que perguntas podem ser respondidas \textbar{} Que
+    informa\c{c}\~oes s\~ao necess\'arias},
+  commitments-hint={O que \'e necess\'ario para o projeto dar certo},
+  investment-hint={Pap\'eis \textbar{} Pessoas/m\^es \textbar{}
+    Infraestrutura}}
+\DeclareCanvasLabels{ds}{pt}{name=Data Science Canvas,
+  credit={Data Science Canvas \textcopyright{} 2022 de Geraldo Xex\'eo,
+    licenciado sob CC BY-SA 4.0},
+  design={Design original de Yasmin Lima},
+  stakeholders=Partes Interessadas,problems=Problemas,
+  data=Dados Necess\'arios,sources=Fontes de Dados,
+  visualizations=Visualiza\c{c}\~oes,steps=Passos e Entregas}
+\DeclareCanvasGuides{ds}{pt}{
+  stakeholders={Quem pede, quem decide, quem usa os resultados?},
+  problems={Que pergunta ou decis\~ao os dados devem apoiar?},
+  data={Que vari\'aveis e que granularidade s\~ao necess\'arias?},
+  sources={De onde v\^em os dados, e quem \'e o dono deles?},
+  visualizations={Como os resultados ser\~ao mostrados e usados?},
+  steps={Marcos e entregas ao longo do tempo.}}
+\DeclareCanvasLabels{hope}{pt}{name={HoPE Canvas: Casa da Express\~ao do
+    Prop\'osito},
+  credit={HoPE Canvas (House of Purpose Expression), de Claudio
+    Dipolitto, 2021},
+  credit-sokrates2026={HoPE Canvas de Claudio Dipolitto (2021); leiaute
+    de 2026 do projeto SokratesAI},
+  world=O que o mundo precisa,can=O que podemos fazer,love=O que amamos,
+  purpose=Prop\'osito,project=Projeto,
+  purpose-sub=amplo e ambicioso,project-sub=focado e alcan\c{c}\'avel,
+  opportunities=Oportunidades e Desafios,
+  partners=Apoiadores e Parceiros,activities=Atividades,
+  resources=Recursos,value=Valor Compartilhado,
+  relationship=Relacionamento,channels=Canais,
+  needs=Necessidades e Ganhos,beneficiaries=Benefici\'arios,
+  costs=Custos Compartilhados,directcosts=Custos Diretos,
+  sustain=O que Sustenta o Prop\'osito,
+  sustain-sub=indicadores de impacto,gains=Ganhos Compartilhados,
+  funding=Financiamento e Receitas}
+\DeclareCanvasGuides{hope}{pt}{
+  world={A que necessidades da sociedade o prop\'osito responde?},
+  can={Que compet\^encias podemos oferecer?},
+  love={O que nos move; nossos valores.},
+  opportunities={Tend\^encias e problemas que abrem caminho.},
+  partners={Quem apoia, financia ou cocria?},
+  activities={O que precisamos fazer?},
+  resources={O que precisamos ter?},
+  value={Que valor \'e criado para todos os envolvidos?},
+  relationship={Como nos relacionamos com cada grupo?},
+  channels={Como chegamos at\'e eles?},
+  needs={O que os benefici\'arios precisam e esperam?},
+  beneficiaries={Quem se beneficia?},
+  costs={Custos divididos pela rede.},
+  directcosts={Custos da nossa pr\'opria opera\c{c}\~ao.},
+  sustain={Que indicadores mostram que o prop\'osito est\'a sendo
+    cumprido?},
+  gains={Ganhos para a sociedade e os parceiros.},
+  funding={Editais, contratos e modelos de receita.}}
+\DeclareCanvasLabels{semat}{pt}{name=Canvas SEMAT,
+  credit={\textcopyright{} 2016 Geraldo Xex\'eo. Alfas do n\'ucleo
+    Essence da OMG},
+  project=Projeto:,customer=CLIENTE,solution=SOLU\c{C}\~AO,
+  endeavor=EMPREENDIMENTO,stakeholders=Partes Interessadas,
+  sponsor=Patrocinador,opportunity=Oportunidades,
+  requirements=Requisitos,system=Sistema de Software,work=Trabalho,
+  team=Equipe,wayofworking=Forma de Trabalho}
+\DeclareCanvasGuides{semat}{pt}{
+  stakeholders={Pessoas, grupos ou organiza\c{c}\~oes que afetam o
+    sistema ou s\~ao afetados por ele.},
+  opportunity={A situa\c{c}\~ao que torna adequado desenvolver ou mudar
+    o sistema.},
+  requirements={O que o sistema deve fazer para aproveitar a oportunidade
+    e satisfazer as partes interessadas.},
+  system={O software, o hardware e os dados que geram valor.},
+  work={Atividade que envolve esfor\c{c}o para alcan\c{c}ar um
+    resultado.},
+  team={As pessoas ativamente envolvidas no trabalho.},
+  wayofworking={As pr\'aticas e ferramentas que a equipe usa, adaptadas
+    ao trabalho.}}
+\DeclareCanvasLabels{endogdc}{pt}{name=ENDO-GDC,
+  credit={ENDO-GDC \textcopyright{} 2019--2021 LUDES/COPPE/UFRJ
+    (B.\,B. Taucei e G. Xex\'eo), Licen\c{c}a MIT},
+  problem=Problema,player=Jogador/Aluno,content=Conte\'udo Pedag\'ogico,
+  story=Hist\'oria,learning=Objetivos de Aprendizado,
+  feedback=Feedbacks Educativos,aesthetics=Est\'etica,
+  dynamics=Din\^amicas,mechanics=Mec\^anicas,goals=Objetivos do Jogo,
+  inspirations=Inspira\c{c}\~oes,constraints=Restri\c{c}\~oes}
+\DeclareCanvasGuides{endogdc}{pt}{
+  problem={Que problema real os jogadores devem aprender a enfrentar?},
+  player={Quem joga, o que j\'a sabe e o que o motiva.},
+  content={Que conhecimento o jogo deve transmitir?},
+  story={Cen\'ario, personagens e enredo que d\~ao sentido ao jogo.},
+  learning={O que os jogadores devem saber fazer depois de jogar?},
+  feedback={Como o jogo mostra progresso e erros?},
+  aesthetics={Que emo\c{c}\~oes o jogo deve despertar?},
+  dynamics={Que comportamentos surgem durante o jogo?},
+  mechanics={Regras, a\c{c}\~oes e componentes.},
+  goals={Como o jogador vence ou termina?},
+  inspirations={Jogos e obras que inspiram este.},
+  constraints={Limites de tempo, or\c{c}amento, plataforma e
+    p\'ublico.}}
+\DeclareCanvasLabels{vpc}{pt}{name=Canvas da Proposta de Valor,
+  credit={The Value Proposition Canvas, de Strategyzer AG
+    (strategyzer.com), licenciado sob CC BY-SA 3.0},
+  valuemap=Proposta de Valor,profile=Segmento de Clientes,
+  products=Produtos e Servi\c{c}os,gaincreators=Criadores de Ganho,
+  painrelievers=Analg\'esicos,jobs=Tarefas do Cliente,gains=Ganhos,
+  pains=Dores}
+\DeclareCanvasGuides{vpc}{pt}{
+  products={O que oferecemos: produtos e servi\c{c}os em que a proposta
+    se apoia.},
+  gaincreators={Como criam os ganhos que o cliente espera ou que o
+    surpreenderiam?},
+  painrelievers={Como aliviam as dores antes, durante e depois da
+    tarefa?},
+  jobs={O que o cliente tenta realizar: tarefas funcionais, sociais e
+    emocionais.},
+  gains={Resultados e benef\'{\i}cios que o cliente quer.},
+  pains={Maus resultados, riscos e obst\'aculos ligados \`as tarefas.}}
+\DeclareCanvasLabels{empathy}{pt}{name=Mapa de Empatia,
+  credit={Mapa de empatia segundo Dave Gray (XPLANE, 2010)},
+  credit-xplane={Empathy Map Canvas \textcopyright{} 2017 Dave Gray,
+    xplane.com},
+  persona=Persona,says=Diz,thinks=Pensa,does=Faz,feels=Sente,
+  who=QUEM \'e a pessoa com quem queremos ter empatia?,
+  need=O que ela precisa FAZER?,see=O que ela V\^E?,
+  say=O que ela DIZ?,do=O que ela FAZ?,hear=O que ela OUVE?,
+  thinkfeel=O que ela PENSA e SENTE?,pains=DORES,gains=GANHOS}
+\DeclareCanvasGuides{empathy}{pt}{
+  persona={Quem \'e o usu\'ario? Nome, papel, situa\c{c}\~ao.},
+  says={Cita\c{c}\~oes e falas ouvidas em entrevistas.},
+  thinks={O que ocupa a mente; o que talvez n\~ao diga.},
+  does={A\c{c}\~oes e comportamentos observados.},
+  feels={Emo\c{c}\~oes, preocupa\c{c}\~oes e esperan\c{c}as.},
+  who={Quem \'e a pessoa; em que situa\c{c}\~ao est\'a; qual o seu
+    papel?},
+  need={O que ela precisa fazer de diferente? Que decis\~ao deve tomar?
+    Como saberemos que teve sucesso?},
+  see={O que ela v\^e no mercado, ao redor, no que os outros fazem?},
+  say={O que a ouvimos dizer? O que podemos imaginar que diga?},
+  do={O que ela faz hoje? Que comportamento observamos?},
+  hear={O que ela ouve dos outros, de colegas, da m\'{\i}dia?},
+  thinkfeel={Quais s\~ao as suas preocupa\c{c}\~oes, medos e
+    aspira\c{c}\~oes?},
+  pains={Medos, frustra\c{c}\~oes e ansiedades.},
+  gains={Desejos, necessidades, esperan\c{c}as e sonhos.}}
+\DeclareCanvasLabels{cjm}{pt}{name=Mapa da Jornada do Cliente,
+  credit={Mapa da jornada do cliente (formato comum de design de
+    servi\c{c}os; ver Kalbach, \emph{Mapping Experiences}, 2016)},
+  persona=Persona e cen\'ario,
+  default-stages={Descoberta,Considera\c{c}\~ao,Compra,Uso,
+    Fideliza\c{c}\~ao},
+  default-stage-keys={descoberta,consideracao,compra,uso,fidelizacao},
+  actions=A\c{c}\~oes,touchpoints=Pontos de Contato,
+  thoughts=Pensamentos,emotions=Emo\c{c}\~oes,pains=Dores,
+  opportunities=Oportunidades}
+\DeclareCanvasGuides{cjm}{pt}{
+  actions={O que o cliente faz em cada etapa?},
+  touchpoints={Onde ele nos encontra: canais, pessoas, produtos?},
+  thoughts={O que ele pensa e pergunta?},
+  emotions={Como ele se sente, de $-3$ a $+3$?},
+  pains={O que d\'a errado ou o incomoda?},
+  opportunities={O que podemos melhorar?}}
+\DeclareCanvasLabels{swot}{pt}{name=An\'alise FOFA (SWOT),
+  credit={An\'alise SWOT/FOFA (t\'ecnica de planejamento estrat\'egico dos
+    anos 1960); matriz TOWS segundo H. Weihrich (1982)},
+  tows=TOWS,
+  helpful=Ajuda,harmful=Atrapalha,internal=Origem interna,
+  external=Origem externa,
+  strengths=For\c{c}as,weaknesses=Fraquezas,
+  opportunities=Oportunidades,threats=Amea\c{c}as,
+  so={FO: usar for\c{c}as para aproveitar oportunidades},
+  wo={FrO: superar fraquezas com oportunidades},
+  st={FA: usar for\c{c}as para evitar amea\c{c}as},
+  wt={FrA: reduzir fraquezas e evitar amea\c{c}as}}
+\DeclareCanvasGuides{swot}{pt}{
+  strengths={O que fazemos bem? Que recursos temos?},
+  weaknesses={O que fazemos mal? O que nos falta?},
+  opportunities={Que tend\^encias ou aberturas podemos usar?},
+  threats={O que pode nos prejudicar: concorrentes, regras, mudan\c{c}as?}}
+\DeclareCanvasLabels{pmc}{pt}{name=Project Model Canvas,
+  credit={Project Model Canvas de Jos\'e Finocchio J\'unior
+    (pmcanvas.com.br, 2013), distribu\'{\i}do sob licen\c{c}a Creative
+    Commons},
+  gp=GP,pitch=PITCH,
+  justifications=Justificativas,justifications-sub=Passado,
+  objective=Obj SMART,benefits=Benef\'{\i}cios,benefits-sub=Futuro,
+  product=Produto,requirements=Requisitos,
+  stakeholders=Stakeholders,stakeholders-sub={Externos \& Fatores
+    Externos},
+  team=Equipe,assumptions=Premissas,deliverables=Grupos de Entregas,
+  constraints=Restri\c{c}\~oes,risks=Riscos,timeline=Linha do Tempo,
+  costs=Custos}
+\DeclareCanvasGuides{pmc}{pt}{
+  justifications={Problemas que a organiza\c{c}\~ao enfrenta hoje e
+    necessidades n\~ao atendidas.},
+  objective={Espec\'{\i}fico, mensur\'avel, ating\'{\i}vel, realista e
+    temporiz\'avel.},
+  benefits={Como ser\'a o sucesso depois do projeto.},
+  product={O resultado final que o projeto entrega.},
+  requirements={O que o produto precisa ter para ser aceito.},
+  stakeholders={Pessoas e organiza\c{c}\~oes fora da equipe, e fatores
+    externos.},
+  team={Quem produz as entregas.},
+  assumptions={O que tomamos como verdadeiro sobre o ambiente.},
+  deliverables={Componentes do produto, agrupados.},
+  constraints={Limites que afetam o trabalho da equipe.},
+  risks={Eventos incertos que podem ajudar ou prejudicar o projeto.},
+  timeline={Quando cada grupo de entregas \'e entregue.},
+  costs={Custo estimado de cada grupo de entregas.}}
+
+\endinput
+%%
+%% End of file `canvaskit-pt.ldf'.
