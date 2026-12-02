@@ -14,8 +14,9 @@
 *.synctex.gz
 
 # Generated from canvaskit.dtx by tex canvaskit.ins.
-# canvaskit.ins, README.md and the .tex files are committed so that the
-# repository can be read and built without running docstrip first.
+# canvaskit.ins, README.md, the .tex files and the canvas (.def) and language
+# (.ldf) files are committed so that the repository can be read, and the
+# canvas files used as models, without running docstrip first.
 canvaskit.sty
 
 # Rendered pages and CTAN staging area
