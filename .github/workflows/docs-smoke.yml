@@ -29,7 +29,8 @@ jobs:
             canvaskit.dtx
             canvaskit-quickref-en.tex
             canvaskit-quickref-pt.tex
-            canvaskit-examples.tex
+            canvaskit-examples-a4.tex
+            canvaskit-examples-letter.tex
           latexmk_use_lualatex: ${{ matrix.engine == 'lualatex' }}
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
 
