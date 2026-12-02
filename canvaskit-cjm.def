@@ -1,0 +1,110 @@
+%%
+%% This is file `canvaskit-cjm.def',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% canvaskit.dtx  (with options: `cjm')
+%% This is a generated file. Edit canvaskit.dtx, not this file.
+%% Copyright (C) 2026 by Geraldo Xexeo.
+%% Distributed under the MIT License.
+%% The canvases drawn by this package belong to their authors and keep
+%% their own licences; see the manual, canvaskit.pdf.
+\ProvidesFile{canvaskit-cjm.def}[2026/12/02 v2.0.0 canvaskit: Customer Journey Map]
+\DeclareCanvasType{cjm}{environment=journeymap}
+\DeclareCanvasKey{stages}{}
+\DeclareCanvasKey{emotions}{}
+\gdef\ckCJMlanes{actions,touchpoints,thoughts,emotions,pains,opportunities}
+\DeclareCanvasRegion[alias={acoes,doing}]{cjm}{actions}
+\DeclareCanvasRegion[alias={pontosdecontato,canais,channels}]
+  {cjm}{touchpoints}
+\DeclareCanvasRegion[alias={pensamentos,thinking}]{cjm}{thoughts}
+\DeclareCanvasRegion[alias={emocoes,feelings}]{cjm}{emotions}
+\DeclareCanvasRegion[alias={dores,painpoints}]{cjm}{pains}
+\DeclareCanvasRegion[alias={oportunidades,ideas,ideias}]{cjm}{opportunities}
+\DeclareCanvasPalette{cjm}{default}{%
+  \CanvasSlotHTML{1}{DEEAF6}{2F5597}\CanvasSlotHTML{2}{E2F0D9}{3B6E22}%
+  \CanvasSlotHTML{3}{FFF2CC}{9C6500}\CanvasSlotHTML{4}{F2F2F2}{595959}%
+  \CanvasSlotHTML{5}{F8D9D9}{A32020}\CanvasSlotHTML{6}{EDE4F5}{6A3D9A}%
+  \CanvasSlotHTML{7}{E8E8E8}{1F3864}\CanvasColor{line}{white}}
+\DeclareCanvasSetup{cjm}{%
+  \edef\ckStages{\CanvasKeyValue{stages}}%
+  \ifx\ckStages\@empty
+    \CanvasGetLabel{default-stages}\ckStages
+    \CanvasGetLabel{default-stage-keys}\ckStageKeys
+  \else
+    \let\ckStageKeys\@empty
+  \fi
+  \global\let\ckStagesG\ckStages
+  \count@\z@
+  \@for\ckS:=\ckStages\do{\advance\count@\@ne
+    \expandafter\xdef\csname ckCJMstage\the\count@\endcsname
+      {\unexpanded\expandafter{\ckS}}%
+    \@for\ckL:=\ckCJMlanes\do{%
+      \edef\ckDo{\noexpand\DeclareCanvasRegion{cjm}{\ckL/\the\count@}%
+        \noexpand\DeclareCanvasAlias{cjm}{\ckL/\the\count@}%
+          {\ckL/\unexpanded\expandafter{\ckS}}}\ckDo}}%
+  \xdef\ckN{\the\count@}%
+  \count@\z@
+  \@for\ckS:=\ckStageKeys\do{\advance\count@\@ne
+    \@for\ckL:=\ckCJMlanes\do{%
+      \edef\ckDo{\noexpand\DeclareCanvasAlias{cjm}{\ckL/\the\count@}%
+        {\ckL/\ckS}}\ckDo}}}
+\DeclareCanvasLayout{cjm}{standard}{100}{60}{%
+  \CanvasFrame{5.4}{3}%
+  \CanvasName{0}{0}{40}{5}%
+  \CanvasField{40}{0}{44}{5}{persona}{title}%
+  \CanvasField{84}{0}{16}{5}{on}{date}%
+  \pgfmathsetmacro\ckLw{\CanvasParam{lanewidth}{15}}%
+  \pgfmathsetmacro\ckSh{\CanvasParam{stageheight}{3.6}}%
+  \pgfmathsetmacro\ckCw{(100-\ckLw)/\ckN}%
+  \pgfmathsetmacro\ckY{\CanvasTop+\ckSh}%
+  \pgfmathsetmacro\ckH{\CanvasBottom-\ckY}%
+  \foreach \ckI in {1,...,\ckN}{%
+    \pgfmathsetmacro\ckX{\ckLw+(\ckI-1)*\ckCw}%
+    \CanvasRegion[fill=cnv@band7,draw=cnv@line,title color=cnv@headtext,
+      align=center,title size=1.05,
+      text={\csname ckCJMstage\ckI\endcsname}]%
+      {stage}{\ckX}{\CanvasTop}{\ckCw}{\ckSh}{7}}%
+  \def\ckK{0}%
+  \pgfmathsetmacro\ckYY{\ckY}%
+  \@for\ckL:=\ckCJMlanes\do{%
+    \pgfmathsetmacro\ckK{int(\ckK+1)}%
+    \pgfmathsetmacro\ckLh{\CanvasParam{lane-\ckL}{1/6}*\ckH}%
+    \CanvasRegion[title color=band,title size=.95]%
+      {\ckL}{0}{\ckYY}{\ckLw}{\ckLh}{\ckK}%
+    \foreach \ckI in {1,...,\ckN}{%
+      \pgfmathsetmacro\ckX{\ckLw+(\ckI-1)*\ckCw}%
+      \CanvasRegion[title=none]{\ckL/\ckI}{\ckX}{\ckYY}{\ckCw}{\ckLh}{\ckK}}%
+    \def\ckE{emotions}%
+    \ifx\ckL\ckE\ckCJMcurve\fi
+    \pgfmathsetmacro\ckYY{\ckYY+\ckLh}}%
+  \CanvasFooter}
+\gdef\ckCJMcurve{%
+  \edef\ckEm{\CanvasKeyValue{emotions}}%
+  \ifx\ckEm\@empty\else
+    \pgfmathsetmacro\ckYm{\ckYY+\ckLh/2}%
+    \pgfmathsetmacro\ckAmp{.38*\ckLh/3}%
+    \path[draw=cnv@guide,dashed,line width=.4pt]
+      (\ckLw,\ckYm) -- (100,\ckYm);
+    \def\ckPts{}\count@\z@
+    \@for\ckV:=\ckEm\do{\advance\count@\@ne
+      \pgfmathsetmacro\ckPx{\ckLw+(\the\count@-.5)*\ckCw}%
+      \pgfmathsetmacro\ckPy{\ckYm-max(-3,min(3,\ckV))*\ckAmp}%
+      \edef\ckPts{\ckPts(\ckPx,\ckPy)}%
+      \pgfmathparse{\ckV<0?"cnv@bad":"cnv@good"}%
+      \edef\ckCol{\pgfmathresult}%
+      \path[fill=\ckCol] (\ckPx,\ckPy) circle[radius=.35\CanvasUnit];}%
+    \ifnum\count@>1
+      \edef\ckTmp{\noexpand\path[draw=cnv@band4,line width=1.2pt]
+        plot[smooth,tension=.6] coordinates {\ckPts};}\ckTmp
+    \fi
+  \fi}
+\DeclareCanvasVariantAlias{cjm}{default,original}{standard}
+\CanvasGeometry{cjm}{a4}{gw=100,gh=68.6,lanewidth=15,stageheight=3.6}
+\CanvasGeometry{cjm}{letter}{gw=100,gh=75.5,lanewidth=16,stageheight=3.8,
+  font=1.03}
+
+\endinput
+%%
+%% End of file `canvaskit-cjm.def'.
