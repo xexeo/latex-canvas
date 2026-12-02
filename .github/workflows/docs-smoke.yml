@@ -1,0 +1,40 @@
+name: Documentation smoke test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+concurrency:
+  group: docs-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    name: ${{ matrix.engine }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [pdflatex, lualatex]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile manual, quick references and examples
+        uses: xu-cheng/latex-action@v3
+        with:
+          pre_compile: tex -interaction=nonstopmode canvas.ins
+          root_file: |
+            canvas.dtx
+            canvas-quickref-en.tex
+            canvas-quickref-pt.tex
+            canvas-examples.tex
+          latexmk_use_lualatex: ${{ matrix.engine == 'lualatex' }}
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+
+      - name: Fail on overfull boxes
+        run: |
+          if grep -l 'Overfull' *.log; then
+            echo "Overfull boxes found"; exit 1
+          fi
