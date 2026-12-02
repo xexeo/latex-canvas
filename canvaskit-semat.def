@@ -1,0 +1,73 @@
+%%
+%% This is file `canvaskit-semat.def',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% canvaskit.dtx  (with options: `semat')
+%% This is a generated file. Edit canvaskit.dtx, not this file.
+%% Copyright (C) 2026 by Geraldo Xexeo.
+%% Distributed under the MIT License.
+%% The canvases drawn by this package belong to their authors and keep
+%% their own licences; see the manual, canvaskit.pdf.
+\ProvidesFile{canvaskit-semat.def}[2026/12/02 v2.0.0 canvaskit: SEMAT Canvas]
+\DeclareCanvasType{semat}{environment=sematcanvas}
+\DeclareCanvasRegion[alias={partes,partesinteressadas}]{semat}{stakeholders}
+\DeclareCanvasRegion[alias={patrocinador}]{semat}{sponsor}
+\DeclareCanvasRegion[alias={opportunities,oportunidade,oportunidades}]
+  {semat}{opportunity}
+\DeclareCanvasRegion[alias={requisitos}]{semat}{requirements}
+\DeclareCanvasRegion[alias={softwaresystem,sistema}]{semat}{system}
+\DeclareCanvasRegion[alias={trabalho}]{semat}{work}
+\DeclareCanvasRegion[alias={equipe}]{semat}{team}
+\DeclareCanvasRegion[alias={wayofwork,formadetrabalho,forma}]
+  {semat}{wayofworking}
+\DeclareCanvasPalette{semat}{default}{%
+  \CanvasColorHTML{bg}{D0CECE}\CanvasColor{line}{black!80}%
+  \CanvasColor{title}{black}\CanvasColor{name}{black}%
+  \CanvasColor{field}{white}\CanvasAllSlots{white}{black!60}}
+\DeclareCanvasPalette{semat}{essence}{%
+  \CanvasColor{bg}{white}\CanvasColor{line}{black!45}%
+  \CanvasSlotHTML{1}{D9EAD3}{38761D}\CanvasSlotHTML{2}{FFF2CC}{B07F00}%
+  \CanvasSlotHTML{3}{DDEBF7}{1F4E79}\CanvasColorHTML{name}{1F4E79}}
+\gdef\ckSemat#1{%
+  \CanvasFrame{4.4}{3.4}%
+  \CanvasRegionStyle{title size=1.25}%
+  \CanvasBar[fill=cnv@field,text=cnv@title,draw=cnv@line]%
+    {0.4}{0.4}{59.2}{3.6}{project}{title}%
+  \pgfmathsetmacro\ckA{\CanvasTop+#1}%
+  \pgfmathsetmacro\ckH{\CanvasBottom-\ckA}%
+  \pgfmathsetmacro\ckHH{\ckH/2}%
+  \pgfmathsetmacro\ckM{\ckA+\ckHH}%
+  \pgfmathsetmacro\ckT{\ckH/3}%
+  \pgfmathsetmacro\ckTA{\ckA+\ckT}%
+  \pgfmathsetmacro\ckTB{\ckA+2*\ckT}%
+  \pgfmathsetmacro\ckSY{\ckA+.8}%
+  \pgfmathsetmacro\ckSH{\CanvasParam{sponsor}{.28}*\ckHH}%
+  \pgfmathsetmacro\ckSK{\ckSH+1.4}%
+  \CanvasRegion[skip=\ckSK]{stakeholders}{0.4}{\ckA}{33}{\ckHH}{1}%
+  \CanvasRegion[dashed,rounded,title size=.95,fill=cnv@field]%
+    {sponsor}{19.4}{\ckSY}{13}{\ckSH}{1}%
+  \CanvasRegion{opportunity}{0.4}{\ckM}{33}{\ckHH}{1}%
+  \CanvasRegion{requirements}{33.4}{\ckA}{33}{\ckHH}{2}%
+  \CanvasRegion{system}{33.4}{\ckM}{33}{\ckHH}{2}%
+  \CanvasRegion{work}{66.4}{\ckA}{33.2}{\ckT}{3}%
+  \CanvasRegion{team}{66.4}{\ckTA}{33.2}{\ckT}{3}%
+  \CanvasRegion{wayofworking}{66.4}{\ckTB}{33.2}{\ckT}{3}%
+  \CanvasFooter[name]}
+\DeclareCanvasLayout{semat}{standard}{100}{60}{\ckSemat{0}}
+\DeclareCanvasLayout{semat}{areas}{100}{60}{%
+  \CanvasFrame{4.4}{3.4}%
+  \CanvasHBand{0.4}{\CanvasTop}{33}{2.6}{1}{customer}%
+  \CanvasHBand{33.4}{\CanvasTop}{33}{2.6}{2}{solution}%
+  \CanvasHBand{66.4}{\CanvasTop}{33.2}{2.6}{3}{endeavor}%
+  \ckSemat{2.6}}
+\DeclareCanvasVariant{semat}{areas}{semat}{areas}{color=essence}
+\DeclareCanvasVariantAlias{semat}{default,original}{standard}
+\DeclareCanvasVariantAlias{semat}{essence}{areas}
+\CanvasGeometry{semat}{a4}{gw=100,gh=68.6,sponsor=.28}
+\CanvasGeometry{semat}{letter}{gw=100,gh=75.5,sponsor=.26,font=1.05}
+
+\endinput
+%%
+%% End of file `canvaskit-semat.def'.
