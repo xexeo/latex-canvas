@@ -1,0 +1,112 @@
+%%
+%% This is file `canvaskit-hope.def',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% canvaskit.dtx  (with options: `hope')
+%% This is a generated file. Edit canvaskit.dtx, not this file.
+%% Copyright (C) 2026 by Geraldo Xexeo.
+%% Distributed under the MIT License.
+%% The canvases drawn by this package belong to their authors and keep
+%% their own licences; see the manual, canvaskit.pdf.
+\ProvidesFile{canvaskit-hope.def}[2026/12/02 v2.0.0 canvaskit: HoPE Canvas]
+\DeclareCanvasType{hope}{options={style=notes},environment=hopecanvas}
+\DeclareCanvasRegion[alias={mundo,worldneeds}]{hope}{world}
+\DeclareCanvasRegion[alias={podemos,candoo,wecando}]{hope}{can}
+\DeclareCanvasRegion[alias={amamos,welove}]{hope}{love}
+\DeclareCanvasRegion[alias={proposito}]{hope}{purpose}
+\DeclareCanvasRegion[alias={projeto}]{hope}{project}
+\DeclareCanvasRegion[alias={oportunidades,desafios,challenges}]
+  {hope}{opportunities}
+\DeclareCanvasRegion[alias={stakeholders,apoiadores,parceiros}]{hope}{partners}
+\DeclareCanvasRegion[alias={atividades}]{hope}{activities}
+\DeclareCanvasRegion[alias={recursos}]{hope}{resources}
+\DeclareCanvasRegion[alias={valor,valueproposition}]{hope}{value}
+\DeclareCanvasRegion[alias={relationships,relacionamento}]{hope}{relationship}
+\DeclareCanvasRegion[alias={canais}]{hope}{channels}
+\DeclareCanvasRegion[alias={necessidades,benefits}]{hope}{needs}
+\DeclareCanvasRegion[alias={beneficiarios}]{hope}{beneficiaries}
+\DeclareCanvasRegion[alias={custos,sharedcosts,custoscompartilhados}]
+  {hope}{costs}
+\DeclareCanvasRegion[alias={custosdiretos}]{hope}{directcosts}
+\DeclareCanvasRegion[alias={sustenta,impact,impacto}]{hope}{sustain}
+\DeclareCanvasRegion[alias={ganhos,collectivegains}]{hope}{gains}
+\DeclareCanvasRegion[alias={financiamento,receitas,revenue}]{hope}{funding}
+\DeclareCanvasPalette{hope}{default}{%
+  \CanvasColorHTML{roof}{DCEBF5}\CanvasColorHTML{roofline}{1F3864}%
+  \CanvasColorHTML{title}{1F3864}\CanvasColor{line}{cnv@title!55}%
+  \CanvasColorHTML{accent}{ED7D31}\CanvasColorHTML{note}{FFF2CC}%
+  \CanvasColorHTML{name}{17858A}%
+  \CanvasSlotHTML{8}{FFF2CC}{ED7D31}\CanvasSlotHTML{9}{DDEBF7}{1F3864}}
+\DeclareCanvasDecoration{hope}{roof}{%
+  \pgfmathsetmacro\ckR{\CanvasParam{roof}{25}}%
+  \pgfmathsetmacro\ckRa{.232*\ckR}\pgfmathsetmacro\ckRb{.248*\ckR}%
+  \pgfmathsetmacro\ckRc{.476*\ckR}\pgfmathsetmacro\ckRd{.204*\ckR}%
+  \pgfmathsetmacro\ckRe{.688*\ckR}\pgfmathsetmacro\ckRf{.844*\ckR}%
+  \pgfmathsetmacro\ckRg{.152*\ckR}\pgfmathsetmacro\ckRh{1.016*\ckR}%
+  \path[fill=cnv@roof,draw=cnv@roofline,line width=2\pgflinewidth]
+    (0,\ckR) -- (50,0.4) -- (100,\ckR) -- cycle;
+  \path (0,\ckR) -- node[pos=.42,sloped,anchor=south,yshift=.5em,
+      font=\CanvasFont{1.3}\bfseries,text=cnv@name]
+    {\CanvasLabel{name}} (50,0.4);
+  \CanvasRegion[fill=none,draw=none,align=center,
+    title color=cnv@roofline]{world}{37}{\ckRa}{26}{\ckRb}{0}%
+  \CanvasRegion[fill=none,draw=none,align=center,
+    title color=cnv@roofline]{can}{25.5}{\ckRc}{24}{\ckRd}{0}%
+  \CanvasRegion[fill=none,draw=none,align=center,
+    title color=cnv@roofline]{love}{50.5}{\ckRc}{24}{\ckRd}{0}%
+  \CanvasRegion[title=side,side=16,style=plain,subtitle=purpose-sub,
+    draw=cnv@accent]{purpose}{33.5}{\ckRe}{50}{\ckRg}{8}%
+  \CanvasRegion[title=side,side=16,style=plain,subtitle=project-sub,
+    draw=cnv@accent]{project}{33.5}{\ckRf}{58}{\ckRg}{8}%
+  \xdef\ckA{\ckRh}}
+\DeclareCanvasDecoration{hope}{noroof}{%
+  \CanvasRegion[title=side,side=21,style=plain,subtitle=purpose-sub,
+    draw=cnv@accent]{purpose}{21}{0.3}{79}{4.7}{8}%
+  \CanvasRegion[title=side,side=21,style=plain,subtitle=project-sub,
+    draw=cnv@accent]{project}{21}{5.1}{79}{4.7}{8}%
+  \xdef\ckA{10.1}}
+\gdef\ckHopeBody{%
+  \CanvasIf{roof}{\CanvasDecoration{roof}}{\CanvasDecoration{noroof}}%
+  \CanvasRegionStyle{align=center}%
+  \pgfmathsetmacro\ckB{\ckA+\CanvasParam{body}{.66}*(\CanvasBottom-\ckA)}%
+  \pgfmathsetmacro\ckH{\ckB-\ckA}%
+  \pgfmathsetmacro\ckHH{\ckH/2}%
+  \pgfmathsetmacro\ckM{\ckA+\ckHH}%
+  \pgfmathsetmacro\ckF{\CanvasBottom-\ckB}%
+  \CanvasRegion{opportunities}{0}{\ckA}{20}{\ckHH}{0}%
+  \CanvasRegion[title=left]{partners}{0}{\ckM}{20}{\ckHH}{0}%
+  \CanvasRegion{activities}{20}{\ckA}{20}{\ckHH}{0}%
+  \CanvasRegion{resources}{20}{\ckM}{20}{\ckHH}{0}%
+  \CanvasRegion{value}{40}{\ckA}{20}{\ckH}{0}%
+  \CanvasRegion{relationship}{60}{\ckA}{20}{\ckHH}{0}%
+  \CanvasRegion{channels}{60}{\ckM}{20}{\ckHH}{0}%
+  \CanvasRegion{needs}{80}{\ckA}{20}{\ckHH}{0}%
+  \CanvasRegion[title=right]{beneficiaries}{80}{\ckM}{20}{\ckHH}{0}}
+\DeclareCanvasLayout{hope}{original}{100}{60}{%
+  \CanvasFrame{0}{3}%
+  \ckHopeBody
+  \CanvasRegion{costs}{0}{\ckB}{50}{\ckF}{0}%
+  \CanvasRegion{gains}{50}{\ckB}{50}{\ckF}{0}%
+  \CanvasFooter}
+\DeclareCanvasLayout{hope}{sokrates2026}{100}{60}{%
+  \CanvasFrame{0}{3}%
+  \ckHopeBody
+  \CanvasRegion{costs}{0}{\ckB}{20}{\ckF}{0}%
+  \CanvasRegion{directcosts}{20}{\ckB}{20}{\ckF}{0}%
+  \CanvasRegion[subtitle=sustain-sub]{sustain}{40}{\ckB}{20}{\ckF}{9}%
+  \CanvasRegion{gains}{60}{\ckB}{20}{\ckF}{0}%
+  \CanvasRegion{funding}{80}{\ckB}{20}{\ckF}{0}%
+  \CanvasFooter}
+\DeclareCanvasVariantAlias{hope}{default,2021}{original}
+\DeclareCanvasVariantAlias{hope}{sokrates,2026}{sokrates2026}
+\CanvasGeometry{hope}{a4}{gw=100,gh=68.6,roof=25,body=.66}
+\CanvasGeometry{hope}{letter}{gw=100,gh=75.5,roof=26.5,body=.66,font=1.05}
+\CanvasGeometry[sokrates2026]{hope}{a4}{gw=100,gh=68.6,roof=24,body=.62}
+\CanvasGeometry[sokrates2026]{hope}{letter}{gw=100,gh=75.5,roof=25.5,
+  body=.63,font=1.05}
+
+\endinput
+%%
+%% End of file `canvaskit-hope.def'.
