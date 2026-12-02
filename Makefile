@@ -1,17 +1,17 @@
-# Makefile for the canvas package.
-#   make unpack    extract canvas.sty, README.md, quickrefs, examples, canvas.ins
-#   make doc       build the manual canvas.pdf
-#   make quickref  build canvas-quickref-en.pdf and canvas-quickref-pt.pdf
-#   make examples  build canvas-examples.pdf
+# Makefile for the canvaskit package.
+#   make unpack    extract canvaskit.sty, README.md, quickrefs, examples, canvaskit.ins
+#   make doc       build the manual canvaskit.pdf
+#   make quickref  build canvaskit-quickref-en.pdf and canvaskit-quickref-pt.pdf
+#   make examples  build canvaskit-examples.pdf
 #   make all       everything above
 #   make check     build with pdflatex and lualatex; fail on errors or overfull boxes
 #   make png       render the examples as PNG pages in png/
-#   make ctan      assemble ctan-submission/canvas-<version>.zip
+#   make ctan      assemble ctan-submission/canvaskit-<version>.zip
 #   make clean     remove auxiliary files
 
 ENGINE ?= pdflatex
 TEXFLAGS = -interaction=nonstopmode -halt-on-error -file-line-error
-PKG = canvas
+PKG = canvaskit
 QUICKREFS = $(PKG)-quickref-en $(PKG)-quickref-pt
 EXAMPLES = $(PKG)-examples
 
