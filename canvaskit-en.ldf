@@ -1,0 +1,297 @@
+%%
+%% This is file `canvaskit-en.ldf',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% canvaskit.dtx  (with options: `en')
+%% This is a generated file. Edit canvaskit.dtx, not this file.
+%% Copyright (C) 2026 by Geraldo Xexeo.
+%% Distributed under the MIT License.
+%% The canvases drawn by this package belong to their authors and keep
+%% their own licences; see the manual, canvaskit.pdf.
+\ProvidesFile{canvaskit-en.ldf}[2026/12/02 v2.0.0 canvaskit: English texts]
+\DeclareCanvasLabels{*}{en}{project=PROJECT:,launch=LAUNCH DATE:,
+  designedfor=Designed for,designedby=Designed by,on=Date,
+  iteration=Version,persona=Persona,why=WHY?,what=WHAT?,who=WHO?,
+  how=HOW?,when=WHEN?,where=WHERE?,howmuch=HOW MUCH?,
+  whenhowmuch=WHEN AND HOW MUCH?}
+\DeclareCanvasLabels{bmc}{en}{name=The Business Model Canvas,
+  credit={The Business Model Canvas by Strategyzer AG (strategyzer.com),
+    licensed under CC BY-SA 3.0},
+  partners=Key Partners,activities=Key Activities,resources=Key Resources,
+  value=Value Propositions,relationships=Customer Relationships,
+  channels=Channels,segments=Customer Segments,costs=Cost Structure,
+  revenue=Revenue Streams}
+\DeclareCanvasGuides{bmc}{en}{
+  partners={Who helps us? Which suppliers and allies do what we cannot do
+    alone?},
+  activities={What must we do well to deliver the value proposition?},
+  resources={Which assets (people, data, money, knowledge) does the model
+    need?},
+  value={Which problem do we solve, and what benefit do we deliver to each
+    segment?},
+  relationships={How do we win, keep and grow each segment?},
+  channels={How do we reach customers and deliver the value?},
+  segments={For whom do we create value? Who matters most?},
+  costs={What are the main costs, and which activities and resources cause
+    them?},
+  revenue={What will customers pay for, and how?}}
+\DeclareCanvasLabels{lean}{en}{name=Lean Canvas,
+  credit={Lean Canvas by Ash Maurya (leanstack.com), adapted from the
+    Business Model Canvas; CC BY-SA 3.0},
+  iteration=Iteration,problem=Problem,alternatives=Existing Alternatives,
+  solution=Solution,metrics=Key Metrics,uvp=Unique Value Proposition,
+  concept=High-Level Concept,advantage=Unfair Advantage,channels=Channels,
+  segments=Customer Segments,earlyadopters=Early Adopters,
+  costs=Cost Structure,revenue=Revenue Streams}
+\DeclareCanvasGuides{lean}{en}{
+  problem={Top three problems of the segment.},
+  alternatives={How are these problems solved today?},
+  solution={Top three features that address the problems.},
+  metrics={Which few numbers show that it works?},
+  uvp={One clear message: why you are different and worth attention.},
+  concept={An analogy of the form \emph{X for Y}.},
+  advantage={Something that cannot easily be copied or bought.},
+  channels={Paths to customers.},
+  segments={Target customers and users.},
+  earlyadopters={Who has the problem most and will try first?},
+  costs={Customer acquisition, distribution, hosting, people.},
+  revenue={Revenue model, lifetime value, revenue, margin.}}
+\DeclareCanvasLabels{spc}{en}{name=Software Project Canvas,
+  project=SYSTEM:,
+  credit={Software Project Canvas \textcopyright{} 2021 by Geraldo
+    Xex\'eo is licensed under CC BY-SA 4.0},
+  design={Original design by Yasmin Lima},
+  problems=Problems \& Opportunities,goals=Goals \& Targets,
+  nfr=Non-Functional Requirements \& Constraints,
+  fr=Functional Requirements,stakeholders=Stakeholders,team=Team,
+  assumptions=Inputs \& Assumptions,deliverables=Deliverables,
+  risks=Risks,effort=Effort,
+  problems-hint={Complaints \textbar{} Improvement suggestions},
+  goals-hint={Which interventions must be made in the business \textbar{}
+    What the business must start doing \textbar{} Which business results
+    must be reached},
+  nfr-hint={Required performance \textbar{} Non-functional
+    characteristics},
+  fr-hint={What the software will do \textbar{} Features},
+  stakeholders-hint={Who is affected \textbar{} Who affects \textbar{} Who
+    buys \textbar{} Who will use},
+  team-hint={Who will develop},
+  assumptions-hint={What is needed to build the software \textbar{} What
+    is needed for the project to happen \textbar{} What is needed for the
+    product to succeed},
+  deliverables-hint={Product roadmap \textbar{} Delivery dates of
+    requirements},
+  risks-hint={Causes \textbar{} Likelihood \textbar{} Impact},
+  effort-hint={Roles \textbar{} Person-months}}
+\DeclareCanvasLabels{dw}{en}{name=Data Warehouse Project Canvas,
+  project=PROJECT:,
+  credit={Data Warehouse Project Canvas \textcopyright{} 2021 by Geraldo
+    Xex\'eo is licensed under CC BY-SA 4.0},
+  problems=Problems \& Opportunities,benefits=Benefits,
+  sources=Source Systems,bi=BI Demands,stakeholders=Stakeholders,
+  team=Team,commitments=Commitments \& Assumptions,
+  deliverables=Deliverables,risks=Risks,investment=Investment,
+  benefits-hint={Soft \textbar{} Hard; qualitative \textbar{}
+    quantitative; subjective \textbar{} objective},
+  sources-hint={Systems and other data sources that can be used},
+  bi-hint={Which questions can be answered \textbar{} Which information
+    is needed},
+  commitments-hint={What is needed for the project to succeed},
+  investment-hint={Roles \textbar{} Person-months \textbar{}
+    Infrastructure}}
+\DeclareCanvasLabels{ds}{en}{name=Data Science Canvas,
+  credit={Data Science Canvas \textcopyright{} 2022 by Geraldo Xex\'eo is
+    licensed under CC BY-SA 4.0},
+  design={Original design by Yasmin Lima},
+  stakeholders=Stakeholders,problems=Problems,data=Data Needed,
+  sources=Data Sources,visualizations=Visualizations,
+  steps=Steps \& Deliverables}
+\DeclareCanvasGuides{ds}{en}{
+  stakeholders={Who asks, who decides, who uses the results?},
+  problems={Which question or decision should the data support?},
+  data={Which variables and granularity are needed?},
+  sources={Where do the data come from, and who owns them?},
+  visualizations={How will the results be shown and used?},
+  steps={Milestones and deliverables over time.}}
+\DeclareCanvasLabels{hope}{en}{name={HoPE Canvas: House of Purpose
+    Expression},
+  credit={HoPE Canvas (House of Purpose Expression) by Claudio Dipolitto,
+    2021},
+  credit-sokrates2026={HoPE Canvas by Claudio Dipolitto (2021); 2026
+    layout of the SokratesAI project},
+  world=The world needs\ldots,can=We can do\ldots,love=We love\ldots,
+  purpose=Purpose,project=Project,
+  purpose-sub={broad, ambitious goal},project-sub={focused, attainable
+    target},
+  opportunities={Opportunities, Challenges},
+  partners=Stakeholders and Partners,activities=Key Activities,
+  resources=Key Resources,value=Collective Value Proposition,
+  relationship=Relationships,channels=Channels,
+  needs=Needs and Expected Benefits,beneficiaries=Beneficiaries,
+  costs=Shared Costs,directcosts=Direct Costs,
+  sustain=What Sustains the Purpose,sustain-sub=impact indicators,
+  gains=Collective Gains,funding=Funding \& Revenues}
+\DeclareCanvasGuides{hope}{en}{
+  world={Which needs of society does the purpose answer?},
+  can={Which competences can we offer?},
+  love={What moves us; our values.},
+  opportunities={Trends and problems that open the way.},
+  partners={Who supports, funds or co-creates?},
+  activities={What must we do?},
+  resources={What do we need to have?},
+  value={What value is created for all involved?},
+  relationship={How do we engage each group?},
+  channels={How do we reach them?},
+  needs={What do the beneficiaries need and expect?},
+  beneficiaries={Who benefits?},
+  costs={Costs shared by the network.},
+  directcosts={Costs of our own operation.},
+  sustain={Which indicators show that the purpose is served?},
+  gains={Gains for society and partners.},
+  funding={Grants, contracts and revenue models.}}
+\DeclareCanvasLabels{semat}{en}{name=SEMAT Canvas,
+  credit={\textcopyright{} 2016 Geraldo Xex\'eo. Alphas from the OMG
+    Essence kernel},
+  project=Project:,customer=CUSTOMER,solution=SOLUTION,
+  endeavor=ENDEAVOR,stakeholders=Stakeholders,sponsor=Sponsor,
+  opportunity=Opportunities,requirements=Requirements,
+  system=Software System,work=Work,team=Team,wayofworking=Way of Work}
+\DeclareCanvasGuides{semat}{en}{
+  stakeholders={People, groups or organisations who affect or are
+    affected by the system.},
+  opportunity={The situation that makes it right to build or change the
+    system.},
+  requirements={What the system must do to address the opportunity and
+    satisfy the stakeholders.},
+  system={The software, hardware and data that provide value.},
+  work={Activity involving effort to achieve a result.},
+  team={The people actively engaged in the work.},
+  wayofworking={The practices and tools the team uses, tailored to the
+    work.}}
+\DeclareCanvasLabels{endogdc}{en}{name=ENDO-GDC,
+  credit={ENDO-GDC \textcopyright{} 2019--2021 LUDES/COPPE/UFRJ
+    (B.\,B. Taucei and G. Xex\'eo), MIT License},
+  problem=Problem,player=Player/Learner,content=Pedagogical Content,
+  story=Story,learning=Learning Goals,feedback=Educational Feedback,
+  aesthetics=Aesthetics,dynamics=Dynamics,mechanics=Mechanics,
+  goals=Game Goals,inspirations=Inspirations,constraints=Constraints}
+\DeclareCanvasGuides{endogdc}{en}{
+  problem={Which real problem should the players learn to face?},
+  player={Who plays, what they know and what motivates them.},
+  content={Which knowledge must the game carry?},
+  story={Setting, characters and plot that frame the play.},
+  learning={What should the players be able to do after playing?},
+  feedback={How does the game show progress and mistakes?},
+  aesthetics={Which emotions should the play evoke?},
+  dynamics={Which behaviours emerge during play?},
+  mechanics={Rules, actions and components.},
+  goals={How does a player win or finish?},
+  inspirations={Games and works that inspire this one.},
+  constraints={Limits of time, budget, platform and audience.}}
+\DeclareCanvasLabels{vpc}{en}{name=The Value Proposition Canvas,
+  credit={The Value Proposition Canvas by Strategyzer AG
+    (strategyzer.com), licensed under CC BY-SA 3.0},
+  valuemap=Value Proposition,profile=Customer Segment,
+  products=Products \& Services,gaincreators=Gain Creators,
+  painrelievers=Pain Relievers,jobs=Customer Jobs,gains=Gains,pains=Pains}
+\DeclareCanvasGuides{vpc}{en}{
+  products={What we offer: products and services the value proposition
+    builds on.},
+  gaincreators={How do they create the gains the customer expects or
+    would be surprised by?},
+  painrelievers={How do they ease the pains before, during and after the
+    job?},
+  jobs={What is the customer trying to get done: functional, social and
+    emotional jobs.},
+  gains={Outcomes and benefits the customer wants.},
+  pains={Bad outcomes, risks and obstacles related to the jobs.}}
+\DeclareCanvasLabels{empathy}{en}{name=Empathy Map,
+  credit={Empathy map after Dave Gray (XPLANE, 2010)},
+  credit-xplane={Empathy Map Canvas \textcopyright{} 2017 Dave Gray,
+    xplane.com},
+  persona=Persona,says=Says,thinks=Thinks,does=Does,feels=Feels,
+  who=WHO are we empathizing with?,need=What do they need to DO?,
+  see=What do they SEE?,say=What do they SAY?,do=What do they DO?,
+  hear=What do they HEAR?,thinkfeel=What do they THINK and FEEL?,
+  pains=PAINS,gains=GAINS}
+\DeclareCanvasGuides{empathy}{en}{
+  persona={Who is the user? Name, role, situation.},
+  says={Quotes and words heard in interviews.},
+  thinks={What occupies their mind; what they may not say.},
+  does={Actions and behaviour observed.},
+  feels={Emotions, worries and hopes.},
+  who={Who is the person; what situation are they in; what is their
+    role?},
+  need={What must they do differently? Which decision must they make? How
+    will we know they succeeded?},
+  see={What do they see in the market, around them, in what others do?},
+  say={What have we heard them say? What can we imagine them saying?},
+  do={What do they do today? What behaviour have we seen?},
+  hear={What do they hear from others, from colleagues, from the media?},
+  thinkfeel={What are their worries, fears and aspirations?},
+  pains={Fears, frustrations and anxieties.},
+  gains={Wants, needs, hopes and dreams.}}
+\DeclareCanvasLabels{cjm}{en}{name=Customer Journey Map,
+  credit={Customer journey map (a common service-design format; see
+    Kalbach, \emph{Mapping Experiences}, 2016)},
+  persona=Persona and scenario,
+  default-stages={Awareness,Consideration,Purchase,Use,Loyalty},
+  default-stage-keys={awareness,consideration,purchase,use,loyalty},
+  actions=Actions,touchpoints=Touchpoints,thoughts=Thoughts,
+  emotions=Emotions,pains=Pain points,opportunities=Opportunities}
+\DeclareCanvasGuides{cjm}{en}{
+  actions={What does the customer do in each stage?},
+  touchpoints={Where do they meet us: channels, people, products?},
+  thoughts={What do they think and ask?},
+  emotions={How do they feel, from $-3$ to $+3$?},
+  pains={What goes wrong or annoys them?},
+  opportunities={What could we improve?}}
+\DeclareCanvasLabels{swot}{en}{name=SWOT Analysis,
+  credit={SWOT analysis (a strategic planning technique of the 1960s);
+    TOWS matrix after H. Weihrich (1982)},
+  tows=TOWS,
+  helpful=Helpful,harmful=Harmful,internal=Internal origin,
+  external=External origin,
+  strengths=Strengths,weaknesses=Weaknesses,opportunities=Opportunities,
+  threats=Threats,so={SO: use strengths to seize opportunities},
+  wo={WO: overcome weaknesses with opportunities},
+  st={ST: use strengths to avoid threats},
+  wt={WT: reduce weaknesses and avoid threats}}
+\DeclareCanvasGuides{swot}{en}{
+  strengths={What do we do well? Which resources do we have?},
+  weaknesses={What do we do badly? What do we lack?},
+  opportunities={Which trends or openings can we use?},
+  threats={What could harm us: competitors, rules, changes?}}
+\DeclareCanvasLabels{pmc}{en}{name=Project Model Canvas,
+  credit={Project Model Canvas by Jos\'e Finocchio J\'unior (pmcanvas.com.br,
+    2013), distributed under a Creative Commons licence},
+  gp=PM,pitch=PITCH,
+  justifications=Justifications,justifications-sub=Past,
+  objective=SMART Objective,benefits=Benefits,benefits-sub=Future,
+  product=Product,requirements=Requirements,
+  stakeholders=Stakeholders,stakeholders-sub={External \& External
+    Factors},
+  team=Team,assumptions=Assumptions,deliverables=Deliverable Groups,
+  constraints=Constraints,risks=Risks,timeline=Timeline,costs=Costs}
+\DeclareCanvasGuides{pmc}{en}{
+  justifications={Problems the organisation faces today and needs not
+    met.},
+  objective={Specific, measurable, attainable, realistic, time-bound.},
+  benefits={What success looks like after the project.},
+  product={The final result the project delivers.},
+  requirements={What the product must have to be accepted.},
+  stakeholders={People and organisations outside the team, and external
+    factors.},
+  team={Who produces the deliverables.},
+  assumptions={What we take as true about the environment.},
+  deliverables={Components of the product, grouped.},
+  constraints={Limits that affect the work of the team.},
+  risks={Uncertain events that may help or harm the project.},
+  timeline={When each deliverable group is delivered.},
+  costs={Estimated cost of each deliverable group.}}
+
+\endinput
+%%
+%% End of file `canvaskit-en.ldf'.
