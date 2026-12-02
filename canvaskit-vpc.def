@@ -1,0 +1,97 @@
+%%
+%% This is file `canvaskit-vpc.def',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% canvaskit.dtx  (with options: `vpc')
+%% This is a generated file. Edit canvaskit.dtx, not this file.
+%% Copyright (C) 2026 by Geraldo Xexeo.
+%% Distributed under the MIT License.
+%% The canvases drawn by this package belong to their authors and keep
+%% their own licences; see the manual, canvaskit.pdf.
+\ProvidesFile{canvaskit-vpc.def}[2026/12/02 v2.0.0 canvaskit: Value Proposition Canvas]
+\DeclareCanvasType{vpc}{environment=vpc}
+\DeclareCanvasRegion[alias={productsandservices,products,services,
+  produtos,produtoseservicos}]{vpc}{products}
+\DeclareCanvasRegion[alias={gaincreator,criadoresdeganho,criadores}]
+  {vpc}{gaincreators}
+\DeclareCanvasRegion[alias={painreliever,analgesicos,aliviadores}]
+  {vpc}{painrelievers}
+\DeclareCanvasRegion[alias={customerjobs,tarefas,tarefasdocliente}]{vpc}{jobs}
+\DeclareCanvasRegion[alias={ganhos}]{vpc}{gains}
+\DeclareCanvasRegion[alias={dores}]{vpc}{pains}
+\DeclareCanvasPalette{vpc}{default}{%
+  \CanvasSlotHTML{1}{E8F0FA}{2F5597}\CanvasSlotHTML{2}{E2F0D9}{3B6E22}%
+  \CanvasSlotHTML{3}{FBE3E3}{A32020}\CanvasSlotHTML{4}{FFF5D6}{9C6500}%
+  \CanvasColor{line}{black!55}}
+\gdef\ckVPCheader{%
+  \CanvasFrame{5.4}{3}%
+  \CanvasName{0}{0}{40}{5}%
+  \CanvasField{40}{0}{36}{5}{designedfor}{title}%
+  \CanvasField{76}{0}{14}{5}{designedby}{author}%
+  \CanvasField{90}{0}{10}{5}{on}{date}%
+  \CanvasRegionStyle{title color=band}%
+  \pgfmathsetmacro\ckH{\CanvasBottom-\CanvasTop}}
+\gdef\ckVPCmap#1#2#3{%
+  \pgfmathsetmacro\ckHalf{#3/2}%
+  \pgfmathsetmacro\ckXm{#1+\ckHalf}\pgfmathsetmacro\ckYm{#2+\ckHalf}%
+  \CanvasRegion{products}{#1}{#2}{\ckHalf}{#3}{1}%
+  \CanvasRegion{gaincreators}{\ckXm}{#2}{\ckHalf}{\ckHalf}{2}%
+  \CanvasRegion{painrelievers}{\ckXm}{\ckYm}{\ckHalf}{\ckHalf}{3}%
+  \pgfmathsetmacro\ckYl{#2+#3+.3}%
+  \CanvasText[size=1.2,bold,align=center,color=cnv@name]%
+    {#1}{\ckYl}{#3}{2.4}{\CanvasLabel{valuemap}}}
+\gdef\ckVPCprofile#1#2#3{%
+  \pgfmathsetmacro\ckXa{#1-.70*#3}\pgfmathsetmacro\ckYa{#2-.70*#3}%
+  \pgfmathsetmacro\ckXb{#1+.02*#3}\pgfmathsetmacro\ckYb{#2+.02*#3}%
+  \pgfmathsetmacro\ckYc{#2-.55*#3}%
+  \pgfmathsetmacro\ckWq{.68*#3}\pgfmathsetmacro\ckWj{.80*#3}%
+  \pgfmathsetmacro\ckHj{1.1*#3}%
+  \pgfmathsetlengthmacro\ckR{#3*\CanvasUnit}%
+  \CanvasRegion[path={(#1,#2) ++(0pt,\ckR) arc[start angle=90,
+      end angle=-90,radius=\ckR] -- cycle}]%
+    {jobs}{\ckXb}{\ckYc}{\ckWj}{\ckHj}{4}%
+  \CanvasRegion[path={(#1,#2) -- ++(0pt,\ckR) arc[start angle=90,
+      end angle=180,radius=\ckR] -- cycle}]%
+    {gains}{\ckXa}{\ckYa}{\ckWq}{\ckWq}{2}%
+  \CanvasRegion[path={(#1,#2) -- ++(-\ckR,0pt) arc[start angle=180,
+      end angle=270,radius=\ckR] -- cycle}]%
+    {pains}{\ckXa}{\ckYb}{\ckWq}{\ckWq}{3}%
+  \pgfmathsetmacro\ckYl{#2+#3+.3}\pgfmathsetmacro\ckXl{#1-#3}%
+  \pgfmathsetmacro\ckWl{2*#3}%
+  \CanvasText[size=1.2,bold,align=center,color=cnv@name]%
+    {\ckXl}{\ckYl}{\ckWl}{2.4}{\CanvasLabel{profile}}}
+\DeclareCanvasLayout{vpc}{full}{100}{60}{%
+  \ckVPCheader
+  \pgfmathsetmacro\ckS{min(\ckH-4.5,\CanvasParam{side}{42})}%
+  \pgfmathsetmacro\ckY{\CanvasTop+(\ckH-\ckS-2.7)/2}%
+  \pgfmathsetmacro\ckX{25-\ckS/2}%
+  \ckVPCmap{\ckX}{\ckY}{\ckS}%
+  \pgfmathsetmacro\ckRr{\ckS/2}\pgfmathsetmacro\ckCy{\ckY+\ckRr}%
+  \pgfmathsetmacro\ckCx{75}%
+  \ckVPCprofile{\ckCx}{\ckCy}{\ckRr}%
+  \path[draw=cnv@line,line width=2pt,<->,>=stealth]
+    (46.5,\ckCy) -- (53.5,\ckCy);
+  \CanvasFooter}
+\DeclareCanvasLayout{vpc}{profile}{100}{60}{%
+  \ckVPCheader
+  \pgfmathsetmacro\ckRr{(\ckH-3.5)/2}%
+  \pgfmathsetmacro\ckCy{\CanvasTop+\ckRr+.3}%
+  \ckVPCprofile{50}{\ckCy}{\ckRr}%
+  \CanvasFooter}
+\DeclareCanvasLayout{vpc}{map}{100}{60}{%
+  \ckVPCheader
+  \pgfmathsetmacro\ckS{\ckH-3.5}%
+  \pgfmathsetmacro\ckX{50-\ckS/2}\pgfmathsetmacro\ckY{\CanvasTop+.3}%
+  \ckVPCmap{\ckX}{\ckY}{\ckS}%
+  \CanvasFooter}
+\DeclareCanvasVariantAlias{vpc}{default,standard,original}{full}
+\DeclareCanvasVariantAlias{vpc}{customer,customerprofile,perfil}{profile}
+\DeclareCanvasVariantAlias{vpc}{valuemap,mapa}{map}
+\CanvasGeometry{vpc}{a4}{gw=100,gh=68.6,side=42}
+\CanvasGeometry{vpc}{letter}{gw=100,gh=75.5,side=43,font=1.05}
+
+\endinput
+%%
+%% End of file `canvaskit-vpc.def'.
