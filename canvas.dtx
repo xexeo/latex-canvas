@@ -1,0 +1,3983 @@
+% \iffalse meta-comment
+%
+% Copyright (C) 2026 by Geraldo Xexéo
+%
+% This file may be distributed and/or modified under the
+% conditions of the MIT License.
+%
+% The canvases drawn by this package belong to their authors and keep
+% their own licences; see the section "Credits and licences" of the
+% manual.  The package does not claim ownership of any of them.
+%
+% \fi
+%
+%\iffalse
+%<package>\NeedsTeXFormat{LaTeX2e}[2020/10/01]
+%<package>\ProvidesPackage{canvas}[2026/12/02 v1.0.0 Planning canvases drawn with TikZ]
+%<*driver>
+\documentclass[a4paper]{ltxdoc}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}
+\usepackage[brazilian,main=english]{babel}
+\usepackage[a4paper,left=29mm,right=20mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{array,longtable,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\usepackage{canvas}
+\usepackage[hidelinks]{hyperref}
+\EnableCrossrefs
+\CodelineIndex
+\RecordChanges
+\setlength\parskip{.35em}
+\setlength\emergencystretch{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\setcounter{tocdepth}{2}
+\setlength\LTpre{.5em}
+\setlength\LTpost{.8em}
+\renewcommand\MacroFont{\ttfamily\fontsize{7.4}{8.6}\selectfont}
+\makeatletter
+\let\CNVPrintMacroName\PrintMacroName
+\renewcommand\PrintMacroName[1]{{%
+  \renewcommand\MacroFont{\ttfamily\fontsize{6}{7}\selectfont}%
+  \CNVPrintMacroName{#1}}}
+\let\CNVPrintDescribeMacro\PrintDescribeMacro
+\renewcommand\PrintDescribeMacro[1]{{%
+  \renewcommand\MacroFont{\ttfamily\fontsize{6}{7}\selectfont}%
+  \CNVPrintDescribeMacro{#1}}}
+\def\verbatim@font{\normalfont\ttfamily\small}
+\makeatother
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tikzset{
+  kg/.style={draw,rounded corners=2pt,inner sep=3pt,minimum height=5mm,
+    font=\sffamily\scriptsize,align=center},
+  kgprim/.style={kg,fill=blue!10,draw=blue!55!black},
+  kgcomp/.style={kg,fill=orange!15,draw=orange!70!black},
+  kgfam/.style={kg,fill=orange!15,draw=orange!70!black,text width=27mm},
+  kgsrc/.style={kg,dashed,fill=white,draw=black!55,text width=27mm},
+  kgedge/.style={-{Stealth[length=2mm]},draw=black!60},
+  kglab/.style={font=\sffamily\tiny,fill=white,inner sep=1pt,text=black!75}}
+\title{The \textsf{canvas} package\\[.3em]
+  \large Planning canvases drawn with Ti\emph{k}Z\\
+  User Manual and Documented Implementation}
+\author{Geraldo Xexéo}
+\date{Version \fileversion, \filedate}
+\GetFileInfo{canvas.sty}
+\makeindex
+\MakeShortVerb{\|}
+\begin{document}
+\DocInput{canvas.dtx}
+\clearpage
+\part{References and indexes}\label{part:reference}
+\begin{thebibliography}{99}\small
+\bibitem{avdiji2020}
+H.~Avdiji, D.~Elikan, S.~Missonier and Y.~Pigneur.
+A design theory for visual inquiry tools.
+\emph{Journal of the Association for Information Systems} 21(3):695--734,
+2020. doi:10.17705/1jais.00617.
+\bibitem{benkeltoum2026}
+N.~Benkeltoum.
+Reconciling complexity and simplicity in the Business Model Canvas design
+through metamodelling and domain-specific modelling.
+arXiv:2602.12721, 2026.
+\bibitem{dipolitto2021}
+C.~Dipolitto.
+HoPE Canvas: uma ferramenta para expressar seu prop\'osito.
+LinkedIn article, 12 February 2021.
+\url{https://www.linkedin.com/pulse/hope-canvas-uma-ferramenta-para-expressar-seu-claudio-dipolitto/}.
+\bibitem{finocchio2013}
+J.~Finocchio~Jr.
+\emph{Project Model Canvas: gerenciamento de projetos sem burocracia}.
+Elsevier, Rio de Janeiro, 2013.
+\bibitem{fritscher2010}
+B.~Fritscher and Y.~Pigneur.
+Supporting business model modelling: a compromise between creativity and
+constraints.
+In \emph{Task Models and Diagrams for User Interface Design (TAMODIA
+2009)}, LNCS 5963, pp.~28--43. Springer, 2010.
+\bibitem{gordijn2005}
+J.~Gordijn, A.~Osterwalder and Y.~Pigneur.
+Comparing two business model ontologies for designing e-business models
+and value constellations.
+In \emph{Proceedings of the 18th Bled eConference}, 2005.
+\bibitem{hunicke2004}
+R.~Hunicke, M.~LeBlanc and R.~Zubek.
+MDA: a formal approach to game design and game research.
+In \emph{Proceedings of the AAAI Workshop on Challenges in Game AI}, 2004.
+\bibitem{iacob2014}
+M.-E.~Iacob, L.\,O.~Meertens, H.~Jonkers et al.
+From enterprise architecture to business models and back.
+\emph{Software and Systems Modeling} 13(3), 2014.
+\bibitem{jacobson2012}
+I.~Jacobson, P.-W.~Ng, P.\,E.~McMahon, I.~Spence and S.~Lidman.
+The essence of software engineering: the SEMAT kernel.
+\emph{Communications of the ACM} 55(12):42--49, 2012.
+\bibitem{maurya2012}
+A.~Maurya.
+\emph{Running Lean: Iterate from Plan~A to a Plan That Works}.
+2nd edition, O'Reilly, 2012.
+\bibitem{meertens2012}
+L.\,O.~Meertens, M.-E.~Iacob, L.\,J.\,M.~Nieuwenhuis et al.
+Mapping the business model canvas to ArchiMate.
+In \emph{Proceedings of the ACM Symposium on Applied Computing (SAC
+2012)}, pp.~1694--1701, 2012. doi:10.1145/2245276.2232049.
+\bibitem{moller2022}
+F.~M\"oller and B.~Steffen.
+`License to VIT': a design taxonomy for visual inquiry tools.
+In \emph{Proceedings of the 55th Hawaii International Conference on System
+Sciences}, 2022. doi:10.24251/HICSS.2022.058.
+\bibitem{moody2009}
+D.\,L.~Moody.
+The ``physics'' of notations: toward a scientific basis for constructing
+visual notations in software engineering.
+\emph{IEEE Transactions on Software Engineering} 35(6):756--779, 2009.
+\bibitem{omg2014}
+Object Management Group.
+\emph{Essence -- Kernel and Language for Software Engineering Methods},
+version 1.0, 2014.
+\bibitem{osterwalder2004}
+A.~Osterwalder.
+\emph{The Business Model Ontology: A Proposition in a Design Science
+Approach}.
+PhD thesis, Universit\'e de Lausanne, 2004.
+\bibitem{osterwalder2010}
+A.~Osterwalder and Y.~Pigneur.
+\emph{Business Model Generation}.
+Wiley, 2010.
+\bibitem{taucei2019}
+B.\,B.~Taucei.
+\emph{ENDO-GDC: desenvolvimento de um game design canvas para concep\c{c}\~ao
+de jogos educativos end\'ogenos}.
+Master's dissertation, COPPE/UFRJ, Rio de Janeiro, 2019.
+\bibitem{thoring2019}
+K.~Thoring, R.\,M.~Mueller and P.~Badke-Schaub.
+Exploring the design space of innovation canvases.
+2019. TU Delft research repository.
+\bibitem{veiga2024}
+E.\,F.~Veiga, T.\,N.~Kudo and R.\,F.~Bulc\~ao-Neto.
+A canvas metamodel to bridging agile project planning and requirements
+engineering.
+In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
+2024)}, 2024. doi:10.29327/1407529.27-18.
+\end{thebibliography}
+\clearpage\PrintChanges
+\clearpage\PrintIndex
+\end{document}
+%</driver>
+% \fi
+%
+% \CheckSum{3308}
+%
+% \CharacterTable
+%  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
+%   Lower-case    \a\b\c\d\e\f\g\h\i\j\k\l\m\n\o\p\q\r\s\t\u\v\w\x\y\z
+%   Digits        \0\1\2\3\4\5\6\7\8\9
+%   Exclamation   \!     Double quote  \"     Hash (number) \#
+%   Dollar        \$     Percent       \%     Ampersand     \&
+%   Acute accent  \'     Left paren    \(     Right paren   \)
+%   Asterisk      \*     Plus          \+     Comma         \,
+%   Minus         \-     Point         \.     Solidus       \/
+%   Colon         \:     Semicolon     \;     Less than     \<
+%   Equals        \=     Greater than  \>     Question mark \?
+%   Commercial at \@     Left bracket  \[     Backslash     \\
+%   Right bracket \]     Circumflex    \^     Underscore    \_
+%   Grave accent  \`     Left brace    \{     Vertical bar  \|
+%   Right brace   \}     Tilde         \~}
+%
+% \changes{v1.0.0}{2026/12/02}{First release: canvas theory, declaration
+%   API, eight canvases (BMC, Lean, Software Project, Data Warehouse, Data
+%   Science, HoPE, SEMAT, ENDO-GDC) in English and Portuguese}
+%
+% \maketitle
+%
+% \begin{abstract}
+% \textsf{canvas} draws planning canvases (the Business Model Canvas, the
+% Lean Canvas, the Software Project Canvas and others) with Ti\emph{k}Z, one
+% canvas per page, from cards written in the \LaTeX\ source.  Region labels
+% and guide questions exist in English and Portuguese; text that does not
+% fit its region shrinks; colours, variants and languages are options.
+% The package rests on a small theory of what a canvas is: eight primitive
+% concepts, twelve composed concepts and seven axioms.  Every canvas of the
+% package is declared with the same public commands that the theory names,
+% so a user can declare new canvases the same way.
+% Part~\ref{part:theory} presents the theory, Part~\ref{part:guide} the
+% user guide, Part~\ref{part:impl} the documented implementation and
+% Part~\ref{part:reference} the references and indexes.
+% \end{abstract}
+%
+% \tableofcontents
+% \clearpage
+%
+% \part{A theory of canvases}\label{part:theory}
+%
+% \section{What a canvas is}
+%
+% A \emph{canvas} is a one-page visual template that divides a planning
+% question into named regions and asks people to fill each region with
+% short notes.  The Business Model Canvas \cite{osterwalder2010} made the
+% form popular; it descends from an ontology of business models
+% \cite{osterwalder2004}.  Dozens of canvases followed
+% \cite{thoring2019}, for start-ups \cite{maurya2012}, projects
+% \cite{finocchio2013}, purpose \cite{dipolitto2021}, software engineering
+% \cite{jacobson2012} and game design \cite{taucei2019}.
+%
+% A canvas has two faces.  Its \emph{content model} says which concepts a
+% plan must address (customer segments, value proposition, costs).  Its
+% \emph{drawing} says where each concept sits on the page, how it is
+% labelled, which question prompts it and how it is coloured.  Research
+% has formalised the content model of particular canvases
+% (Section~\ref{sec:related}).  This package needs the drawing, and it
+% needs it for many canvases at once; this part therefore states a theory
+% of the drawing.  The theory has three uses: it names the concepts of the
+% public interface (Table~\ref{tab:api}), it fixes the behaviour that the
+% code must guarantee (the axioms of Section~\ref{sec:axioms}), and it
+% classifies the variants of a canvas (Section~\ref{sec:transformations}).
+%
+% \section{Primitive concepts}\label{sec:primitives}
+%
+% A primitive concept is not defined in terms of the others.
+% Table~\ref{tab:primitives} lists the eight primitives and the part of the
+% interface that realises each one.
+%
+% \begin{table}[htbp]
+% \centering\small
+% \caption{Primitive concepts.}\label{tab:primitives}
+% \begin{tabular}{@{}L{19mm}L{80mm}L{48mm}@{}}
+% \toprule
+% Concept & Definition & Realised by\\
+% \midrule
+% Surface & The rectangle on which one canvas is drawn, normally one
+%   landscape page. & keys |width|, |height|\\
+% Grid & A coordinate system of $g_w\times g_h$ units on the surface, with
+%   $y$ growing downwards. & arguments of |\DeclareCanvasLayout|\\
+% Area & A rectangle $(x,y,w,h)$ of the grid. & coordinates of
+%   |\CanvasRegion|, |\CanvasBand|\\
+% Text & A string printed by the canvas, identified by a key and given in
+%   one or more languages. & |\DeclareCanvasText|, |\canvaslabel|\\
+% Language & A code that selects one value of every text. & key |lang|\\
+% Colour & A named colour. & \textsf{xcolor}, |\CanvasColor|\\
+% Card & One piece of content written by the user. & |\card|\\
+% Field & One value that describes the instance as a whole (title,
+%   author, date, version). & keys |title|, |author|, |date|,
+%   |version|\\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+%
+% \section{Composed concepts}\label{sec:composed}
+%
+% Composed concepts are built from primitives and from other composed
+% concepts.  Table~\ref{tab:api} gives each one with its composition and the
+% commands that declare or draw it; the table is also a map of the public
+% interface.
+%
+% \begin{table}[htbp]
+% \centering\small
+% \caption{Composed concepts and the commands that realise them.}
+% \label{tab:api}
+% \begin{tabular}{@{}L{19mm}L{70mm}L{58mm}@{}}
+% \toprule
+% Concept & Composition & Declared or drawn by\\
+% \midrule
+% Region & identifier $+$ area $+$ label text $+$ colour slot, optionally
+%   with a guide and a hint & |\DeclareCanvasRegion|, |\CanvasRegion|\\
+% Guide & text shown inside an empty region: the question that the region
+%   answers & |guide en|, |guide pt|, |\DeclareCanvasGuide|, key
+%   |guides|\\
+% Hint & text always printed at the foot of a region & |hint en|,
+%   |hint pt|, key |hints|\\
+% Band & area $+$ text that groups regions under one question (\emph{Why?},
+%   \emph{Who?}) & |\CanvasBand|, |\CanvasHBand|\\
+% Header & areas that show the canvas name and the fields & |\CanvasFrame|,
+%   |\CanvasName|, |\CanvasField|, |\CanvasBar|\\
+% Footer & text that credits the authors of the canvas and its licence &
+%   |\CanvasFooter|, key |credit|\\
+% Palette & map from colour slots and roles to colours &
+%   |\DeclareCanvasPalette|, key |color|\\
+% Layout & grid $+$ placement of regions, bands, header and footer &
+%   |\DeclareCanvasLayout|\\
+% Variant & layout $+$ option keys, possibly with another target type &
+%   |\DeclareCanvasVariant|, key |variant|\\
+% Fill order & ranking of the regions in the order of filling &
+%   |order=| of |\DeclareCanvasRegion|, key |order|\\
+% Canvas type & name $+$ regions $+$ texts $+$ palettes $+$ variants,
+%   optionally with a parent type & |\DeclareCanvasType|\\
+% Canvas instance & type $+$ variant $+$ language $+$ palette $+$ fields
+%   $+$ cards & the canvas environments\\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+%
+% In symbols, a \emph{canvas type} is a tuple $T=(R,X,P,V,\pi)$ where $R$
+% is a finite set of region identifiers, $X$ maps a text key and a
+% language to a text, $P$ is a set of palettes, $V$ is a non-empty set of
+% variants with a default, and $\pi$ is an optional parent type from which
+% $T$ inherits texts and palettes.  A \emph{layout} is $L=(g_w,g_h,\varphi)$
+% where $\varphi$ maps a subset $R_L\subseteq R$ to areas of the
+% $g_w\times g_h$ grid and places bands, header and footer.  A
+% \emph{variant} is $v=(T',L,\kappa)$: a target type, a layout and option
+% keys.  An \emph{instance} is $I=(T,v,\ell,p,F,C)$ where $\ell$ is a
+% language, $p$ a palette, $F$ the fields and $C$ a list of cards
+% $(r,t,c)$ with $r\in R$, text $t$ and an optional colour $c$.  Drawing $I$
+% runs the layout of $v$ and fills every region $r\in R_L$ with the cards
+% of $C$ whose region is $r$, or with the guide of $r$ when there are none.
+%
+% Figure~\ref{fig:kg} draws the concepts and their relations as a
+% knowledge graph.
+%
+% \begin{figure}[htbp]
+% \centering
+% \begin{tikzpicture}[x=1cm,y=1cm]
+% \node[kgcomp] (inst)  at (8,0)     {Canvas instance};
+% \node[kgcomp] (type)  at (2,0)     {Canvas type};
+% \node[kgprim] (card)  at (14,0)    {Card};
+% \node[kgcomp] (var)   at (2,-2)    {Variant};
+% \node[kgprim] (field) at (11,-2)   {Field};
+% \node[kgcomp] (pal)   at (0.6,-4)  {Palette};
+% \node[kgcomp] (lay)   at (4.5,-4)  {Layout};
+% \node[kgcomp] (head)  at (8,-4)    {Header};
+% \node[kgprim] (col)   at (0.6,-6)  {Colour};
+% \node[kgcomp] (foot)  at (2.6,-6)  {Footer};
+% \node[kgcomp] (band)  at (6,-6)    {Band};
+% \node[kgcomp] (reg)   at (10,-6)   {Region};
+% \node[kgcomp] (ord)   at (14,-6)   {Fill order};
+% \node[kgprim] (surf)  at (1,-8)    {Surface};
+% \node[kgprim] (grid)  at (4.5,-8)  {Grid};
+% \node[kgprim] (area)  at (8,-8)    {Area};
+% \node[kgcomp] (guide) at (11,-8)   {Guide};
+% \node[kgcomp] (hint)  at (13.6,-8) {Hint};
+% \node[kgprim] (text)  at (9,-10)   {Text};
+% \node[kgprim] (lang)  at (13,-10)  {Language};
+% \path[kgedge] (inst) -- node[kglab]{instance of} (type);
+% \path[kgedge] (type) to[out=150,in=210,looseness=5]
+%   node[kglab,left]{specialises} (type);
+% \path[kgedge] (type) -- node[kglab]{offers} (var);
+% \path[kgedge] (inst) -- node[kglab]{selects} (var);
+% \path[kgedge] (inst) -- node[kglab]{contains} (card);
+% \path[kgedge] (inst) -- node[kglab]{fills} (field);
+% \path[kgedge] (var) -- node[kglab]{uses} (lay);
+% \path[kgedge] (var) -- node[kglab]{colours with} (pal);
+% \path[kgedge] (pal) -- node[kglab]{assigns} (col);
+% \path[kgedge] (lay) -- node[kglab]{places} (head);
+% \path[kgedge] (lay) -- node[kglab]{places} (foot);
+% \path[kgedge] (lay) -- node[kglab]{places} (band);
+% \path[kgedge] (lay) -- node[kglab,pos=.62]{places} (reg);
+% \path[kgedge] (lay) -- node[kglab,pos=.3]{on} (grid);
+% \path[kgedge] (head) -- node[kglab]{shows} (field);
+% \path[kgedge] (card) -- node[kglab,pos=.3]{in} (reg);
+% \path[kgedge] (ord) -- node[kglab]{ranks} (reg);
+% \path[kgedge] (band) -- node[kglab]{groups} (reg);
+% \path[kgedge] (reg) -- node[kglab]{occupies} (area);
+% \path[kgedge] (area) -- node[kglab]{part of} (grid);
+% \path[kgedge] (grid) -- node[kglab]{divides} (surf);
+% \path[kgedge] (reg) -- node[kglab]{prompted by} (guide);
+% \path[kgedge] (reg) -- node[kglab,pos=.6]{shows} (hint);
+% \path[kgedge] (reg) -- node[kglab,pos=.62]{labelled by} (text);
+% \path[kgedge] (guide) -- node[kglab]{is a} (text);
+% \path[kgedge] (hint) -- node[kglab,pos=.4]{is a} (text);
+% \path[kgedge] (foot) -- node[kglab,pos=.35]{shows} (text);
+% \path[kgedge] (text) -- node[kglab]{in} (lang);
+% \node[kgprim,anchor=west] (lp) at (0,-11.1) {primitive};
+% \node[kgcomp,anchor=west] at ([xshift=3mm]lp.east) {composed};
+% \end{tikzpicture}
+% \caption{Knowledge graph of the concepts of a canvas.  Blue nodes are
+%   primitive, orange nodes are composed; edges read from tail to head
+%   (``a canvas instance \emph{selects} a variant'').}
+% \label{fig:kg}
+% \end{figure}
+%
+% \section{Axioms}\label{sec:axioms}
+%
+% The axioms state what every canvas drawn by the package satisfies.
+% Each one is enforced by a part of the implementation, indicated in
+% brackets.
+%
+% \begin{description}
+% \item[A1 Partition.] The regions of a layout do not overlap, except
+%   where the layout declares a nested region (the sponsor inside the
+%   stakeholders of the SEMAT Canvas).  [Layout code; the gap between
+%   areas.]
+% \item[A2 Placement.] Every card belongs to exactly one region, named by
+%   its identifier or by an alias.  An unknown name is an error, never a
+%   silent loss.  [|\cnv@resolveregion|.]
+% \item[A3 Bilinguality.] Every text has a value in every supported
+%   language; a missing value falls back to English, and a missing text
+%   prints its key so that the omission is visible.  [|\cnv@lookup|.]
+% \item[A4 Stable identity.] A region identifier means the same thing in
+%   every variant of a type.  Variants move, split, add, remove or recolour
+%   regions, but never give an identifier a new meaning.  Hence the same
+%   cards can be drawn in any variant; a card whose region a variant does not
+%   draw produces a warning.  [|\cnv@checkdrawn|.]
+% \item[A5 Containment.] Content never leaves its region.  Text wraps; when
+%   it is still too tall the font shrinks in steps down to 52\,\%; when
+%   even that fails the content is set wider and scaled to fit.
+%   [|\cnv@fitcontent|.]
+% \item[A6 Prompting.] An empty region shows its guide, so that a blank
+%   canvas teaches how to fill it.  Key |guides| changes this to |always| or
+%   |never|.  [|\cnv@regioncontent|.]
+% \item[A7 Attribution.] The canvas credits its original authors and its
+%   licence unless the user removes the footer with |credit=false|.
+%   [|\CanvasFooter|.]
+% \end{description}
+%
+% \section{Transformations between variants}\label{sec:transformations}
+%
+% Canvases change: authors redraw them, users adapt them, and families of
+% canvases grow from one another.  Because of axiom~A4, a change can be
+% described as a transformation of a layout or of a type that keeps region
+% identifiers.  Seven transformations cover every variant in this package.
+%
+% \begin{description}
+% \item[Permutation] reorders the same regions.  The three variants of the
+%   Software Project Canvas (|original|, |stakeholders|, |problems|) start
+%   from the reasons, the people or the problems.
+% \item[Refinement] splits a region into sub-areas with their own
+%   identifiers.  The |current| Lean Canvas separates existing alternatives,
+%   the high-level concept and early adopters.
+% \item[Extension] adds regions.  The |sokrates2026| HoPE layout adds direct
+%   costs, what sustains the purpose and funding.
+% \item[Restriction] removes a part.  |roof=false| draws the HoPE Canvas
+%   without its roof; |header=false| and |credit=false| remove header and
+%   footer.
+% \item[Specialisation] creates a child type that inherits texts and the
+%   palette and relabels regions.  The Data Warehouse Project Canvas
+%   specialises the Software Project Canvas.
+% \item[Annotation] adds marks without changing the structure: guides in
+%   every region (the BMC |questions| variant) or fill-order badges
+%   (|order|).
+% \item[Recolouring] changes the palette only: |color=bw|, a tint such as
+%   |color=teal|, or the |essence| palette of the SEMAT |areas| variant.
+% \end{description}
+%
+% The same vocabulary describes how canvases descend from one another
+% (Figure~\ref{fig:family}).  The Lean Canvas adapts the Business Model
+% Canvas by replacing four of its regions; the HoPE Canvas extends a
+% BMC-like body with a roof inspired by Ikigai; the Data Warehouse Project
+% Canvas specialises the Software Project Canvas.
+%
+% \begin{figure}[htbp]
+% \centering
+% \begin{tikzpicture}[x=1cm,y=1cm]
+% \node[kgfam] (lean0) at (1.7,0)  {Lean Canvas\\Maurya, 2010};
+% \node[kgfam] (bmc)   at (5.7,0)  {Business Model Canvas\\Osterwalder and
+%   Pigneur, 2010};
+% \node[kgsrc] (iki)   at (13.4,0) {Ikigai};
+% \node[kgsrc] (pmc)   at (5.7,-2.2) {Project Model Canvas\\Finocchio,
+%   2013};
+% \node[kgfam] (hope)  at (11.2,-2.2) {HoPE Canvas\\Dipolitto, 2021};
+% \node[kgsrc] (wh)    at (1.7,-4.4) {5W2H questions};
+% \node[kgfam] (spc)   at (5.7,-4.4) {Software Project Canvas\\Xex\'eo,
+%   2021};
+% \node[kgfam] (hope26) at (11.2,-4.4) {HoPE Canvas\\2026 layout};
+% \node[kgfam] (dw)    at (3.7,-6.6) {Data Warehouse Project Canvas,
+%   2021};
+% \node[kgfam] (ds)    at (7.9,-6.6) {Data Science Canvas\\Xex\'eo, 2022};
+% \node[kgsrc] (ess)   at (1.7,-8.8) {Essence kernel\\OMG, 2014};
+% \node[kgfam] (semat) at (5.7,-8.8) {SEMAT Canvas\\Xex\'eo, 2016};
+% \node[kgsrc] (mda)   at (9.7,-8.8) {MDA framework\\Hunicke et al., 2004};
+% \node[kgfam] (endo)  at (13.4,-8.8) {ENDO-GDC\\Taucei and Xex\'eo,
+%   2019};
+% \path[kgedge] (lean0) -- node[kglab]{adapts} (bmc);
+% \path[kgedge] (pmc) -- node[kglab]{adapts} (bmc);
+% \path[kgedge] (hope) -- node[kglab]{body adapts} (bmc);
+% \path[kgedge] (hope) -- node[kglab]{roof from} (iki);
+% \path[kgedge] (spc) -- node[kglab]{inspired by} (pmc);
+% \path[kgedge] (spc) -- node[kglab]{bands ask} (wh);
+% \path[kgedge] (hope26) -- node[kglab]{variant of} (hope);
+% \path[kgedge] (dw) -- node[kglab]{specialises} (spc);
+% \path[kgedge] (ds) -- node[kglab]{shares bands} (spc);
+% \path[kgedge] (semat) -- node[kglab]{alphas from} (ess);
+% \path[kgedge] (endo) -- node[kglab]{regions from} (mda);
+% \node[kgfam,anchor=west,text width=] (lf) at (8.6,-11) {drawn by the
+%   package};
+% \node[kgsrc,anchor=west,text width=] at ([xshift=3mm]lf.east) {source};
+% \end{tikzpicture}
+% \caption{The family of canvases of this package and their sources.}
+% \label{fig:family}
+% \end{figure}
+%
+% \section{A grammar of canvases}\label{sec:grammar}
+%
+% The theory yields a small grammar.  A document declares canvas types
+% and then writes instances of them; the declarations are the same for the
+% built-in canvases and for new ones (Section~\ref{sec:declare}).
+%
+% \begin{verbatim}
+% type      ::= \DeclareCanvasType{id}{type-keys}
+%               text* region+ palette* layout+ variant*
+% text      ::= \DeclareCanvasText{type}{key}{english}{portuguese}
+% region    ::= \DeclareCanvasRegion[alias, order, guide, hint]
+%                 {type}{id}{english}{portuguese}
+% palette   ::= \DeclareCanvasPalette{type}{name}{slot-or-role*}
+% layout    ::= \DeclareCanvasLayout{type}{name}{gw}{gh}{drawing}
+% drawing   ::= frame? (\CanvasRegion | \CanvasBand | \CanvasBar
+%                 | \CanvasField | \CanvasName | \CanvasText | TikZ)*
+%               \CanvasFooter?
+% variant   ::= \DeclareCanvasVariant{type}{name}{target}{layout}{keys}
+% instance  ::= \begin{env}[keys] card* \end{env}
+% card      ::= \card[colour]{region-or-alias}{text}
+% \end{verbatim}
+%
+% \section{Related work}\label{sec:related}
+%
+% \paragraph{Canvases as ontologies.}  The Business Model Canvas is the
+% visual face of the Business Model Ontology, which defines nine building
+% blocks and their relations \cite{osterwalder2004,osterwalder2010}.
+% Gordijn, Osterwalder and Pigneur compared that ontology with e3value
+% \cite{gordijn2005}; Meertens et al.\ and Iacob et al.\ mapped the canvas
+% to ArchiMate to connect business models with enterprise architecture
+% \cite{meertens2012,iacob2014}.  These works formalise the content of one
+% canvas, not its drawing.
+%
+% \paragraph{Canvas metamodels.}  Veiga, Kudo and Bulc\~ao-Neto examined
+% several canvases, extracted their common elements and proposed MM4Canvas,
+% a generic canvas metamodel based on the OMG Meta Object Facility
+% \cite{veiga2024}.  Benkeltoum built a UML metamodel of the Business Model
+% Canvas and used it to generate a domain-specific modelling tool
+% \cite{benkeltoum2026}.  Both treat the canvas as a model to edit and
+% analyse; how the canvas is laid out on the page belongs to the tool.
+%
+% \paragraph{Design theories of canvases.}  Avdiji et al.\ proposed a
+% design theory for \emph{visual inquiry tools}, the class of artefacts to
+% which canvases belong \cite{avdiji2020}.  M\"oller and Steffen derived a
+% taxonomy of the design options of such tools from 39 examples
+% \cite{moller2022}.  Thoring, Mueller and Badke-Schaub analysed 123
+% innovation canvases and described their design space with a
+% morphological box \cite{thoring2019}.  Fritscher and Pigneur discussed
+% computer support for the Business Model Canvas as a compromise between
+% creativity and constraints \cite{fritscher2010}.  Moody's principles for
+% visual notations \cite{moody2009} explain why labels, colours and
+% position matter for reading a canvas at a glance.
+%
+% \paragraph{Gap.}  To our knowledge no published work gives a
+% declarative and executable account of how a canvas is \emph{drawn}: its
+% regions on a grid, its labels and guides in several languages, its
+% palettes, and the transformations that relate the variants of one canvas
+% or the canvases of a family.  The theory of this part fills that gap at
+% the level of a typesetting package.  It complements the content
+% metamodels: a region identifier of this package corresponds to a concept
+% of such a metamodel, and the grammar of Section~\ref{sec:grammar} could
+% be generated from one.
+%
+% \clearpage
+% \part{User guide}\label{part:guide}
+%
+% \section{Quick start}
+%
+% Load the package and write one environment per canvas.  Each |\card|
+% names a region and gives the text of one note.
+%
+% \begin{verbatim}
+% \documentclass{article}
+% \usepackage[a4paper,landscape,margin=10mm]{geometry}
+% \usepackage{canvas}
+% \pagestyle{empty}
+% \begin{document}
+% \begin{bmc}[title=City bike sharing,author=Team A,date=2026-12-02]
+%   \card{segments}{Commuters without a car}
+%   \card{value}{A bike within five minutes of home}
+%   \card{channels}{App and docking stations}
+%   \card{revenue}{Monthly pass}
+% \end{bmc}
+% \end{document}
+% \end{verbatim}
+%
+% The canvas takes the width of the text block and, by default, the height
+% given by the proportions of the canvas; |height=page| fills the text
+% block.  Regions without cards show their guide question in grey.  The
+% result, at the width of this manual, is below.
+%
+% \begin{bmc}[title=City bike sharing,author=Team A,date=2026-12-02]
+%   \card{segments}{Commuters without a car}
+%   \card{value}{A bike within five minutes of home}
+%   \card{channels}{App and docking stations}
+%   \card{revenue}{Monthly pass}
+% \end{bmc}
+%
+% The package requires \textsf{tikz} (and so \textsf{xcolor} and
+% \textsf{pgfkeys}) and \textsf{graphicx}, and works with pdf\LaTeX,
+% Lua\LaTeX\ and Xe\LaTeX.  It is generated from |canvas.dtx| by
+% |tex canvas.ins|.
+%
+% \section{Environments and cards}
+%
+% \DescribeEnv{bmc}
+% \DescribeEnv{leancanvas}
+% \DescribeEnv{spc}
+% \DescribeEnv{dwcanvas}
+% \DescribeEnv{dscanvas}
+% \DescribeEnv{hopecanvas}
+% \DescribeEnv{sematcanvas}
+% \DescribeEnv{endogdc}
+% Each canvas has its own environment, listed in Table~\ref{tab:types}.
+%
+% \DescribeEnv{canvas}
+% The generic environment draws any declared type, including types whose
+% environment name is already taken by another package:
+% |\begin{canvas}|\oarg{keys}\marg{type}\oarg{keys}.
+%
+% \begin{table}[htbp]
+% \centering\small
+% \caption{Canvas types, environments and variants.}\label{tab:types}
+% \begin{tabular}{@{}lllL{55mm}@{}}
+% \toprule
+% Type & Environment & Canvas & Variants\\
+% \midrule
+% |bmc| & |bmc| & Business Model Canvas & \canvasvariants{bmc}\\
+% |lean| & |leancanvas| & Lean Canvas & \canvasvariants{lean}\\
+% |spc| & |spc| & Software Project Canvas & \canvasvariants{spc}\\
+% |dw| & |dwcanvas| & Data Warehouse Project Canvas & \canvasvariants{dw}\\
+% |ds| & |dscanvas| & Data Science Canvas & \canvasvariants{ds}\\
+% |hope| & |hopecanvas| & HoPE Canvas & \canvasvariants{hope}\\
+% |semat| & |sematcanvas| & SEMAT Canvas & \canvasvariants{semat}\\
+% |endogdc| & |endogdc| & ENDO-GDC & \canvasvariants{endogdc}\\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+%
+% \DescribeMacro{\card}
+% |\card|\oarg{colour}\marg{region}\marg{text} adds a card to a region.
+% The region is an identifier or an alias, in any case and with or
+% without spaces: |\card{Key Partners}{...}|, |\card{keypartners}{...}| and
+% |\card{partners}{...}| are the same region; Portuguese aliases such as
+% |\card{parcerias}{...}| also work.  The tables of Section~\ref{sec:canvases}
+% list identifiers and aliases.  The text may contain paragraphs, lists
+% and formulas.  The optional colour (any \textsf{xcolor} expression)
+% colours the bullet, the text or the sticky note, depending on the card
+% style.
+%
+% \DescribeMacro{\canvascard}
+% |\card| exists only inside a canvas.  |\canvascard| is a synonym for
+% documents in which another package defines |\card|.
+%
+% Cards appear in the order in which they are written.  Material outside
+% |\card| inside a canvas environment is ignored with a warning.
+%
+% \subsection{Card styles}
+%
+% Key |style| chooses how cards look: |list| (bullets, the default),
+% |plain| (paragraphs) or |notes| (sticky notes, the default of the HoPE
+% Canvas).  Key |notecolor| sets the colour of the notes.
+%
+% \begin{verbatim}
+% \begin{leancanvas}[style=notes,notecolor=yellow!30,header=false]
+%   \card{problem}{Enrolment takes a week}
+%   \card[green!25]{solution}{Online enrolment}
+% \end{leancanvas}
+% \end{verbatim}
+%
+% \subsection{Text that does not fit}
+%
+% Each region shrinks its own text when it is too long, in steps down to
+% 52\,\% of the base size, and then scales it (axiom A5).  Other regions
+% keep their size.  The base size follows the size of the canvas: about
+% 8.8\,pt on a landscape A4 page and 5\,pt at the width of this manual.
+% Key |fontsize| fixes the base size and key |font| selects the family
+% (default |\sffamily|).
+%
+% \section{Options}\label{sec:options}
+%
+% Options are keys given to the environment, to |\canvasset| (for all
+% following canvases) or to |\usepackage| (for the whole document).
+% Table~\ref{tab:options} lists them.
+%
+% \DescribeMacro{\canvasset}
+% |\canvasset|\marg{keys} sets keys for the canvases that follow, in the
+% current group.  Explicit keys of an environment win over |\canvasset|,
+% which wins over the options of the canvas type.
+%
+% \begin{longtable}{@{}L{22mm}L{36mm}L{18mm}L{67mm}@{}}
+% \caption{Options.}\label{tab:options}\\
+% \toprule
+% Key & Values & Default & Meaning\\
+% \midrule\endfirsthead
+% \toprule
+% Key & Values & Default & Meaning\\
+% \midrule\endhead
+% \bottomrule\endfoot
+% |lang|, |language| & |en|, |pt|, any code, |auto| & |auto| & Language
+%   of labels and guides.  |auto| takes Portuguese when the current
+%   \textsf{babel} or \textsf{polyglossia} language is Portuguese.  Keys
+%   |en|, |english|, |pt|, |portuguese|, |brazilian| are shortcuts.\\
+% |variant| & a variant name & type default & Layout and settings of the
+%   canvas (Section~\ref{sec:variants}).\\
+% |color|, |colour| & |default|, a palette, a colour & |default| & Palette
+%   (Section~\ref{sec:colours}).  |bw| is a shortcut for |color=bw|.\\
+% |guides| & |auto|, |always|, |never| & |auto| & When to print guide
+%   questions (axiom A6).\\
+% |hints| & |true|, |false| & |true| & Print the hints at the foot of the
+%   regions of the Xex\'eo canvases.\\
+% |style| & |list|, |plain|, |notes| & |list| & Card style.\\
+% |notecolor| & a colour & palette & Colour of sticky notes.\\
+% |width| & a dimension & |\linewidth| & Width of the canvas.\\
+% |height| & |auto|, |page|, a dimension & |auto| & Height: |auto| uses
+%   the proportions of the canvas, never taller than the text block;
+%   |page| fills the text block.\\
+% |fontsize| & |auto|, a dimension & |auto| & Base font size.\\
+% |font| & font commands & |\sffamily| & Font of the canvas.\\
+% |gap| & |auto|, a dimension & |auto| & Space between regions.\\
+% |title|, |project| & text & empty & Title of the plan (header).\\
+% |author| & text & empty & Author (header of the BMC and Lean
+%   Canvas).\\
+% |date| & text & empty & Date or launch date (header).\\
+% |version| & text & empty & Version or iteration (header).\\
+% |header| & |true|, |false| & |true| & Draw the header.\\
+% |credit| & |true|, |false| & |true| & Draw the attribution footer
+%   (axiom A7).\\
+% |order| & |true|, |false| & |false| & Draw fill-order badges.\\
+% |roof| & |true|, |false| & |true| & Draw the roof of the HoPE Canvas.\\
+% |border| & |true|, |false| & |false| & Frame the whole canvas.\\
+% \end{longtable}
+%
+% \section{Languages}
+%
+% Every label, guide, hint and credit exists in English and Portuguese.
+% With |lang=auto| the language follows \textsf{babel} or
+% \textsf{polyglossia}, so a Portuguese document gets Portuguese canvases.
+%
+% \DescribeMacro{\canvaslabel}
+% \DescribeMacro{\canvasguide}
+% |\canvaslabel|\marg{type}\marg{key}\marg{lang}\marg{text} and
+% |\canvasguide|\marg{type}\marg{region}\marg{lang}\marg{text} change a
+% label or a guide, or add a language.  Texts missing in the new language
+% fall back to English (axiom A3).
+%
+% \begin{verbatim}
+% \canvaslabel{bmc}{partners}{es}{Socios clave}
+% \canvaslabel{bmc}{segments}{es}{Segmentos de clientes}
+% \begin{bmc}[lang=es] ... \end{bmc}
+% \end{verbatim}
+%
+% \section{Colours and palettes}\label{sec:colours}
+%
+% Each canvas has a default palette taken from its published poster.
+% Key |color| changes it:
+% \begin{itemize}
+% \item |color=bw| prints well in black and white;
+% \item |color=|\meta{palette} selects another palette of the type, such as
+%   |essence| for the SEMAT Canvas;
+% \item any other value is an \textsf{xcolor} colour that tints the whole
+%   canvas: |color=teal|, |color=blue!70!black|.
+% \end{itemize}
+%
+% \begin{bmc}[color=teal,header=false,credit=false,guides=never]
+%   \card{value}{The same canvas, tinted with \texttt{color=teal}}
+% \end{bmc}
+%
+% \DescribeMacro{\CanvasColor}
+% \DescribeMacro{\CanvasSlot}
+% Palettes assign colours to \emph{roles} (|line|, |title|, |text|,
+% |guide|, |head|, |headtext|, |bandtext|, |name|, |field|, |roof|,
+% |roofline|, |accent|, |note|, |bullet|, |badge|, |bg|) and to ten
+% \emph{slots} 0--9, each a pair of a light fill and a strong band colour.
+% Inside a palette, |\CanvasColor|\marg{role}\marg{colour} and
+% |\CanvasSlot|\marg{n}\marg{fill}\marg{band} set them;
+% |\CanvasColorHTML| and |\CanvasSlotHTML| take HTML codes.
+%
+% \section{Variants}\label{sec:variants}
+%
+% A variant is a layout plus settings (Section~\ref{sec:transformations}).
+% |variant=|\meta{name} selects it; Table~\ref{tab:types} lists the
+% variants and aliases such as |default| or |original| are accepted.
+% Because of axiom A4 the same cards can be drawn in every variant: to see
+% the Software Project Canvas starting from the stakeholders, change only
+% the variant.
+%
+% \begin{verbatim}
+% \begin{spc}[variant=stakeholders] ... \end{spc}
+% \begin{spc}[variant=problems] ... \end{spc}
+% \end{verbatim}
+%
+% \section{The canvases}\label{sec:canvases}
+%
+% Each section below credits the canvas, lists its regions with
+% identifiers, labels and aliases, and draws a small example.  The guide
+% questions are short paraphrases written for this package; they do not
+% reproduce the text of the original posters.
+%
+% \subsection{Business Model Canvas}
+%
+% The Business Model Canvas was created by Alexander Osterwalder and Yves
+% Pigneur \cite{osterwalder2004,osterwalder2010} and is published by
+% Strategyzer AG under the Creative Commons Attribution-ShareAlike 3.0
+% licence.  The package draws the standard poster: header with the fields
+% \emph{Designed for}, \emph{Designed by}, \emph{Date} and
+% \emph{Iteration}, nine regions and the fill order of the book (|order|).
+% Variant |questions| prints the guides even in filled regions.
+%
+% \begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+% \toprule Identifier & English & Portuguese & Aliases\\
+% \midrule\endhead
+% \canvasregionrows{bmc}
+% \bottomrule
+% \end{longtable}
+%
+% \begin{verbatim}
+% \begin{bmc}[lang=pt,order,title=Bicicletas compartilhadas]
+%   \card{segmentos}{Quem vai ao trabalho sem carro}
+%   \card{proposta}{Uma bicicleta a cinco minutos de casa}
+% \end{bmc}
+% \end{verbatim}
+% \begin{bmc}[lang=pt,order,title=Bicicletas compartilhadas]
+%   \card{segmentos}{Quem vai ao trabalho sem carro}
+%   \card{proposta}{Uma bicicleta a cinco minutos de casa}
+% \end{bmc}
+%
+% \subsection{Lean Canvas}
+%
+% The Lean Canvas was created by Ash Maurya \cite{maurya2012} as an
+% adaptation of the Business Model Canvas and is published by LeanStack
+% under the Creative Commons Attribution-ShareAlike 3.0 licence.  Variant
+% |classic| (aliases |default|, |original|, |2010|) follows the original
+% poster; variant |current| (aliases |new|, |leanstack|) adds the dashed
+% sub-areas of the current poster.
+%
+% \begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+% \toprule Identifier & English & Portuguese & Aliases\\
+% \midrule\endhead
+% \canvasregionrows{lean}
+% \bottomrule
+% \end{longtable}
+%
+% \begin{verbatim}
+% \begin{leancanvas}[variant=current,order]
+%   \card{problem}{Enrolment takes a week}
+%   \card{alternatives}{Paper forms}
+%   \card{earlyadopters}{Evening students}
+% \end{leancanvas}
+% \end{verbatim}
+% \begin{leancanvas}[variant=current,order]
+%   \card{problem}{Enrolment takes a week}
+%   \card{alternatives}{Paper forms}
+%   \card{earlyadopters}{Evening students}
+% \end{leancanvas}
+%
+% \subsection{Software Project Canvas}
+%
+% The Software Project Canvas \textcopyright\ 2021 by Geraldo Xex\'eo is
+% licensed under the Creative Commons Attribution-ShareAlike 4.0 licence;
+% the original design is by Yasmin Lima.  Coloured bands group the regions
+% under the questions \emph{Why? What? Who? How? When? How much?}; small
+% hints at the foot of each region say what to write.  The variants permute
+% the columns: |original| starts with the reasons, |stakeholders| with the
+% people, |problems| with the problems.  Variant |datawarehouse| draws the
+% Data Warehouse Project Canvas.
+%
+% \begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+% \toprule Identifier & English & Portuguese & Aliases\\
+% \midrule\endhead
+% \canvasregionrows{spc}
+% \bottomrule
+% \end{longtable}
+%
+% \begin{verbatim}
+% \begin{spc}[lang=pt,title=Matrícula online,date=março de 2027]
+%   \card{problems}{Filas na secretaria}
+%   \card{goals}{Matrícula em um dia}
+% \end{spc}
+% \end{verbatim}
+% \begin{spc}[lang=pt,title=Matrícula online,date=março de 2027]
+%   \card{problems}{Filas na secretaria}
+%   \card{goals}{Matrícula em um dia}
+% \end{spc}
+%
+% \subsection{Data Warehouse Project Canvas}
+%
+% The Data Warehouse Project Canvas \textcopyright\ 2021 by Geraldo Xex\'eo
+% is licensed under the Creative Commons Attribution-ShareAlike 4.0
+% licence; the original design is by Yasmin Lima.  It specialises the
+% Software Project Canvas: the same bands and palette, with regions for
+% source systems, BI demands and team.  |\begin{dwcanvas}| and
+% |\begin{spc}[variant=datawarehouse]| draw it.
+%
+% \begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+% \toprule Identifier & English & Portuguese & Aliases\\
+% \midrule\endhead
+% \canvasregionrows{dw}
+% \bottomrule
+% \end{longtable}
+%
+% \begin{verbatim}
+% \begin{dwcanvas}[title=Student success]
+%   \card{bi}{Dropout by course and term}
+%   \card{sources}{Academic records}
+% \end{dwcanvas}
+% \end{verbatim}
+% \begin{dwcanvas}[title=Student success]
+%   \card{bi}{Dropout by course and term}
+%   \card{sources}{Academic records}
+% \end{dwcanvas}
+%
+% \subsection{Data Science Canvas}
+%
+% The Data Science Canvas \textcopyright\ 2022 by Geraldo Xex\'eo is
+% licensed under the Creative Commons Attribution-ShareAlike 4.0 licence;
+% the original design is by Yasmin Lima.  It shares the bands of the
+% Software Project Canvas and asks who needs the analysis, which problem it
+% solves, which data are needed and where they come from, how results are
+% shown and when they are delivered.
+%
+% \begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+% \toprule Identifier & English & Portuguese & Aliases\\
+% \midrule\endhead
+% \canvasregionrows{ds}
+% \bottomrule
+% \end{longtable}
+%
+% \begin{verbatim}
+% \begin{dscanvas}[title=Dropout prediction]
+%   \card{problems}{Which students are likely to drop out?}
+%   \card{sources}{Enrolment and grades, 2015--2026}
+% \end{dscanvas}
+% \end{verbatim}
+% \begin{dscanvas}[title=Dropout prediction]
+%   \card{problems}{Which students are likely to drop out?}
+%   \card{sources}{Enrolment and grades, 2015--2026}
+% \end{dscanvas}
+%
+% \subsection{HoPE Canvas}
+%
+% The HoPE Canvas (House of Purpose Expression) was created by Claudio
+% Dipolitto \cite{dipolitto2021}.  It draws a project as a house: a roof
+% inspired by Ikigai (what the world needs, what we can do, what we love)
+% yields a purpose and a project; the body below adapts the Business Model
+% Canvas to collective value.  The original publication states no licence;
+% the package draws the layout with credit to its author and claims no
+% rights over it.  Variant |original| follows the published canvas;
+% variant |sokrates2026| is the layout used by the SokratesAI project in
+% 2026, with a foundation of five regions.  |roof=false| omits the roof.
+% Cards are sticky notes by default.
+%
+% \begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+% \toprule Identifier & English & Portuguese & Aliases\\
+% \midrule\endhead
+% \canvasregionrows{hope}
+% \bottomrule
+% \end{longtable}
+%
+% \begin{verbatim}
+% \begin{hopecanvas}
+%   \card{purpose}{Every student learns to ask good questions}
+%   \card{value}{A tutor that asks instead of answering}
+% \end{hopecanvas}
+% \end{verbatim}
+% \begin{hopecanvas}
+%   \card{purpose}{Every student learns to ask good questions}
+%   \card{value}{A tutor that asks instead of answering}
+% \end{hopecanvas}
+%
+% \subsection{SEMAT Canvas}
+%
+% The SEMAT Canvas \textcopyright\ 2016 by Geraldo Xex\'eo arranges the
+% seven alphas of the OMG Essence kernel \cite{omg2014,jacobson2012}
+% (stakeholders, opportunity, requirements, software system, work, team,
+% way of working) with the sponsor nested inside the stakeholders.  Variant
+% |areas| (alias |essence|) adds the three areas of concern of Essence
+% (customer, solution, endeavour) and uses their colours.
+%
+% \begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+% \toprule Identifier & English & Portuguese & Aliases\\
+% \midrule\endhead
+% \canvasregionrows{semat}
+% \bottomrule
+% \end{longtable}
+%
+% \begin{verbatim}
+% \begin{sematcanvas}[variant=areas,title=Library loans]
+%   \card{sponsor}{Library director}
+%   \card{opportunity}{Loans by phone}
+% \end{sematcanvas}
+% \end{verbatim}
+% \begin{sematcanvas}[variant=areas,title=Library loans]
+%   \card{sponsor}{Library director}
+%   \card{opportunity}{Loans by phone}
+% \end{sematcanvas}
+%
+% \subsection{ENDO-GDC}
+%
+% ENDO-GDC, the game design canvas for endogenous educational games, was
+% created by Bernardo B. Taucei and Geraldo Xex\'eo at LUDES, COPPE/UFRJ
+% \cite{taucei2019}, and is distributed under the MIT licence.  Its middle
+% rows hold the aesthetics, dynamics and mechanics of the MDA framework
+% \cite{hunicke2004}, between the learning side (learning objectives,
+% educational feedback) and the game objectives.
+%
+% \begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+% \toprule Identifier & English & Portuguese & Aliases\\
+% \midrule\endhead
+% \canvasregionrows{endogdc}
+% \bottomrule
+% \end{longtable}
+%
+% \begin{verbatim}
+% \begin{endogdc}[lang=pt]
+%   \card{problema}{Ciclo da água}
+%   \card{mecanicas}{Cartas de evaporação e chuva}
+% \end{endogdc}
+% \end{verbatim}
+% \begin{endogdc}[lang=pt]
+%   \card{problema}{Ciclo da água}
+%   \card{mecanicas}{Cartas de evaporação e chuva}
+% \end{endogdc}
+%
+% \section{Declaring your own canvas}\label{sec:declare}
+%
+% The built-in canvases are declared with the commands below; a document
+% or a package can declare new ones the same way.  The example declares a
+% retrospective canvas.
+%
+% \DescribeMacro{\DeclareCanvasType}
+% |\DeclareCanvasType|\marg{type}\marg{keys} creates a type.  Keys:
+% |name en|, |name pt| (or |name| for both), |environment| (the name of its
+% environment), |parent| (a type to inherit texts and palettes from),
+% |ratio| (height/width, default 0.66) and |options| (default keys).
+%
+% \DescribeMacro{\DeclareCanvasText}
+% \DescribeMacro{\DeclareCanvasGuide}
+% |\DeclareCanvasText|\marg{type}\marg{key}\marg{English}\marg{Portuguese}
+% declares a text such as |credit| (the footer) or |design| (a note at the
+% right of the footer).  Type |*| holds texts shared by all canvases.
+% |\DeclareCanvasGuide| declares the guide of a region.
+%
+% \DescribeMacro{\DeclareCanvasRegion}
+% |\DeclareCanvasRegion|\oarg{keys}\marg{type}\marg{id}\marg{English}%
+% \marg{Portuguese} declares a region.  Keys: |alias| (a list of other
+% names), |order| (fill order), |guide en|, |guide pt|, |hint en|,
+% |hint pt|.  Values with commas must be braced.
+%
+% \DescribeMacro{\DeclareCanvasPalette}
+% |\DeclareCanvasPalette|\marg{type}\marg{name}\marg{code} declares a
+% palette; the palette |default| is applied to every instance.
+%
+% \DescribeMacro{\DeclareCanvasLayout}
+% |\DeclareCanvasLayout|\marg{type}\marg{name}\marg{gw}\marg{gh}\marg{code}
+% declares a layout on a grid of \meta{gw}${}\times{}$\meta{gh} units and
+% the variant of the same name.  The first variant of a type is its
+% default.  The code is Ti\emph{k}Z code with the grid as coordinate
+% system ($y$ downwards), so plain Ti\emph{k}Z commands also work.
+%
+% \DescribeMacro{\DeclareCanvasVariant}
+% \DescribeMacro{\DeclareCanvasVariantAlias}
+% |\DeclareCanvasVariant|\marg{type}\marg{name}\marg{target type}%
+% \marg{layout}\marg{keys} declares a variant that draws a layout of a
+% target type with extra keys.  |\DeclareCanvasVariantAlias|\marg{type}%
+% \marg{aliases}\marg{variant} adds other names for a variant.
+%
+% Inside a layout these commands draw:
+% \begin{itemize}
+% \item \DescribeMacro{\CanvasFrame}|\CanvasFrame|\marg{header}%
+%   \marg{footer} reserves header and footer heights in grid units and sets
+%   |\CanvasTop| and |\CanvasBottom| (honouring |header| and |credit|);
+%   |\CanvasWidth| and |\CanvasHeight| give the grid size;
+% \item \DescribeMacro{\CanvasRegion}|\CanvasRegion|\oarg{keys}\marg{id}%
+%   \marg{x}\marg{y}\marg{w}\marg{h}\marg{slot} draws a region.  Keys:
+%   |title| (|top|, |left|, |right|, |side|, |none|), |align|, |label|,
+%   |subtitle|, |hint|, |fill|, |draw|, |dashed|, |rounded|,
+%   |title color| (|band| takes the band colour of the slot),
+%   |title size|, |skip| (top of the content, in grid units), |side|
+%   (width of a |side| title) and |style| (card style);
+% \item \DescribeMacro{\CanvasRegionStyle}|\CanvasRegionStyle|\marg{keys}
+%   sets keys for all following regions of the layout;
+% \item \DescribeMacro{\CanvasBand}|\CanvasBand|\marg{x}\marg{y}\marg{w}%
+%   \marg{h}\marg{slot}\marg{text key} draws a vertical band and
+%   \DescribeMacro{\CanvasHBand}|\CanvasHBand| a horizontal one;
+% \item \DescribeMacro{\CanvasBar}|\CanvasBar|\oarg{keys}\marg{x}\marg{y}%
+%   \marg{w}\marg{h}\marg{text key}\marg{field} draws a header bar with a
+%   label and a field; \DescribeMacro{\CanvasField}|\CanvasField| draws a
+%   small label above the value; \DescribeMacro{\CanvasName}|\CanvasName|
+%   \marg{x}\marg{y}\marg{w}\marg{h} prints the name of the canvas;
+% \item \DescribeMacro{\CanvasText}|\CanvasText|\oarg{keys}\marg{x}\marg{y}%
+%   \marg{w}\marg{h}\marg{text} prints one line scaled to fit (keys |align|,
+%   |size|, |color|, |bold|, |italic|);
+% \item \DescribeMacro{\CanvasFooter}|\CanvasFooter|\oarg{credit or name}
+%   prints the attribution (axiom A7);
+% \item \DescribeMacro{\CanvasIf}|\CanvasIf|\marg{flag}\marg{true}%
+%   \marg{false} tests |header|, |credit|, |roof|, |order|, |hints| or
+%   |border|; \DescribeMacro{\CanvasLabel}|\CanvasLabel|\marg{key} prints a
+%   text, \DescribeMacro{\CanvasValue}|\CanvasValue|\marg{field} a field and
+%   \DescribeMacro{\CanvasFont}|\CanvasFont|\marg{factor} selects the canvas
+%   font at a multiple of the base size.
+% \end{itemize}
+%
+% The retrospective canvas:
+%
+% \begin{verbatim}
+% \DeclareCanvasType{retro}{name en=Retrospective,
+%   name pt=Retrospectiva,environment=retrocanvas}
+% \DeclareCanvasText{retro}{credit}
+%   {Example canvas of the canvas manual}
+%   {Canvas de exemplo do manual do pacote canvas}
+% \DeclareCanvasRegion[alias={good,well},order=1,
+%     guide en=What helped us?,guide pt=O que nos ajudou?]
+%   {retro}{wentwell}{Went well}{Deu certo}
+% \DeclareCanvasRegion[alias={bad,improve},order=2,
+%     guide en=What slowed us down?,guide pt=O que nos atrasou?]
+%   {retro}{toimprove}{To improve}{A melhorar}
+% \DeclareCanvasRegion[order=3,guide en=What could we try?,
+%     guide pt=O que podemos tentar?]
+%   {retro}{ideas}{Ideas}{Ideias}
+% \DeclareCanvasRegion[order=4,guide en={Who does what, by when?},
+%     guide pt={Quem faz o quê, até quando?}]
+%   {retro}{actions}{Actions}{Ações}
+% \DeclareCanvasPalette{retro}{default}{%
+%   \CanvasSlotHTML{1}{E2F0D9}{3B6E22}\CanvasSlotHTML{2}{F8D9D9}{A32020}%
+%   \CanvasSlotHTML{3}{FFF2CC}{9C6500}\CanvasSlotHTML{4}{DEEAF6}{2F5597}}
+% \DeclareCanvasLayout{retro}{standard}{100}{60}{%
+%   \CanvasFrame{4}{2.5}%
+%   \CanvasBar{0}{0}{100}{3.6}{name}{title}%
+%   \pgfmathsetmacro\RetroMid{\CanvasTop+.55*(\CanvasBottom-\CanvasTop)}%
+%   \pgfmathsetmacro\RetroUp{\RetroMid-\CanvasTop}%
+%   \pgfmathsetmacro\RetroLow{\CanvasBottom-\RetroMid}%
+%   \CanvasRegionStyle{title color=band}%
+%   \CanvasRegion{wentwell}{0}{\CanvasTop}{33.3}{\RetroUp}{1}%
+%   \CanvasRegion{toimprove}{33.3}{\CanvasTop}{33.4}{\RetroUp}{2}%
+%   \CanvasRegion{ideas}{66.7}{\CanvasTop}{33.3}{\RetroUp}{3}%
+%   \CanvasRegion{actions}{0}{\RetroMid}{100}{\RetroLow}{4}%
+%   \CanvasFooter}
+% \DeclareCanvasVariant{retro}{print}{retro}{standard}{bw}
+%
+% \begin{retrocanvas}[title=Sprint 12,order]
+%   \card{good}{Pairing on the parser}
+%   \card{improve}{Reviews wait two days}
+%   \card{actions}{Review within one day (Ana, next sprint)}
+% \end{retrocanvas}
+% \end{verbatim}
+%
+% \DeclareCanvasType{retro}{name en=Retrospective,
+%   name pt=Retrospectiva,environment=retrocanvas}
+% \DeclareCanvasText{retro}{credit}
+%   {Example canvas of the canvas manual}
+%   {Canvas de exemplo do manual do pacote canvas}
+% \DeclareCanvasRegion[alias={good,well},order=1,
+%     guide en=What helped us?,guide pt=O que nos ajudou?]
+%   {retro}{wentwell}{Went well}{Deu certo}
+% \DeclareCanvasRegion[alias={bad,improve},order=2,
+%     guide en=What slowed us down?,guide pt=O que nos atrasou?]
+%   {retro}{toimprove}{To improve}{A melhorar}
+% \DeclareCanvasRegion[order=3,guide en=What could we try?,
+%     guide pt=O que podemos tentar?]
+%   {retro}{ideas}{Ideas}{Ideias}
+% \DeclareCanvasRegion[order=4,guide en={Who does what, by when?},
+%     guide pt={Quem faz o quê, até quando?}]
+%   {retro}{actions}{Actions}{Ações}
+% \DeclareCanvasPalette{retro}{default}{%
+%   \CanvasSlotHTML{1}{E2F0D9}{3B6E22}\CanvasSlotHTML{2}{F8D9D9}{A32020}%
+%   \CanvasSlotHTML{3}{FFF2CC}{9C6500}\CanvasSlotHTML{4}{DEEAF6}{2F5597}}
+% \DeclareCanvasLayout{retro}{standard}{100}{60}{%
+%   \CanvasFrame{4}{2.5}%
+%   \CanvasBar{0}{0}{100}{3.6}{name}{title}%
+%   \pgfmathsetmacro\RetroMid{\CanvasTop+.55*(\CanvasBottom-\CanvasTop)}%
+%   \pgfmathsetmacro\RetroUp{\RetroMid-\CanvasTop}%
+%   \pgfmathsetmacro\RetroLow{\CanvasBottom-\RetroMid}%
+%   \CanvasRegionStyle{title color=band}%
+%   \CanvasRegion{wentwell}{0}{\CanvasTop}{33.3}{\RetroUp}{1}%
+%   \CanvasRegion{toimprove}{33.3}{\CanvasTop}{33.4}{\RetroUp}{2}%
+%   \CanvasRegion{ideas}{66.7}{\CanvasTop}{33.3}{\RetroUp}{3}%
+%   \CanvasRegion{actions}{0}{\RetroMid}{100}{\RetroLow}{4}%
+%   \CanvasFooter}
+% \DeclareCanvasVariant{retro}{print}{retro}{standard}{bw}
+%
+% \begin{retrocanvas}[title=Sprint 12,order]
+%   \card{good}{Pairing on the parser}
+%   \card{improve}{Reviews wait two days}
+%   \card{actions}{Review within one day (Ana, next sprint)}
+% \end{retrocanvas}
+%
+% \DescribeMacro{\canvastypes}
+% \DescribeMacro{\canvasvariants}
+% \DescribeMacro{\canvasregions}
+% \DescribeMacro{\canvasregionrows}
+% Four commands help to document canvases: |\canvastypes| lists the
+% declared types (now \canvastypes), |\canvasvariants|\marg{type} and
+% |\canvasregions|\marg{type} list variants and regions, and
+% |\canvasregionrows|\marg{type} writes the rows of the region tables of
+% this manual (identifier, English, Portuguese, aliases).
+%
+% \section{Credits and licences}\label{sec:credits}
+%
+% The code of the package is distributed under the MIT licence.  The
+% canvases belong to their authors; the package redraws their layouts and
+% labels with credit and prints the attribution in the footer of every
+% canvas by default (axiom A7).  Keep the footer when you publish a canvas.
+%
+% \begin{longtable}{@{}L{38mm}L{55mm}L{50mm}@{}}
+% \toprule Canvas & Authors & Licence of the canvas\\
+% \midrule\endhead
+% Business Model Canvas & Alexander Osterwalder, Yves Pigneur;
+%   Strategyzer AG & CC BY-SA 3.0\\
+% Lean Canvas & Ash Maurya; LeanStack & CC BY-SA 3.0\\
+% Software Project Canvas & Geraldo Xex\'eo; design by Yasmin Lima &
+%   CC BY-SA 4.0\\
+% Data Warehouse Project Canvas & Geraldo Xex\'eo; design by Yasmin Lima &
+%   CC BY-SA 4.0\\
+% Data Science Canvas & Geraldo Xex\'eo; design by Yasmin Lima &
+%   CC BY-SA 4.0\\
+% HoPE Canvas & Claudio Dipolitto & no licence stated; drawn with
+%   credit, no rights claimed\\
+% SEMAT Canvas & Geraldo Xex\'eo; alphas from the OMG Essence kernel &
+%   \textcopyright\ 2016 Geraldo Xex\'eo\\
+% ENDO-GDC & Bernardo B. Taucei, Geraldo Xex\'eo; LUDES, COPPE/UFRJ &
+%   MIT\\
+% \bottomrule
+% \end{longtable}
+%
+% The guide questions and hints are paraphrases written for this package
+% and are covered by its licence.  Canvases drawn with the package that
+% reproduce a CC BY-SA canvas should keep its attribution and licence.
+%
+% \clearpage
+% \StopEventually{}
+%
+% \part{Implementation}\label{part:impl}
+%
+% The implementation follows the theory of Part~\ref{part:theory}: one block
+% of code per concept.  Internal names start with |\cnv@|; public layout
+% primitives start with |\Canvas|; declarations start with |\DeclareCanvas|.
+%
+% \section{Package start}
+%
+%    \begin{macrocode}
+%<*package>
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+\def\cnv@version{1.0.0}
+\newcommand*\canvasversion{\cnv@version}
+%    \end{macrocode}
+%
+% \section{Utilities}
+%
+% \begin{macro}{\cnv@csdef}
+% \begin{macro}{\cnv@csgdef}
+% \begin{macro}{\cnv@csxdef}
+% \begin{macro}{\cnv@ifcs}
+% Shorthands for control sequences built from strings.
+%    \begin{macrocode}
+\def\cnv@csdef#1{\expandafter\def\csname#1\endcsname}
+\def\cnv@csgdef#1{\expandafter\gdef\csname#1\endcsname}
+\def\cnv@csxdef#1{\expandafter\xdef\csname#1\endcsname}
+\def\cnv@ifcs#1{%
+  \ifcsname#1\endcsname
+    \expandafter\@firstoftwo
+  \else
+    \expandafter\@secondoftwo
+  \fi}
+%    \end{macrocode}
+% \end{macro}\end{macro}\end{macro}\end{macro}
+%
+% \begin{macro}{\cnv@listadd}
+% \begin{macro}{\cnv@listaddnew}
+% Comma lists of plain strings (identifiers) are stored globally.
+% |\cnv@listaddnew| adds an item only when it is not yet present.
+%    \begin{macrocode}
+\def\cnv@listadd#1#2{%
+  \cnv@ifcs{#1}{}{\cnv@csgdef{#1}{}}%
+  \edef\cnv@tmp{\unexpanded\expandafter\expandafter\expandafter
+    {\csname#1\endcsname}}%
+  \ifx\cnv@tmp\@empty
+    \cnv@csxdef{#1}{#2}%
+  \else
+    \cnv@csxdef{#1}{\unexpanded\expandafter{\cnv@tmp},#2}%
+  \fi}
+\def\cnv@listaddnew#1#2{%
+  \cnv@ifcs{#1}{}{\cnv@csgdef{#1}{}}%
+  \edef\cnv@tmpa{,\csname#1\endcsname,}%
+  \edef\cnv@tmpb{,#2,}%
+  \@expandtwoargs\in@{\cnv@tmpb}{\cnv@tmpa}%
+  \ifin@\else\cnv@listadd{#1}{#2}\fi}
+%    \end{macrocode}
+% \end{macro}\end{macro}
+%
+% \begin{macro}{\cnv@normalize}
+% Region and alias names are compared as strings: detokenized, without
+% spaces and in lower case.  The result is left in |\cnv@key|.
+%    \begin{macrocode}
+\def\cnv@normalize#1{%
+  \edef\cnv@key{\expandafter\zap@space\detokenize{#1} \@empty}%
+  \lowercase\expandafter{\expandafter\def\expandafter\cnv@key
+    \expandafter{\cnv@key}}}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\cnv@showlist}
+% Prints a stored comma list as |a, b, c| in typewriter type.
+%    \begin{macrocode}
+\def\cnv@showlist#1{%
+  \begingroup\def\cnv@sep{}%
+  \edef\cnv@tmp{#1}%
+  \@for\cnv@i:=\cnv@tmp\do{\cnv@sep\texttt{\cnv@i}\def\cnv@sep{, }}%
+  \endgroup}
+%    \end{macrocode}
+% \end{macro}
+%
+% Registers.
+%    \begin{macrocode}
+\newdimen\cnv@W   \newdimen\cnv@H   \newdimen\cnv@xu  \newdimen\cnv@yu
+\newdimen\cnv@fs  \newdimen\cnv@fsz \newdimen\cnv@gap \newdimen\cnv@hg
+\newdimen\cnv@pad \newdimen\cnv@lw  \newdimen\cnv@lim \newdimen\cnv@limb
+\newdimen\cnv@rx  \newdimen\cnv@ry  \newdimen\cnv@rw  \newdimen\cnv@rh
+\newdimen\cnv@cx  \newdimen\cnv@cy  \newdimen\cnv@cw  \newdimen\cnv@ch
+\newdimen\cnv@tw  \newdimen\cnv@th  \newdimen\cnv@px  \newdimen\cnv@py
+\newdimen\cnv@badgew \newdimen\cnv@bw \newdimen\cnv@hinth \newdimen\cnv@fith
+\newcount\cnv@cnt \newcount\cnv@cntb
+\newbox\cnv@box   \newbox\cnv@tbox  \newbox\cnv@hbox  \newbox\cnv@junkbox
+\newif\ifcnv@header \newif\ifcnv@credit \newif\ifcnv@roof
+\newif\ifcnv@order  \newif\ifcnv@border \newif\ifcnv@hints
+\newif\ifcnv@fit    \newif\ifcnv@first  \newif\ifcnv@inside
+\newif\ifcnv@hascards \newif\ifcnv@showguide \newif\ifcnv@found
+\def\cnv@auto{auto}
+\def\cnv@always{always}
+\def\cnv@default{default}
+%    \end{macrocode}
+%
+% \section{Options (instance keys)}
+%
+% Every option of Table~\ref{tab:options} is a key of the family
+% |/canvas|.  Boolean keys use |.is if| and default to |true|.
+%    \begin{macrocode}
+\pgfkeys{/canvas/.is family,/canvas/.cd,
+  lang/.store in=\cnv@lang,
+  language/.style={lang=#1},
+  en/.style={lang=en},english/.style={lang=en},
+  pt/.style={lang=pt},portuguese/.style={lang=pt},
+  brazilian/.style={lang=pt},brazil/.style={lang=pt},
+  variant/.store in=\cnv@variant,
+  color/.store in=\cnv@color,
+  colour/.style={color=#1},
+  bw/.style={color=bw},
+  guides/.store in=\cnv@guides,
+  style/.store in=\cnv@style,
+  width/.store in=\cnv@width,
+  height/.store in=\cnv@height,
+  fontsize/.store in=\cnv@fontsize,
+  font/.store in=\cnv@font,
+  gap/.store in=\cnv@gapkey,
+  title/.store in=\cnv@f@title,
+  project/.style={title=#1},
+  date/.store in=\cnv@f@date,
+  author/.store in=\cnv@f@author,
+  version/.store in=\cnv@f@version,
+  notecolor/.store in=\cnv@notecolor,
+  header/.is if=cnv@header,  header/.default=true,
+  credit/.is if=cnv@credit,  credit/.default=true,
+  roof/.is if=cnv@roof,      roof/.default=true,
+  order/.is if=cnv@order,    order/.default=true,
+  border/.is if=cnv@border,  border/.default=true,
+  hints/.is if=cnv@hints,    hints/.default=true,
+  .unknown/.code={\PackageError{canvas}%
+    {Unknown option `\pgfkeyscurrentname'}%
+    {See the table of options in the canvas manual.}}}
+\def\cnv@setkeys#1{\pgfkeys{/canvas/.cd,#1}}
+\def\cnv@setkeyscs#1{%
+  \edef\cnv@tmp{\unexpanded\expandafter\expandafter\expandafter
+    {\csname#1\endcsname}}%
+  \expandafter\cnv@setkeys\expandafter{\cnv@tmp}}
+\def\cnv@defaults{lang=auto,variant=,color=default,guides=auto,
+  style=list,width=\linewidth,height=auto,fontsize=auto,
+  font=\sffamily,gap=auto,title=,date=,author=,version=,notecolor=,
+  header=true,credit=true,roof=true,order=false,border=false,
+  hints=true}
+\def\cnv@userkeys{}
+%    \end{macrocode}
+%
+% \begin{macro}{\canvasset}
+% Global settings are validated at once and stored for later canvases.
+%    \begin{macrocode}
+\newcommand\canvasset[1]{%
+  \begingroup\cnv@setkeys{#1}\endgroup
+  \edef\cnv@userkeys{\unexpanded\expandafter{\cnv@userkeys},%
+    \unexpanded{#1}}}
+\DeclareOption*{%
+  \edef\cnv@userkeys{\unexpanded\expandafter{\cnv@userkeys},%
+    \unexpanded\expandafter{\CurrentOption}}}
+\ProcessOptions\relax
+%    \end{macrocode}
+% \end{macro}
+%
+% \section{Texts, labels and guides}
+%
+% A \emph{text} is stored as |\cnv@X@|\meta{type}|@|\meta{key}|@|\meta{lang};
+% a guide as |\cnv@G@|\meta{type}|@|\meta{region}|@|\meta{lang}.  The
+% pseudo-type |*| holds texts shared by all canvases.  Lookup tries the
+% current language in the type, its parent and |*|, and then English in the
+% same order (axiom A3).
+%
+% \begin{macro}{\cnv@lookup}
+%    \begin{macrocode}
+\def\cnv@lookupone#1#2#3#4{%
+  \ifcsname cnv@#1@#2@#3@#4\endcsname
+    \expandafter\let\expandafter\cnv@result\csname cnv@#1@#2@#3@#4\endcsname
+  \fi}
+\def\cnv@lookuplang#1#2#3{%
+  \cnv@lookupone{#1}{\cnv@type}{#2}{#3}%
+  \ifx\cnv@result\relax
+    \ifcsname cnv@T@\cnv@type @parent\endcsname
+      \cnv@lookupone{#1}{\csname cnv@T@\cnv@type @parent\endcsname}{#2}{#3}%
+    \fi
+  \fi
+  \ifx\cnv@result\relax\cnv@lookupone{#1}{*}{#2}{#3}\fi}
+\def\cnv@lookup#1#2{%
+  \let\cnv@result\relax
+  \cnv@lookuplang{#1}{#2}{\cnv@curlang}%
+  \ifx\cnv@result\relax\cnv@lookuplang{#1}{#2}{en}\fi}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\CanvasLabel}
+% \begin{macro}{\cnv@textopt}
+% |\CanvasLabel| prints a text or, when it is missing, its key, so that a
+% missing label is visible.  |\cnv@textopt| prints nothing when missing.
+%    \begin{macrocode}
+\def\cnv@text#1{%
+  \cnv@lookup{X}{#1}%
+  \ifx\cnv@result\relax\detokenize{#1}\else\cnv@result\fi}
+\def\cnv@textopt#1{%
+  \cnv@lookup{X}{#1}%
+  \ifx\cnv@result\relax\else\cnv@result\fi}
+\newcommand*\CanvasLabel{\cnv@text}
+%    \end{macrocode}
+% \end{macro}\end{macro}
+%
+% \begin{macro}{\cnv@textvar}
+% A variant may refine a text: |credit-sokrates2026| wins over |credit|.
+%    \begin{macrocode}
+\def\cnv@textvar#1{%
+  \cnv@lookup{X}{#1-\cnv@thevariant}%
+  \ifx\cnv@result\relax\cnv@textopt{#1}\else\cnv@result\fi}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\CanvasValue}
+% Prints an instance field (|title|, |date|, |author|, |version|).
+%    \begin{macrocode}
+\newcommand*\CanvasValue[1]{\cnv@ifcs{cnv@f@#1}{\csname cnv@f@#1\endcsname}{}}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\DeclareCanvasText}
+% \begin{macro}{\DeclareCanvasGuide}
+% \begin{macro}{\canvaslabel}
+% \begin{macro}{\canvasguide}
+% Declarations take the English and Portuguese texts; the user commands
+% set one language at a time, so any language code may be added.
+%    \begin{macrocode}
+\NewDocumentCommand\DeclareCanvasText{mmmm}{%
+  \cnv@csgdef{cnv@X@#1@#2@en}{#3}%
+  \cnv@csgdef{cnv@X@#1@#2@pt}{#4}}
+\NewDocumentCommand\DeclareCanvasGuide{mmmm}{%
+  \cnv@csgdef{cnv@G@#1@#2@en}{#3}%
+  \cnv@csgdef{cnv@G@#1@#2@pt}{#4}}
+\NewDocumentCommand\canvaslabel{mmmm}{\cnv@csgdef{cnv@X@#1@#2@#3}{#4}}
+\NewDocumentCommand\canvasguide{mmmm}{\cnv@csgdef{cnv@G@#1@#2@#3}{#4}}
+%    \end{macrocode}
+% \end{macro}\end{macro}\end{macro}\end{macro}
+%
+% \section{Canvas types}
+%
+% \begin{macro}{\DeclareCanvasType}
+% A type starts with no regions and no variants.  Its keys are in the
+% family |/canvas/type|.
+%    \begin{macrocode}
+\def\cnv@types{}
+\pgfkeys{/canvas/type/.is family,/canvas/type/.cd,
+  name en/.code=\cnv@csgdef{cnv@X@\cnv@curtype @name@en}{#1},
+  name pt/.code=\cnv@csgdef{cnv@X@\cnv@curtype @name@pt}{#1},
+  name/.style={name en=#1,name pt=#1},
+  ratio/.code=\cnv@csxdef{cnv@T@\cnv@curtype @ratio}{#1},
+  options/.code=\cnv@csgdef{cnv@T@\cnv@curtype @options}{#1},
+  variant/.code=\cnv@csxdef{cnv@T@\cnv@curtype @variant}{#1},
+  parent/.code=\cnv@csxdef{cnv@T@\cnv@curtype @parent}{#1},
+  environment/.code={\edef\cnv@tmp{\noexpand\DeclareCanvasEnvironment
+    {#1}{\cnv@curtype}}\cnv@tmp},
+  .unknown/.code={\PackageError{canvas}%
+    {Unknown canvas type key `\pgfkeyscurrentname'}{}}}
+\NewDocumentCommand\DeclareCanvasType{mm}{%
+  \edef\cnv@curtype{#1}%
+  \cnv@ifcs{cnv@T@#1@regions}%
+    {\PackageWarning{canvas}{Canvas type `#1' redeclared}}%
+    {\cnv@listadd{cnv@types}{#1}}%
+  \cnv@csgdef{cnv@T@#1@regions}{}%
+  \cnv@csgdef{cnv@T@#1@variants}{}%
+  \cnv@csgdef{cnv@T@#1@ratio}{.66}%
+  \cnv@csgdef{cnv@T@#1@options}{}%
+  \cnv@csgdef{cnv@T@#1@variant}{}%
+  \cnv@csgdef{cnv@T@#1@parent}{}%
+  \cnv@csgdef{cnv@X@#1@name@en}{#1}%
+  \pgfkeys{/canvas/type/.cd,#2}}
+%    \end{macrocode}
+% \end{macro}
+%
+% \section{Regions, aliases and fill order}
+%
+% \begin{macro}{\DeclareCanvasRegion}
+% A region is an identifier, a label in each language and optional keys.
+% The identifier is also its own alias.
+%    \begin{macrocode}
+\pgfkeys{/canvas/decl/.is family,/canvas/decl/.cd,
+  alias/.code=\DeclareCanvasAlias{\cnv@curtype}{\cnv@curregion}{#1},
+  order/.code=\DeclareCanvasOrder{\cnv@curtype}{\cnv@curregion}{#1},
+  guide en/.code=\cnv@csgdef{cnv@G@\cnv@curtype @\cnv@curregion @en}{#1},
+  guide pt/.code=\cnv@csgdef{cnv@G@\cnv@curtype @\cnv@curregion @pt}{#1},
+  hint en/.code=\cnv@csgdef{cnv@X@\cnv@curtype @\cnv@curregion -hint@en}{#1},
+  hint pt/.code=\cnv@csgdef{cnv@X@\cnv@curtype @\cnv@curregion -hint@pt}{#1},
+  .unknown/.code={\PackageError{canvas}%
+    {Unknown region key `\pgfkeyscurrentname'}{}}}
+\NewDocumentCommand\DeclareCanvasRegion{O{}mmmm}{%
+  \cnv@listaddnew{cnv@T@#2@regions}{#3}%
+  \DeclareCanvasText{#2}{#3}{#4}{#5}%
+  \DeclareCanvasAlias{#2}{#3}{#3}%
+  \edef\cnv@curtype{#2}\edef\cnv@curregion{#3}%
+  \pgfkeys{/canvas/decl/.cd,#1}}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\DeclareCanvasAlias}
+% Each alias maps to a region identifier.  A display list without the
+% identifier itself serves |\canvasregionrows|.
+%    \begin{macrocode}
+\NewDocumentCommand\DeclareCanvasAlias{mmm}{%
+  \edef\cnv@aliastype{#1}\edef\cnv@aliasid{#2}%
+  \edef\cnv@aliasstr{\detokenize\expandafter{\cnv@aliasid}}%
+  \@for\cnv@i:=#3\do{%
+    \expandafter\cnv@normalize\expandafter{\cnv@i}%
+    \cnv@csxdef{cnv@A@\cnv@aliastype @\cnv@key}{\cnv@aliasid}%
+    \ifx\cnv@key\cnv@aliasstr\else
+      \cnv@listaddnew{cnv@AL@\cnv@aliastype @\cnv@aliasid}{\cnv@key}%
+    \fi}}
+\NewDocumentCommand\DeclareCanvasOrder{mmm}{\cnv@csxdef{cnv@O@#1@#2}{#3}}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\cnv@resolveregion}
+% Finds the identifier of a region name in the current type; the result is
+% |\cnv@rid|, empty after an error.
+%    \begin{macrocode}
+\def\cnv@resolveregion#1{%
+  \cnv@normalize{#1}%
+  \cnv@ifcs{cnv@A@\cnv@type @\cnv@key}%
+    {\edef\cnv@rid{\csname cnv@A@\cnv@type @\cnv@key\endcsname}}%
+    {\let\cnv@rid\@empty
+     \PackageError{canvas}%
+       {Unknown region `\cnv@key' in canvas `\cnv@type'}%
+       {Known regions: \csname cnv@T@\cnv@type @regions\endcsname.}}}
+%    \end{macrocode}
+% \end{macro}
+%
+% \section{Layouts and variants}
+%
+% \begin{macro}{\DeclareCanvasLayout}
+% \begin{macro}{\DeclareCanvasVariant}
+% \begin{macro}{\DeclareCanvasVariantAlias}
+% A layout is TikZ code on a grid of \meta{gw}${}\times{}$\meta{gh} units.
+% Declaring a layout also declares the variant of the same name; the first
+% variant of a type becomes its default.
+%    \begin{macrocode}
+\NewDocumentCommand\DeclareCanvasLayout{mmmm+m}{%
+  \cnv@csgdef{cnv@L@#1@#2}{#5}%
+  \cnv@csxdef{cnv@L@#1@#2@gw}{#3}%
+  \cnv@csxdef{cnv@L@#1@#2@gh}{#4}%
+  \cnv@ifcs{cnv@V@#1@#2@layout}{}{\DeclareCanvasVariant{#1}{#2}{#1}{#2}{}}}
+\NewDocumentCommand\DeclareCanvasVariant{mmmm+m}{%
+  \cnv@csxdef{cnv@V@#1@#2@target}{#3}%
+  \cnv@csxdef{cnv@V@#1@#2@layout}{#4}%
+  \cnv@csgdef{cnv@V@#1@#2@keys}{#5}%
+  \cnv@listaddnew{cnv@T@#1@variants}{#2}%
+  \expandafter\ifx\csname cnv@T@#1@variant\endcsname\@empty
+    \cnv@csxdef{cnv@T@#1@variant}{#2}%
+  \fi}
+\NewDocumentCommand\DeclareCanvasVariantAlias{mmm}{%
+  \@for\cnv@i:=#2\do{\cnv@csxdef{cnv@VA@#1@\cnv@i}{#3}}}
+%    \end{macrocode}
+% \end{macro}\end{macro}\end{macro}
+%
+% \begin{macro}{\cnv@resolvevariant}
+% Sets |\cnv@thevariant|, the target type |\cnv@type| and |\cnv@layout|.
+%    \begin{macrocode}
+\def\cnv@resolvevariant{%
+  \ifx\cnv@variant\@empty
+    \edef\cnv@thevariant{\csname cnv@T@\cnv@basetype @variant\endcsname}%
+  \else
+    \edef\cnv@thevariant{\cnv@variant}%
+  \fi
+  \cnv@ifcs{cnv@VA@\cnv@basetype @\cnv@thevariant}{%
+    \edef\cnv@thevariant
+      {\csname cnv@VA@\cnv@basetype @\cnv@thevariant\endcsname}}{}%
+  \cnv@ifcs{cnv@V@\cnv@basetype @\cnv@thevariant @layout}{}{%
+    \PackageError{canvas}%
+      {Unknown variant `\cnv@thevariant' of canvas `\cnv@basetype'}%
+      {Known variants: \csname cnv@T@\cnv@basetype @variants\endcsname.}%
+    \edef\cnv@thevariant{\csname cnv@T@\cnv@basetype @variant\endcsname}}%
+  \edef\cnv@type
+    {\csname cnv@V@\cnv@basetype @\cnv@thevariant @target\endcsname}%
+  \edef\cnv@layout
+    {\csname cnv@V@\cnv@basetype @\cnv@thevariant @layout\endcsname}}
+%    \end{macrocode}
+% \end{macro}
+%
+% \section{Palettes}
+%
+% \begin{macro}{\CanvasSlot}
+% \begin{macro}{\CanvasSlotHTML}
+% \begin{macro}{\CanvasColor}
+% \begin{macro}{\CanvasColorHTML}
+% A slot is a pair of colours (light fill, strong band); a role is one
+% colour such as |head| or |note|.  All colours are named |cnv@|\meta{role}.
+%    \begin{macrocode}
+\def\CanvasSlot#1#2#3{\colorlet{cnv@fill#1}{#2}\colorlet{cnv@band#1}{#3}}
+\def\CanvasSlotHTML#1#2#3{%
+  \definecolor{cnv@fill#1}{HTML}{#2}\definecolor{cnv@band#1}{HTML}{#3}}
+\def\CanvasColor#1#2{\colorlet{cnv@#1}{#2}}
+\def\CanvasColorHTML#1#2{\definecolor{cnv@#1}{HTML}{#2}}
+%    \end{macrocode}
+% \end{macro}\end{macro}\end{macro}\end{macro}
+%
+% \begin{macro}{\DeclareCanvasPalette}
+%    \begin{macrocode}
+\NewDocumentCommand\DeclareCanvasPalette{mm+m}{%
+  \cnv@csgdef{cnv@P@#1@#2}{#3}%
+  \cnv@listaddnew{cnv@T@#1@palettes}{#2}}
+%    \end{macrocode}
+% \end{macro}
+%
+% The base palette is neutral; type palettes override it.  The global
+% palette |bw| prints well in black and white, and any other value of
+% |color| that is not a palette name is taken as an \textsf{xcolor} colour
+% and tints the whole canvas.
+%    \begin{macrocode}
+\def\cnv@slotsall#1#2{%
+  \CanvasSlot0{#1}{#2}\CanvasSlot1{#1}{#2}\CanvasSlot2{#1}{#2}%
+  \CanvasSlot3{#1}{#2}\CanvasSlot4{#1}{#2}\CanvasSlot5{#1}{#2}%
+  \CanvasSlot6{#1}{#2}\CanvasSlot7{#1}{#2}\CanvasSlot8{#1}{#2}%
+  \CanvasSlot9{#1}{#2}}
+\def\cnv@basepalette{%
+  \CanvasColor{bg}{white}\CanvasColor{line}{black!35}%
+  \CanvasColor{title}{black!85}\CanvasColor{text}{black}%
+  \CanvasColor{guide}{black!48}\CanvasColor{head}{black!72}%
+  \CanvasColor{headtext}{white}\CanvasColor{bandtext}{white}%
+  \CanvasColor{name}{black!80}\CanvasColor{field}{white}%
+  \CanvasColor{roof}{black!6}\CanvasColor{roofline}{black!65}%
+  \CanvasColor{accent}{black!55}\CanvasColor{note}{yellow!25}%
+  \CanvasColor{bullet}{black!65}\CanvasColor{badge}{black!65}%
+  \cnv@slotsall{white}{black!55}}
+\DeclareCanvasPalette{*}{bw}{%
+  \cnv@slotsall{white}{black!70}%
+  \CanvasColor{line}{black!60}\CanvasColor{title}{black}%
+  \CanvasColor{head}{black!80}\CanvasColor{name}{black}%
+  \CanvasColor{roof}{black!4}\CanvasColor{roofline}{black}%
+  \CanvasColor{accent}{black!70}\CanvasColor{note}{black!5}%
+  \CanvasColor{bullet}{black}\CanvasColor{badge}{black!80}%
+  \CanvasColor{bg}{white}\CanvasColor{field}{white}%
+  \CanvasColor{guide}{black!50}}
+\def\cnv@tintpalette#1{%
+  \cnv@slotsall{#1!16}{#1!75!black}%
+  \CanvasSlot2{#1!9}{#1!60!black}\CanvasSlot4{#1!9}{#1!60!black}%
+  \CanvasSlot6{#1!9}{#1!60!black}\CanvasSlot8{#1!9}{#1!60!black}%
+  \CanvasColor{head}{#1!60!black}\CanvasColor{title}{#1!45!black}%
+  \CanvasColor{name}{#1!55!black}\CanvasColor{line}{#1!35}%
+  \CanvasColor{roof}{#1!8}\CanvasColor{roofline}{#1!70!black}%
+  \CanvasColor{accent}{#1!80!black}\CanvasColor{note}{#1!12}%
+  \CanvasColor{bullet}{#1!70!black}\CanvasColor{badge}{#1!70!black}%
+  \CanvasColor{bg}{white}\CanvasColor{field}{white}}
+\def\cnv@trypalette#1{%
+  \cnv@foundfalse
+  \cnv@ifcs{cnv@P@\cnv@type @#1}%
+    {\csname cnv@P@\cnv@type @#1\endcsname\cnv@foundtrue}{%
+    \edef\cnv@ptype{\csname cnv@T@\cnv@type @parent\endcsname}%
+    \cnv@ifcs{cnv@P@\cnv@ptype @#1}%
+      {\csname cnv@P@\cnv@ptype @#1\endcsname\cnv@foundtrue}{%
+      \cnv@ifcs{cnv@P@*@#1}{\csname cnv@P@*@#1\endcsname\cnv@foundtrue}{}}}}
+\def\cnv@applypalette{%
+  \cnv@basepalette
+  \cnv@trypalette{default}%
+  \ifx\cnv@color\cnv@default\else
+    \expandafter\cnv@trypalette\expandafter{\cnv@color}%
+    \ifcnv@found\else\cnv@tintpalette{\cnv@color}\fi
+  \fi
+  \ifx\cnv@notecolor\@empty\else\CanvasColor{note}{\cnv@notecolor}\fi}
+%    \end{macrocode}
+%
+% \section{Environments and cards}
+%
+% \begin{macro}{\DeclareCanvasEnvironment}
+% \begin{environment}{canvas}
+%    \begin{macrocode}
+\NewDocumentCommand\DeclareCanvasEnvironment{mm}{%
+  \@ifundefined{#1}%
+    {\NewDocumentEnvironment{#1}{O{}}{\cnv@begin{#2}{##1}}{\cnv@end}}%
+    {\PackageWarning{canvas}{Environment `#1' already exists;
+       use \string\begin{canvas}{#2} instead}}}
+\NewDocumentEnvironment{canvas}{O{}mO{}}{\cnv@begin{#2}{#1,#3}}{\cnv@end}
+%    \end{macrocode}
+% \end{environment}\end{macro}
+%
+% \begin{macro}{\cnv@begin}
+% Keys are applied in this order: package defaults, type options, global
+% settings, environment keys; then the variant is resolved and its keys and
+% the environment keys are applied again, so that explicit keys always win.
+% The body is typeset in a box that is thrown away (cards are stored
+% globally), so stray text produces only a warning.
+%    \begin{macrocode}
+\def\cnv@applykeys#1#2{%
+  \expandafter\cnv@setkeys\expandafter{\cnv@defaults}%
+  \cnv@setkeyscs{cnv@T@#1@options}%
+  \expandafter\cnv@setkeys\expandafter{\cnv@userkeys}%
+  \cnv@setkeys{#2}}
+\def\cnv@begin#1#2{%
+  \cnv@ifcs{cnv@T@#1@regions}{\edef\cnv@basetype{#1}}{%
+    \PackageError{canvas}{Unknown canvas type `#1'}%
+      {Known types: \cnv@types. Using `bmc'.}%
+    \def\cnv@basetype{bmc}}%
+  \let\cnv@type\cnv@basetype
+  \cnv@applykeys{\cnv@basetype}{#2}%
+  \cnv@resolvevariant
+  \ifx\cnv@type\cnv@basetype\else\cnv@applykeys{\cnv@type}{}\fi
+  \cnv@setkeyscs{cnv@V@\cnv@basetype @\cnv@thevariant @keys}%
+  \cnv@setkeys{#2}%
+  \cnv@ifcs{cnv@card@\cnv@style}{}{%
+    \PackageError{canvas}{Unknown card style `\cnv@style'}%
+      {Use list, plain or notes.}%
+    \def\cnv@style{list}}%
+  \cnv@resolvelang
+  \cnv@clearcards
+  \cnv@insidetrue
+  \def\card{\cnv@card}%
+  \setbox\cnv@junkbox\vbox\bgroup}
+\def\cnv@end{%
+  \egroup
+  \ifdim\dimexpr\ht\cnv@junkbox+\dp\cnv@junkbox\relax>\z@
+    \PackageWarning{canvas}%
+      {Material outside \string\card\space ignored in canvas `\cnv@type'}%
+  \fi
+  \cnv@render
+  \cnv@checkdrawn}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\cnv@resolvelang}
+% |lang=auto| takes Portuguese when the current \textsf{babel} or
+% \textsf{polyglossia} language name contains |portug| or |brazil|.
+%    \begin{macrocode}
+\def\cnv@resolvelang{%
+  \ifx\cnv@lang\cnv@auto
+    \def\cnv@curlang{en}%
+    \ifdefined\languagename
+      \edef\cnv@tmpb{\expandafter\detokenize\expandafter{\languagename}}%
+      \edef\cnv@tmpa{\detokenize{portug}}%
+      \@expandtwoargs\in@{\cnv@tmpa}{\cnv@tmpb}%
+      \ifin@\def\cnv@curlang{pt}\fi
+      \edef\cnv@tmpa{\detokenize{brazil}}%
+      \@expandtwoargs\in@{\cnv@tmpa}{\cnv@tmpb}%
+      \ifin@\def\cnv@curlang{pt}\fi
+    \fi
+  \else
+    \edef\cnv@curlang{\cnv@lang}%
+  \fi}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\cnv@clearcards}
+% \begin{macro}{\cnv@checkdrawn}
+% Cards of region \meta{id} live in |\cnv@c@|\meta{id}; |\cnv@d@|\meta{id}
+% records that the layout drew the region.
+%    \begin{macrocode}
+\def\cnv@clearcards{%
+  \edef\cnv@tmp{\csname cnv@T@\cnv@type @regions\endcsname}%
+  \@for\cnv@i:=\cnv@tmp\do{%
+    \expandafter\global\expandafter\let\csname cnv@c@\cnv@i\endcsname\@empty
+    \expandafter\global\expandafter\let\csname cnv@d@\cnv@i\endcsname\relax}}
+\def\cnv@checkdrawn{%
+  \edef\cnv@tmp{\csname cnv@T@\cnv@type @regions\endcsname}%
+  \@for\cnv@i:=\cnv@tmp\do{%
+    \expandafter\ifx\csname cnv@c@\cnv@i\endcsname\@empty\else
+      \expandafter\ifx\csname cnv@d@\cnv@i\endcsname\relax
+        \PackageWarning{canvas}{Region `\cnv@i' has cards, but variant
+          `\cnv@thevariant' of canvas `\cnv@type' does not draw it}%
+      \fi
+    \fi}}
+%    \end{macrocode}
+% \end{macro}\end{macro}
+%
+% \begin{macro}{\card}
+% \begin{macro}{\canvascard}
+% |\card| exists only inside a canvas; |\canvascard| is a synonym for
+% documents in which another package owns |\card|.
+%    \begin{macrocode}
+\NewDocumentCommand\cnv@card{O{}m+m}{%
+  \ifcnv@inside
+    \cnv@resolveregion{#2}%
+    \ifx\cnv@rid\@empty\else
+      \expandafter\g@addto@macro\csname cnv@c@\cnv@rid\endcsname
+        {\cnv@onecard{#1}{#3}}%
+    \fi
+  \else
+    \PackageError{canvas}{\string\canvascard\space outside a canvas}{}%
+  \fi}
+\NewDocumentCommand\canvascard{}{\cnv@card}
+%    \end{macrocode}
+% \end{macro}\end{macro}
+%
+% \section{Rendering}
+%
+% \begin{macro}{\cnv@geometry}
+% The width comes from |width|; the height from |height| or, when |auto|,
+% from the type ratio, never taller than the text block; |page| fills the
+% text block.  The base font
+% size follows the canvas size (8.8\,pt for a landscape A4 text width).
+%    \begin{macrocode}
+\def\cnv@pagename{page}
+\def\cnv@geometry{%
+  \cnv@W=\dimexpr\cnv@width\relax
+  \ifx\cnv@height\cnv@auto
+    \cnv@H=\csname cnv@T@\cnv@type @ratio\endcsname\cnv@W
+    \cnv@lim=\dimexpr\textheight-\baselineskip\relax
+    \ifdim\cnv@H>\cnv@lim\cnv@H=\cnv@lim\fi
+  \else\ifx\cnv@height\cnv@pagename
+    \cnv@H=\dimexpr\textheight-\baselineskip\relax
+  \else
+    \cnv@H=\dimexpr\cnv@height\relax
+  \fi\fi
+  \edef\cnv@gw{\csname cnv@L@\cnv@type @\cnv@layout @gw\endcsname}%
+  \edef\cnv@gh{\csname cnv@L@\cnv@type @\cnv@layout @gh\endcsname}%
+  \cnv@xu=\dimexpr\cnv@W/\cnv@gw\relax
+  \cnv@yu=\dimexpr\cnv@H/\cnv@gh\relax
+  \ifx\cnv@fontsize\cnv@auto
+    \cnv@fs=.011419\cnv@W
+    \cnv@lim=.0173\cnv@H
+    \ifdim\cnv@lim<\cnv@fs\cnv@fs=\cnv@lim\fi
+    \ifdim\cnv@fs>12pt\cnv@fs=12pt\fi
+    \ifdim\cnv@fs<4.5pt\cnv@fs=4.5pt\fi
+  \else
+    \cnv@fs=\dimexpr\cnv@fontsize\relax
+  \fi
+  \ifx\cnv@gapkey\cnv@auto
+    \cnv@gap=.0048\cnv@W
+  \else
+    \cnv@gap=\dimexpr\cnv@gapkey\relax
+  \fi
+  \cnv@hg=.5\cnv@gap
+  \cnv@pad=.5\cnv@fs
+  \cnv@lw=.045\cnv@fs
+  \ifdim\cnv@lw<.25pt\cnv@lw=.25pt\fi}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\CanvasFont}
+% Selects the canvas font at \meta{factor} times the base size.  Inside a
+% |tikzpicture| TikZ makes |\selectfont| fall back to |\nullfont| (so that
+% stray text is invisible) and restores it only in node texts; the canvas
+% builds its boxes before the nodes, so it restores |\selectfont| locally.
+%    \begin{macrocode}
+\def\cnv@fontsafe{%
+  \ifx\selectfont\pgf@selectfont\let\selectfont\pgf@selectfontorig\fi}
+\def\cnv@setfont#1{%
+  \cnv@fontsafe
+  \cnv@fsz=#1\cnv@fs
+  \cnv@font
+  \fontsize{\strip@pt\cnv@fsz}{\strip@pt\dimexpr1.18\cnv@fsz\relax}%
+  \selectfont}
+\newcommand*\CanvasFont{\cnv@setfont}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\cnv@render}
+% The picture uses the grid as its coordinate system (y grows downwards),
+% so layout code may also use plain TikZ.  The bounding box is exactly the
+% canvas.
+%    \begin{macrocode}
+\def\cnv@render{%
+  \begingroup
+  \cnv@applypalette
+  \cnv@geometry
+  \ifvmode\noindent\fi
+  \begin{tikzpicture}[x={(\cnv@xu,0pt)},y={(0pt,-\cnv@yu)},
+      every node/.style={inner sep=0pt,outer sep=0pt},
+      every path/.style={},line join=round]
+    \useasboundingbox (0pt,0pt) rectangle (\cnv@W,-\cnv@H);
+    \path[fill=cnv@bg] (0pt,0pt) rectangle (\cnv@W,-\cnv@H);
+    \ifcnv@border
+      \cnv@cx=.5\cnv@lw
+      \cnv@px=\dimexpr\cnv@W-\cnv@lw\relax
+      \cnv@py=\dimexpr\cnv@H-\cnv@lw\relax
+      \path[draw=cnv@line,line width=\cnv@lw]
+        (\cnv@cx,-\cnv@cx) rectangle ++(\cnv@px,-\cnv@py);
+    \fi
+    \csname cnv@L@\cnv@type @\cnv@layout\endcsname
+  \end{tikzpicture}%
+  \endgroup}
+%    \end{macrocode}
+% \end{macro}
+%
+% \section{Layout primitives}
+%
+% \begin{macro}{\CanvasFrame}
+% \begin{macro}{\CanvasIf}
+% \begin{macro}{\CanvasRegionStyle}
+% |\CanvasFrame| reserves header and footer heights (in grid units) and
+% sets |\CanvasTop| and |\CanvasBottom|, honouring |header| and |credit|.
+%    \begin{macrocode}
+\def\CanvasFrame#1#2{%
+  \ifcnv@header\edef\CanvasTop{#1}\else\def\CanvasTop{0}\fi
+  \ifcnv@credit
+    \edef\cnv@footh{#2}\pgfmathsetmacro\CanvasBottom{\cnv@gh-#2}%
+  \else
+    \def\cnv@footh{0}\edef\CanvasBottom{\cnv@gh}%
+  \fi}
+\def\CanvasWidth{\cnv@gw}
+\def\CanvasHeight{\cnv@gh}
+\def\CanvasIf#1{%
+  \csname ifcnv@#1\endcsname
+    \expandafter\@firstoftwo
+  \else
+    \expandafter\@secondoftwo
+  \fi}
+\def\CanvasRegionStyle#1{\pgfkeys{/canvas/region/every region/.style={#1}}}
+%    \end{macrocode}
+% \end{macro}\end{macro}\end{macro}
+%
+% \begin{macro}{\cnv@rect}
+% Converts a grid rectangle to the drawn area, inset by half a gap.
+%    \begin{macrocode}
+\def\cnv@rect#1#2#3#4{%
+  \cnv@rx=#1\cnv@xu \advance\cnv@rx\cnv@hg
+  \cnv@ry=#2\cnv@yu \advance\cnv@ry\cnv@hg
+  \cnv@rw=#3\cnv@xu \advance\cnv@rw-\cnv@gap
+  \cnv@rh=#4\cnv@yu \advance\cnv@rh-\cnv@gap}
+\def\cnv@pathbox#1{\path[#1] (\cnv@rx,-\cnv@ry) rectangle ++(\cnv@rw,-\cnv@rh);}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\cnv@fitbox}
+% Scales |\cnv@box| down, never up, to fit \meta{width} and \meta{height}.
+%    \begin{macrocode}
+\def\cnv@fitbox#1#2{%
+  \cnv@cnt=65536
+  \ifdim\wd\cnv@box>#1\relax
+    \cnv@cnt=\numexpr\dimexpr#1\relax*65536/\wd\cnv@box\relax
+  \fi
+  \cnv@fith=\dimexpr\ht\cnv@box+\dp\cnv@box\relax
+  \ifdim\cnv@fith>#2\relax
+    \cnv@cntb=\numexpr\dimexpr#2\relax*65536/\cnv@fith\relax
+    \ifnum\cnv@cntb<\cnv@cnt\cnv@cnt=\cnv@cntb\fi
+  \fi
+  \ifnum\cnv@cnt<655 \cnv@cnt=655 \fi
+  \ifnum\cnv@cnt<65536
+    \edef\cnv@scale{\strip@pt\dimexpr\cnv@cnt sp\relax}%
+    \setbox\cnv@box\hbox{\scalebox{\cnv@scale}{\box\cnv@box}}%
+  \fi}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\cnv@parsetup}
+% Card text is ragged right (an infinite |\rightskip|, so interword spaces
+% never stretch), hyphenated only when a word does not fit, and never
+% reports underfull lines.
+%    \begin{macrocode}
+\def\cnv@parsetup{%
+  \parindent\z@\parskip\z@\leftskip\z@\rightskip\z@ plus 1fil\relax
+  \parfillskip\z@ plus 1fil\relax\emergencystretch\z@
+  \tolerance9999 \pretolerance500 \hbadness\@M\vbadness\@M
+  \hyphenpenalty200 \exhyphenpenalty100 \everypar{}}
+\def\cnv@align@left{}
+\def\cnv@align@center{%
+  \leftskip\z@ plus 1fil\relax\rightskip\z@ plus 1fil\relax\parfillskip\z@}
+\def\cnv@align@right{%
+  \leftskip\z@ plus 1fil\relax\rightskip\z@\parfillskip\z@}
+\def\cnv@guidestyle{\itshape\color{cnv@guide}}
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsection{Regions}
+%
+% \begin{macro}{\CanvasRegion}
+% |\CanvasRegion|\oarg{keys}\marg{id}\marg{x}\marg{y}\marg{w}\marg{h}\marg{slot}
+% draws one region: box, title, hint, guide and cards.
+%    \begin{macrocode}
+\pgfkeys{/canvas/region/.is family,/canvas/region/.cd,
+  title/.store in=\cnv@r@title,
+  align/.store in=\cnv@r@align,
+  label/.store in=\cnv@r@label,
+  subtitle/.store in=\cnv@r@sub,
+  hint/.store in=\cnv@r@hint,
+  fill/.store in=\cnv@r@fill,
+  draw/.store in=\cnv@r@draw,
+  dashed/.code={\def\cnv@r@dash{dashed}},
+  rounded/.store in=\cnv@r@round,
+  rounded/.default=1.2,
+  title color/.store in=\cnv@r@tcolor,
+  title size/.store in=\cnv@r@tsize,
+  skip/.store in=\cnv@r@skip,
+  side/.store in=\cnv@r@side,
+  style/.store in=\cnv@r@style,
+  every region/.style={},
+  .unknown/.code={\PackageError{canvas}%
+    {Unknown region style key `\pgfkeyscurrentname'}{}}}
+\def\cnv@r@defaults{title=top,align=left,label=,subtitle=,hint=,fill=,
+  draw=cnv@line,rounded=0,title color=cnv@title,title size=1.08,
+  skip=0,side=12,style=}
+\NewDocumentCommand\CanvasRegion{O{}mmmmmm}{%
+  \begingroup
+  \def\cnv@r@dash{solid}%
+  \expandafter\cnv@rkeys\expandafter{\cnv@r@defaults}%
+  \cnv@rkeys{every region,#1}%
+  \edef\cnv@rid{#2}%
+  \expandafter\global\expandafter\let\csname cnv@d@#2\endcsname\@empty
+  \ifx\cnv@r@style\@empty\else\let\cnv@style\cnv@r@style\fi
+  \cnv@rect{#3}{#4}{#5}{#6}%
+  \edef\cnv@slot{#7}%
+  \ifx\cnv@r@fill\@empty\edef\cnv@r@fill{cnv@fill#7}\fi
+  \def\cnv@tmp{band}%
+  \ifx\cnv@r@tcolor\cnv@tmp\edef\cnv@r@tcolor{cnv@band#7}\fi
+  \ifx\cnv@r@label\@empty\let\cnv@r@label\cnv@rid\fi
+  \edef\cnv@tmp{fill=\cnv@r@fill,draw=\cnv@r@draw,\cnv@r@dash,
+    line width=\the\cnv@lw,
+    rounded corners=\the\dimexpr\cnv@r@round\cnv@fs\relax}%
+  \expandafter\cnv@pathbox\expandafter{\cnv@tmp}%
+  \cnv@badgew=\z@
+  \ifcnv@order
+    \cnv@ifcs{cnv@O@\cnv@type @\cnv@rid}{\cnv@badgew=1.75\cnv@fs}{}%
+  \fi
+  \cnv@cx=\dimexpr\cnv@rx+\cnv@pad\relax
+  \cnv@cy=\dimexpr\cnv@ry+\cnv@pad\relax
+  \cnv@cw=\dimexpr\cnv@rw-2\cnv@pad\relax
+  \cnv@ch=\dimexpr\cnv@rh-2\cnv@pad\relax
+  \csname cnv@title@\cnv@r@title\endcsname
+  \ifdim\cnv@badgew>\z@
+    \cnv@drawbadge
+    \cnv@lim=\dimexpr\cnv@ry+\cnv@pad+1.6\cnv@fs\relax
+    \ifdim\cnv@cy<\cnv@lim
+      \advance\cnv@ch-\dimexpr\cnv@lim-\cnv@cy\relax
+      \cnv@cy=\cnv@lim
+    \fi
+  \fi
+  \cnv@regionhint
+  \cnv@regioncontent
+  \endgroup}
+%    \end{macrocode}
+% \end{macro}
+%
+% |\cnv@rkeys| applies region keys; the defaults come first, then the
+% layout's |every region| style, then the keys of this region.
+%    \begin{macrocode}
+\def\cnv@rkeys#1{\pgfkeys{/canvas/region/.cd,#1}}
+%    \end{macrocode}
+%
+% \begin{macro}{\cnv@titlebox}
+% Builds the title (and subtitle) of a region in |\cnv@tbox|.
+%    \begin{macrocode}
+\def\cnv@titlebox#1{%
+  \setbox\cnv@tbox\vbox{\begingroup
+    \hsize#1\relax\cnv@parsetup
+    \csname cnv@align@\cnv@r@align\endcsname
+    \cnv@setfont{\cnv@r@tsize}\bfseries\color{\cnv@r@tcolor}%
+    \cnv@text{\cnv@r@label}\par
+    \ifx\cnv@r@sub\@empty\else
+      \cnv@setfont{.74}\mdseries\cnv@text{\cnv@r@sub}\par
+    \fi
+    \endgroup}}
+%    \end{macrocode}
+% \end{macro}
+%
+% Title positions: |top|, |left| and |right| (rotated), |side| (outside,
+% to the left) and |none|.  Each one shrinks the content area.
+%    \begin{macrocode}
+\def\cnv@title@top{%
+  \cnv@tw=\dimexpr\cnv@cw-\cnv@badgew\relax
+  \cnv@titlebox{\cnv@tw}%
+  \cnv@th=\dimexpr\ht\cnv@tbox+\dp\cnv@tbox+.5\cnv@pad\relax
+  \node[anchor=north west] at (\cnv@cx,-\cnv@cy) {\box\cnv@tbox};
+  \advance\cnv@cy\cnv@th
+  \advance\cnv@ch-\cnv@th}
+\def\cnv@title@left{%
+  \let\cnv@r@align\cnv@centername
+  \cnv@titlebox{\cnv@ch}%
+  \cnv@th=\dimexpr\ht\cnv@tbox+\dp\cnv@tbox\relax
+  \cnv@py=\dimexpr-\cnv@ry-.5\cnv@rh\relax
+  \node[rotate=90,anchor=north] at (\cnv@cx,\cnv@py) {\box\cnv@tbox};
+  \advance\cnv@th\cnv@pad
+  \advance\cnv@cx\cnv@th
+  \advance\cnv@cw-\cnv@th}
+\def\cnv@title@right{%
+  \let\cnv@r@align\cnv@centername
+  \cnv@titlebox{\cnv@ch}%
+  \cnv@th=\dimexpr\ht\cnv@tbox+\dp\cnv@tbox\relax
+  \cnv@px=\dimexpr\cnv@cx+\cnv@cw\relax
+  \cnv@py=\dimexpr-\cnv@ry-.5\cnv@rh\relax
+  \node[rotate=-90,anchor=north] at (\cnv@px,\cnv@py) {\box\cnv@tbox};
+  \advance\cnv@th\cnv@pad
+  \advance\cnv@cw-\cnv@th}
+\def\cnv@title@side{%
+  \let\cnv@r@align\cnv@rightname
+  \cnv@tw=\dimexpr\cnv@r@side\cnv@xu-\cnv@pad\relax
+  \cnv@titlebox{\cnv@tw}%
+  \cnv@px=\dimexpr\cnv@rx-\cnv@pad\relax
+  \cnv@py=\dimexpr-\cnv@ry-.5\cnv@rh\relax
+  \node[anchor=east] at (\cnv@px,\cnv@py) {\box\cnv@tbox};}
+\def\cnv@title@none{}
+\def\cnv@centername{center}
+\def\cnv@rightname{right}
+\def\cnv@drawbadge{%
+  \cnv@px=\dimexpr\cnv@rx+\cnv@rw-\cnv@pad-.7\cnv@fs\relax
+  \cnv@py=\dimexpr-\cnv@ry-\cnv@pad-.7\cnv@fs\relax
+  \cnv@lim=1.4\cnv@fs
+  \node[circle,inner sep=\z@,fill=cnv@badge,text=cnv@headtext,
+    minimum size=\cnv@lim,
+    font=\cnv@setfont{.8}\bfseries] at (\cnv@px,\cnv@py)
+    {\csname cnv@O@\cnv@type @\cnv@rid\endcsname};}
+%    \end{macrocode}
+%
+% \begin{macro}{\cnv@regionhint}
+% A hint is a text always printed at the bottom of the region (the small
+% grey prompts of the Software Project Canvas).
+%    \begin{macrocode}
+\def\cnv@regionhint{%
+  \ifcnv@hints\ifx\cnv@r@hint\@empty\else
+    \setbox\cnv@hbox\vbox{\begingroup
+      \hsize\cnv@cw\cnv@parsetup\cnv@align@center
+      \cnv@setfont{.68}\color{cnv@guide}\cnv@text{\cnv@r@hint}\par
+      \endgroup}%
+    \cnv@hinth=\dimexpr\ht\cnv@hbox+\dp\cnv@hbox\relax
+    \cnv@py=\dimexpr-\cnv@ry-\cnv@rh+\cnv@pad\relax
+    \node[anchor=south west] at (\cnv@cx,\cnv@py) {\box\cnv@hbox};
+    \advance\cnv@ch-\cnv@hinth
+    \advance\cnv@ch-.5\cnv@pad
+  \fi\fi}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\cnv@regioncontent}
+% Decides between guide and cards (axioms A5 and A6) and fits them.
+%    \begin{macrocode}
+\def\cnv@regioncontent{%
+  \cnv@lim=\cnv@r@skip\cnv@yu
+  \advance\cnv@lim\cnv@ry
+  \ifdim\cnv@cy<\cnv@lim
+    \advance\cnv@ch-\dimexpr\cnv@lim-\cnv@cy\relax
+    \cnv@cy=\cnv@lim
+  \fi
+  \cnv@hascardsfalse
+  \ifcsname cnv@c@\cnv@rid\endcsname
+    \expandafter\ifx\csname cnv@c@\cnv@rid\endcsname\@empty\else
+      \cnv@hascardstrue
+    \fi
+  \fi
+  \cnv@showguidefalse
+  \cnv@lookup{G}{\cnv@rid}%
+  \let\cnv@guidetext\cnv@result
+  \ifx\cnv@guidetext\relax\else
+    \ifx\cnv@guides\cnv@always\cnv@showguidetrue\fi
+    \ifx\cnv@guides\cnv@auto\ifcnv@hascards\else\cnv@showguidetrue\fi\fi
+  \fi
+  \ifdim\cnv@ch>\cnv@fs
+    \ifcnv@hascards\cnv@fitcontent\else
+      \ifcnv@showguide\cnv@fitcontent\fi
+    \fi
+  \fi}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\cnv@fitcontent}
+% The fit engine (axiom A5): try decreasing font sizes; if even the
+% smallest is too tall, set the text wider and scale the result down.
+%    \begin{macrocode}
+\def\cnv@factors{1,.92,.85,.78,.71,.64,.58,.52}
+\def\cnv@lastfactor{.52}
+\def\cnv@fitcontent{%
+  \cnv@fitfalse
+  \@for\cnv@fac:=\cnv@factors\do{%
+    \ifcnv@fit\else
+      \cnv@buildcontent{\cnv@fac}{\cnv@cw}%
+      \ifdim\dimexpr\ht\cnv@box+\dp\cnv@box\relax>\cnv@ch\else
+        \cnv@fittrue
+      \fi
+    \fi}%
+  \ifcnv@fit\else
+    \cnv@lim=\dimexpr\ht\cnv@box+\dp\cnv@box\relax
+    \cnv@cnt=\numexpr\cnv@ch*65536/\cnv@lim\relax
+    \ifnum\cnv@cnt<655 \cnv@cnt=655 \fi
+    \cnv@lim=\dimexpr\cnv@cw*65536/\cnv@cnt\relax
+    \cnv@buildcontent{\cnv@lastfactor}{\cnv@lim}%
+    \edef\cnv@scale{\strip@pt\dimexpr\cnv@cnt sp\relax}%
+    \setbox\cnv@box\hbox{\scalebox{\cnv@scale}{\box\cnv@box}}%
+  \fi
+  \node[anchor=north west] at (\cnv@cx,-\cnv@cy) {\box\cnv@box};}
+\def\cnv@buildcontent#1#2{%
+  \setbox\cnv@box\vbox{\begingroup
+    \hsize#2\relax\linewidth\hsize
+    \cnv@setfont{#1}\cnv@parsetup
+    \cnv@bw=.85em
+    \cnv@firsttrue
+    \ifcnv@showguide
+      \begingroup\cnv@guidestyle\cnv@guidetext\par\endgroup
+      \cnv@firstfalse
+    \fi
+    \ifcnv@hascards
+      \color{cnv@text}%
+      \csname cnv@c@\cnv@rid\endcsname
+    \fi
+    \par\endgroup}}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\cnv@onecard}
+% Card styles: |list| (bullets), |plain| and |notes| (sticky notes).  The
+% optional colour of |\card| colours the bullet, the text or the note.
+%    \begin{macrocode}
+\def\cnv@onecard#1#2{%
+  \ifcnv@first\cnv@firstfalse\else\par\vskip.3\baselineskip\fi
+  \csname cnv@card@\cnv@style\endcsname{#1}{#2}}
+\def\cnv@card@list#1#2{%
+  \noindent\hangindent\cnv@bw\hangafter\@ne
+  \hb@xt@\cnv@bw{\begingroup
+    \ifx\relax#1\relax\color{cnv@bullet}\else\color{#1}\fi
+    \textbullet\endgroup\hss}%
+  \ignorespaces#2\par}
+\def\cnv@card@plain#1#2{%
+  \noindent\begingroup\ifx\relax#1\relax\else\color{#1}\fi
+  \ignorespaces#2\par\endgroup}
+\def\cnv@card@notes#1#2{%
+  \noindent\begingroup
+  \ifx\relax#1\relax\colorlet{cnv@thisnote}{cnv@note}%
+  \else\colorlet{cnv@thisnote}{#1}\fi
+  \fboxsep.3em\fboxrule.35pt
+  \fcolorbox{cnv@thisnote!55!black}{cnv@thisnote}{%
+    \parbox{\dimexpr\hsize-2\fboxsep-2\fboxrule\relax}%
+      {\cnv@parsetup\ignorespaces#2\par}}%
+  \par\endgroup}
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsection{Bands, header, labels and footer}
+%
+% \begin{macro}{\CanvasBand}
+% \begin{macro}{\CanvasHBand}
+% A band groups regions under a question; |\CanvasBand| writes upwards,
+% |\CanvasHBand| horizontally.  Arguments: \marg{x}\marg{y}\marg{w}\marg{h}
+% \marg{slot}\marg{text key}.
+%    \begin{macrocode}
+\NewDocumentCommand\CanvasBand{O{}mmmmmm}{%
+  \begingroup
+  \cnv@rect{#2}{#3}{#4}{#5}%
+  \path[fill=cnv@band#6] (\cnv@rx,-\cnv@ry) rectangle ++(\cnv@rw,-\cnv@rh);
+  \setbox\cnv@box\hbox{\begingroup
+    \cnv@setfont{1}\bfseries\color{cnv@bandtext}\cnv@text{#7}\endgroup}%
+  \cnv@lim=\dimexpr\cnv@rh-2\cnv@pad\relax
+  \cnv@limb=\dimexpr\cnv@rw-.4\cnv@pad\relax
+  \cnv@fitbox{\cnv@lim}{\cnv@limb}%
+  \cnv@px=\dimexpr\cnv@rx+.5\cnv@rw\relax
+  \cnv@py=\dimexpr-\cnv@ry-\cnv@pad\relax
+  \node[rotate=90,anchor=east] at (\cnv@px,\cnv@py) {\box\cnv@box};
+  \endgroup}
+\NewDocumentCommand\CanvasHBand{O{}mmmmmm}{%
+  \begingroup
+  \cnv@rect{#2}{#3}{#4}{#5}%
+  \path[fill=cnv@band#6] (\cnv@rx,-\cnv@ry) rectangle ++(\cnv@rw,-\cnv@rh);
+  \setbox\cnv@box\hbox{\begingroup
+    \cnv@setfont{1.05}\bfseries\color{cnv@bandtext}\cnv@text{#7}\endgroup}%
+  \cnv@lim=\dimexpr\cnv@rw-2\cnv@pad\relax
+  \cnv@limb=\dimexpr\cnv@rh-.3\cnv@pad\relax
+  \cnv@fitbox{\cnv@lim}{\cnv@limb}%
+  \cnv@px=\dimexpr\cnv@rx+\cnv@pad\relax
+  \cnv@py=\dimexpr-\cnv@ry-.5\cnv@rh\relax
+  \node[anchor=west] at (\cnv@px,\cnv@py) {\box\cnv@box};
+  \endgroup}
+%    \end{macrocode}
+% \end{macro}\end{macro}
+%
+% \begin{macro}{\CanvasBar}
+% \begin{macro}{\CanvasField}
+% \begin{macro}{\CanvasName}
+% Header elements, drawn only when |header=true|.  |\CanvasBar| writes
+% ``\meta{label} \meta{value}'' on one line; |\CanvasField| writes a small
+% label above the value (Business Model Canvas style).
+%    \begin{macrocode}
+\pgfkeys{/canvas/bar/.is family,/canvas/bar/.cd,
+  fill/.store in=\cnv@b@fill,text/.store in=\cnv@b@text,
+  draw/.store in=\cnv@b@draw}
+\NewDocumentCommand\CanvasBar{O{}mmmmmm}{%
+  \ifcnv@header\begingroup
+  \pgfkeys{/canvas/bar/.cd,fill=cnv@head,text=cnv@headtext,draw=none,#1}%
+  \cnv@rect{#2}{#3}{#4}{#5}%
+  \edef\cnv@tmp{fill=\cnv@b@fill,draw=\cnv@b@draw,line width=\the\cnv@lw}%
+  \expandafter\cnv@pathbox\expandafter{\cnv@tmp}%
+  \setbox\cnv@box\hbox{\begingroup\cnv@setfont{1.1}\color{\cnv@b@text}%
+    \textbf{\cnv@text{#6}}\cnv@ifcs{cnv@f@#7}{%
+      \expandafter\ifx\csname cnv@f@#7\endcsname\@empty\else
+        \ \csname cnv@f@#7\endcsname\fi}{}\endgroup}%
+  \cnv@lim=\dimexpr\cnv@rw-2\cnv@pad\relax
+  \cnv@limb=\dimexpr\cnv@rh-.4\cnv@pad\relax
+  \cnv@fitbox{\cnv@lim}{\cnv@limb}%
+  \cnv@px=\dimexpr\cnv@rx+\cnv@pad\relax
+  \cnv@py=\dimexpr-\cnv@ry-.5\cnv@rh\relax
+  \node[anchor=west] at (\cnv@px,\cnv@py) {\box\cnv@box};
+  \endgroup\fi}
+\NewDocumentCommand\CanvasField{O{}mmmmmm}{%
+  \ifcnv@header\begingroup
+  \cnv@rect{#2}{#3}{#4}{#5}%
+  \edef\cnv@tmp{fill=cnv@field,draw=cnv@line,line width=\the\cnv@lw}%
+  \expandafter\cnv@pathbox\expandafter{\cnv@tmp}%
+  \cnv@lim=\dimexpr\cnv@rw-2\cnv@pad\relax
+  \cnv@limb=.45\cnv@rh
+  \setbox\cnv@box\hbox{\begingroup
+    \cnv@setfont{.74}\color{cnv@title}\cnv@text{#6}\endgroup}%
+  \cnv@fitbox{\cnv@lim}{\cnv@limb}%
+  \cnv@px=\dimexpr\cnv@rx+\cnv@pad\relax
+  \cnv@py=\dimexpr-\cnv@ry-.5\cnv@pad\relax
+  \node[anchor=north west] at (\cnv@px,\cnv@py) {\box\cnv@box};
+  \setbox\cnv@box\hbox{\begingroup
+    \cnv@setfont{1}\color{cnv@text}\CanvasValue{#7}\endgroup}%
+  \cnv@fitbox{\cnv@lim}{\cnv@limb}%
+  \cnv@py=\dimexpr-\cnv@ry-\cnv@rh+.5\cnv@pad\relax
+  \node[anchor=south west] at (\cnv@px,\cnv@py) {\box\cnv@box};
+  \endgroup\fi}
+\NewDocumentCommand\CanvasName{O{}mmmm}{%
+  \ifcnv@header\begingroup
+  \cnv@rect{#2}{#3}{#4}{#5}%
+  \setbox\cnv@box\hbox{\begingroup
+    \cnv@setfont{1.75}\bfseries\color{cnv@name}\cnv@text{name}\endgroup}%
+  \cnv@lim=\dimexpr\cnv@rw-\cnv@pad\relax
+  \cnv@limb=\dimexpr\cnv@rh-.4\cnv@pad\relax
+  \cnv@fitbox{\cnv@lim}{\cnv@limb}%
+  \cnv@py=\dimexpr-\cnv@ry-.5\cnv@rh\relax
+  \node[anchor=west] at (\cnv@rx,\cnv@py) {\box\cnv@box};
+  \endgroup\fi}
+%    \end{macrocode}
+% \end{macro}\end{macro}\end{macro}
+%
+% \begin{macro}{\CanvasText}
+% A free label on the grid, one line, scaled down to fit its rectangle.
+%    \begin{macrocode}
+\pgfkeys{/canvas/text/.is family,/canvas/text/.cd,
+  align/.store in=\cnv@t@align,size/.store in=\cnv@t@size,
+  color/.store in=\cnv@t@color,
+  bold/.code={\def\cnv@t@series{\bfseries}},
+  italic/.code={\def\cnv@t@shape{\itshape}}}
+\NewDocumentCommand\CanvasText{O{}mmmm+m}{%
+  \begingroup
+  \def\cnv@t@series{}\def\cnv@t@shape{}%
+  \pgfkeys{/canvas/text/.cd,align=left,size=1,color=cnv@text,#1}%
+  \cnv@rect{#2}{#3}{#4}{#5}%
+  \setbox\cnv@box\hbox{\begingroup\cnv@setfont{\cnv@t@size}%
+    \cnv@t@series\cnv@t@shape\color{\cnv@t@color}#6\endgroup}%
+  \cnv@fitbox{\cnv@rw}{\cnv@rh}%
+  \cnv@py=\dimexpr-\cnv@ry-.5\cnv@rh\relax
+  \csname cnv@text@\cnv@t@align\endcsname
+  \endgroup}
+\def\cnv@text@left{\node[anchor=west] at (\cnv@rx,\cnv@py) {\box\cnv@box};}
+\def\cnv@text@center{%
+  \cnv@px=\dimexpr\cnv@rx+.5\cnv@rw\relax
+  \node at (\cnv@px,\cnv@py) {\box\cnv@box};}
+\def\cnv@text@right{%
+  \cnv@px=\dimexpr\cnv@rx+\cnv@rw\relax
+  \node[anchor=east] at (\cnv@px,\cnv@py) {\box\cnv@box};}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\CanvasFooter}
+% The footer prints the attribution of the canvas (axiom A7) on the left and
+% the design note on the right; with |[name]| it prints the canvas name on
+% the left and the attribution on the right.
+%    \begin{macrocode}
+\NewDocumentCommand\CanvasFooter{O{credit}}{%
+  \ifcnv@credit\begingroup
+  \pgfmathsetmacro\cnv@fy{\cnv@gh-\cnv@footh}%
+  \def\cnv@tmp{name}\edef\cnv@tmpa{#1}%
+  \ifx\cnv@tmp\cnv@tmpa
+    \pgfmathsetmacro\cnv@fa{.4*\cnv@gw}%
+    \pgfmathsetmacro\cnv@fb{.6*\cnv@gw}%
+    \CanvasText[size=1.45,bold,color=cnv@name]%
+      {0}{\cnv@fy}{\cnv@fa}{\cnv@footh}{\cnv@text{name}}%
+    \CanvasText[size=.62,align=right]%
+      {\cnv@fa}{\cnv@fy}{\cnv@fb}{\cnv@footh}{\cnv@textvar{credit}}%
+  \else
+    \pgfmathsetmacro\cnv@fa{.66*\cnv@gw}%
+    \pgfmathsetmacro\cnv@fb{.34*\cnv@gw}%
+    \CanvasText[size=.7,bold]%
+      {0}{\cnv@fy}{\cnv@fa}{\cnv@footh}{\cnv@textvar{credit}}%
+    \CanvasText[size=.6,align=right]%
+      {\cnv@fa}{\cnv@fy}{\cnv@fb}{\cnv@footh}{\cnv@textvar{design}}%
+  \fi
+  \endgroup\fi}
+%    \end{macrocode}
+% \end{macro}
+%
+% \section{Information commands}
+%
+% \begin{macro}{\canvastypes}
+% \begin{macro}{\canvasvariants}
+% \begin{macro}{\canvasregions}
+% \begin{macro}{\canvasregionrows}
+% Lists for documentation.  |\canvasregionrows| expands to table rows
+% \meta{id} |&| \meta{English} |&| \meta{Portuguese} |&| \meta{aliases} |\\|.
+%    \begin{macrocode}
+\newcommand*\canvastypes{\cnv@showlist{\cnv@types}}
+\newcommand*\canvasvariants[1]{%
+  \cnv@showlist{\csname cnv@T@#1@variants\endcsname}}
+\newcommand*\canvasregions[1]{%
+  \cnv@showlist{\csname cnv@T@#1@regions\endcsname}}
+\newcommand*\canvasregionrows[1]{%
+  \def\cnv@rows{}%
+  \edef\cnv@tmp{\csname cnv@T@#1@regions\endcsname}%
+  \@for\cnv@i:=\cnv@tmp\do{%
+    \edef\cnv@rows{\unexpanded\expandafter{\cnv@rows}%
+      \noexpand\texttt{\cnv@i}&%
+      \unexpanded\expandafter\expandafter\expandafter
+        {\csname cnv@X@#1@\cnv@i @en\endcsname}&%
+      \unexpanded\expandafter\expandafter\expandafter
+        {\csname cnv@X@#1@\cnv@i @pt\endcsname}&%
+      \noexpand\cnv@showlist{\cnv@ifcs{cnv@AL@#1@\cnv@i}%
+        {\csname cnv@AL@#1@\cnv@i\endcsname}{}}\noexpand\\}}%
+  \cnv@rows}
+%    \end{macrocode}
+% \end{macro}\end{macro}\end{macro}\end{macro}
+%
+% \section{The canvas library}\label{sec:library}
+%
+% Every canvas below is declared only with the commands of the theory
+% (Table~\ref{tab:api}).  Portuguese texts use \LaTeX\ accent commands so
+% that the generated file is pure ASCII.
+%
+% \subsection{Shared texts}
+%    \begin{macrocode}
+\DeclareCanvasText{*}{project}{PROJECT:}{PROJETO:}
+\DeclareCanvasText{*}{launch}{LAUNCH DATE:}{DATA DO LAN\c{C}AMENTO:}
+\DeclareCanvasText{*}{designedfor}{Designed for}{Projetado para}
+\DeclareCanvasText{*}{designedby}{Designed by}{Projetado por}
+\DeclareCanvasText{*}{on}{Date}{Data}
+\DeclareCanvasText{*}{iteration}{Version}{Vers\~ao}
+\DeclareCanvasText{*}{why}{WHY?}{POR QU\^E?}
+\DeclareCanvasText{*}{what}{WHAT?}{O QU\^E?}
+\DeclareCanvasText{*}{who}{WHO?}{QUEM?}
+\DeclareCanvasText{*}{how}{HOW?}{COMO?}
+\DeclareCanvasText{*}{when}{WHEN?}{QUANDO?}
+\DeclareCanvasText{*}{where}{WHERE?}{ONDE?}
+\DeclareCanvasText{*}{howmuch}{HOW MUCH?}{QUANTO?}
+%    \end{macrocode}
+%
+% \subsection{Business Model Canvas}
+%    \begin{macrocode}
+\DeclareCanvasType{bmc}{name en=The Business Model Canvas,
+  name pt=Canvas de Modelo de Neg\'ocios,environment=bmc}
+\DeclareCanvasText{bmc}{credit}
+  {The Business Model Canvas by Strategyzer AG (strategyzer.com),
+   licensed under CC BY-SA 3.0}
+  {The Business Model Canvas, de Strategyzer AG (strategyzer.com),
+   licenciado sob CC BY-SA 3.0}
+\DeclareCanvasRegion[alias={keypartners,parcerias,parceiros},order=8]
+  {bmc}{partners}{Key Partners}{Parcerias Principais}
+\DeclareCanvasRegion[alias={keyactivities,atividades},order=7]
+  {bmc}{activities}{Key Activities}{Atividades-Chave}
+\DeclareCanvasRegion[alias={keyresources,recursos},order=6]
+  {bmc}{resources}{Key Resources}{Recursos Principais}
+\DeclareCanvasRegion[alias={valuepropositions,proposition,proposta,
+    propostadevalor,valor},order=2]
+  {bmc}{value}{Value Propositions}{Proposta de Valor}
+\DeclareCanvasRegion[alias={customerrelationships,relacionamento,
+    relacionamentos},order=4]
+  {bmc}{relationships}{Customer Relationships}{Relacionamento com Clientes}
+\DeclareCanvasRegion[alias={canais},order=3]
+  {bmc}{channels}{Channels}{Canais}
+\DeclareCanvasRegion[alias={customersegments,segmentos,clientes},order=1]
+  {bmc}{segments}{Customer Segments}{Segmentos de Clientes}
+\DeclareCanvasRegion[alias={coststructure,custos},order=9]
+  {bmc}{costs}{Cost Structure}{Estrutura de Custos}
+\DeclareCanvasRegion[alias={revenuestreams,receitas,receita},order=5]
+  {bmc}{revenue}{Revenue Streams}{Fontes de Receita}
+\DeclareCanvasGuide{bmc}{partners}
+  {Who helps us? Which suppliers and allies do what we cannot do alone?}
+  {Quem nos ajuda? Que fornecedores e aliados fazem o que n\~ao
+   fazemos sozinhos?}
+\DeclareCanvasGuide{bmc}{activities}
+  {What must we do well to deliver the value proposition?}
+  {O que precisamos fazer bem para entregar a proposta de valor?}
+\DeclareCanvasGuide{bmc}{resources}
+  {Which assets (people, data, money, knowledge) does the model need?}
+  {De que ativos (pessoas, dados, dinheiro, conhecimento) o modelo
+   depende?}
+\DeclareCanvasGuide{bmc}{value}
+  {Which problem do we solve, and what benefit do we deliver to each
+   segment?}
+  {Que problema resolvemos e que benef\'{\i}cio entregamos a cada
+   segmento?}
+\DeclareCanvasGuide{bmc}{relationships}
+  {How do we win, keep and grow each segment?}
+  {Como conquistamos, mantemos e ampliamos cada segmento?}
+\DeclareCanvasGuide{bmc}{channels}
+  {How do we reach customers and deliver the value?}
+  {Como alcan\c{c}amos os clientes e entregamos o valor?}
+\DeclareCanvasGuide{bmc}{segments}
+  {For whom do we create value? Who matters most?}
+  {Para quem criamos valor? Quem \'e mais importante?}
+\DeclareCanvasGuide{bmc}{costs}
+  {What are the main costs, and which activities and resources cause them?}
+  {Quais os principais custos, e que atividades e recursos os geram?}
+\DeclareCanvasGuide{bmc}{revenue}
+  {What will customers pay for, and how?}
+  {Pelo que os clientes v\~ao pagar, e como?}
+\DeclareCanvasPalette{bmc}{default}{%
+  \CanvasSlotHTML{1}{DEEAF6}{2F5597}\CanvasSlotHTML{2}{FFF2CC}{9C6500}%
+  \CanvasSlotHTML{3}{E2F0D9}{3B6E22}\CanvasSlotHTML{4}{F8D9D9}{A32020}%
+  \CanvasSlotHTML{5}{DCEFD3}{2E6B30}\CanvasColor{line}{black!25}}
+%    \end{macrocode}
+%
+% The header and grid are shared with the Lean Canvas.  The upper part
+% takes 69\,\% of the body, as in the printed poster.
+%    \begin{macrocode}
+\def\cnv@bmcheader{%
+  \CanvasFrame{5.4}{3}%
+  \CanvasName{0}{0}{33}{5}%
+  \CanvasField{33}{0}{31}{5}{designedfor}{title}%
+  \CanvasField{64}{0}{16}{5}{designedby}{author}%
+  \CanvasField{80}{0}{11}{5}{on}{date}%
+  \CanvasField{91}{0}{9}{5}{iteration}{version}%
+  \CanvasRegionStyle{title color=band}%
+  \pgfmathsetmacro\cnv@a{\CanvasTop}%
+  \pgfmathsetmacro\cnv@b{\CanvasTop+.69*(\CanvasBottom-\CanvasTop)}%
+  \pgfmathsetmacro\cnv@h{\cnv@b-\cnv@a}%
+  \pgfmathsetmacro\cnv@hh{\cnv@h/2}%
+  \pgfmathsetmacro\cnv@m{\cnv@a+\cnv@hh}%
+  \pgfmathsetmacro\cnv@f{\CanvasBottom-\cnv@b}}
+\DeclareCanvasLayout{bmc}{standard}{100}{60}{%
+  \cnv@bmcheader
+  \CanvasRegion{partners}{0}{\cnv@a}{20}{\cnv@h}{1}%
+  \CanvasRegion{activities}{20}{\cnv@a}{20}{\cnv@hh}{1}%
+  \CanvasRegion{resources}{20}{\cnv@m}{20}{\cnv@hh}{1}%
+  \CanvasRegion{value}{40}{\cnv@a}{20}{\cnv@h}{2}%
+  \CanvasRegion{relationships}{60}{\cnv@a}{20}{\cnv@hh}{3}%
+  \CanvasRegion{channels}{60}{\cnv@m}{20}{\cnv@hh}{3}%
+  \CanvasRegion{segments}{80}{\cnv@a}{20}{\cnv@h}{3}%
+  \CanvasRegion{costs}{0}{\cnv@b}{50}{\cnv@f}{4}%
+  \CanvasRegion{revenue}{50}{\cnv@b}{50}{\cnv@f}{5}%
+  \CanvasFooter}
+\DeclareCanvasVariant{bmc}{questions}{bmc}{standard}{guides=always}
+\DeclareCanvasVariantAlias{bmc}{default,original}{standard}
+%    \end{macrocode}
+%
+% \subsection{Lean Canvas}
+% The |classic| variant follows the 2010 poster; |current| adds the
+% sub-areas of the current poster (existing alternatives, high-level
+% concept, early adopters) by refining three regions.
+%    \begin{macrocode}
+\DeclareCanvasType{lean}{name=Lean Canvas,environment=leancanvas}
+\DeclareCanvasText{lean}{credit}
+  {Lean Canvas by Ash Maurya (leanstack.com), adapted from the Business
+   Model Canvas; CC BY-SA 3.0}
+  {Lean Canvas, de Ash Maurya (leanstack.com), adaptado do Business
+   Model Canvas; CC BY-SA 3.0}
+\DeclareCanvasText{lean}{iteration}{Iteration}{Itera\c{c}\~ao}
+\DeclareCanvasRegion[alias={problema,problems},order=2]
+  {lean}{problem}{Problem}{Problema}
+\DeclareCanvasRegion[alias={existingalternatives,alternativas},order=2]
+  {lean}{alternatives}{Existing Alternatives}{Alternativas Existentes}
+\DeclareCanvasRegion[alias={solucao,solutions},order=4]
+  {lean}{solution}{Solution}{Solu\c{c}\~ao}
+\DeclareCanvasRegion[alias={keymetrics,metricas},order=8]
+  {lean}{metrics}{Key Metrics}{M\'etricas-Chave}
+\DeclareCanvasRegion[alias={uniquevalueproposition,value,proposta},
+    order=3]
+  {lean}{uvp}{Unique Value Proposition}{Proposta \'Unica de Valor}
+\DeclareCanvasRegion[alias={highlevelconcept,conceito},order=3]
+  {lean}{concept}{High-Level Concept}{Conceito de Alto N\'{\i}vel}
+\DeclareCanvasRegion[alias={unfairadvantage,vantagem},order=9]
+  {lean}{advantage}{Unfair Advantage}{Vantagem Injusta}
+\DeclareCanvasRegion[alias={canais},order=5]
+  {lean}{channels}{Channels}{Canais}
+\DeclareCanvasRegion[alias={customersegments,segmentos,clientes},order=1]
+  {lean}{segments}{Customer Segments}{Segmentos de Clientes}
+\DeclareCanvasRegion[alias={adopters,adotantes,primeirosadotantes},
+    order=1]
+  {lean}{earlyadopters}{Early Adopters}{Primeiros Adotantes}
+\DeclareCanvasRegion[alias={coststructure,custos},order=7]
+  {lean}{costs}{Cost Structure}{Estrutura de Custos}
+\DeclareCanvasRegion[alias={revenuestreams,receitas,receita},order=6]
+  {lean}{revenue}{Revenue Streams}{Fontes de Receita}
+\DeclareCanvasGuide{lean}{problem}{Top three problems of the segment.}
+  {Os tr\^es principais problemas do segmento.}
+\DeclareCanvasGuide{lean}{alternatives}
+  {How are these problems solved today?}
+  {Como esses problemas s\~ao resolvidos hoje?}
+\DeclareCanvasGuide{lean}{solution}
+  {Top three features that address the problems.}
+  {As tr\^es principais funcionalidades que atacam os problemas.}
+\DeclareCanvasGuide{lean}{metrics}{Which few numbers show that it works?}
+  {Que poucos n\'umeros mostram que est\'a funcionando?}
+\DeclareCanvasGuide{lean}{uvp}
+  {One clear message: why you are different and worth attention.}
+  {Uma mensagem clara: por que voc\^e \'e diferente e merece
+   aten\c{c}\~ao.}
+\DeclareCanvasGuide{lean}{concept}{An analogy of the form \emph{X for Y}.}
+  {Uma analogia do tipo \emph{X para Y}.}
+\DeclareCanvasGuide{lean}{advantage}
+  {Something that cannot easily be copied or bought.}
+  {Algo que n\~ao pode ser facilmente copiado ou comprado.}
+\DeclareCanvasGuide{lean}{channels}{Paths to customers.}
+  {Caminhos at\'e os clientes.}
+\DeclareCanvasGuide{lean}{segments}{Target customers and users.}
+  {Clientes e usu\'arios-alvo.}
+\DeclareCanvasGuide{lean}{earlyadopters}
+  {Who has the problem most and will try first?}
+  {Quem mais sofre o problema e vai experimentar primeiro?}
+\DeclareCanvasGuide{lean}{costs}
+  {Customer acquisition, distribution, hosting, people.}
+  {Aquisi\c{c}\~ao de clientes, distribui\c{c}\~ao, hospedagem, pessoas.}
+\DeclareCanvasGuide{lean}{revenue}
+  {Revenue model, lifetime value, revenue, margin.}
+  {Modelo de receita, valor do cliente no tempo, receita, margem.}
+\DeclareCanvasPalette{lean}{default}{%
+  \CanvasSlotHTML{1}{FADBD8}{B03A2E}\CanvasSlotHTML{2}{DEEAF6}{2F5597}%
+  \CanvasSlotHTML{3}{FFF2CC}{9C6500}\CanvasSlotHTML{4}{E2F0D9}{3B6E22}%
+  \CanvasSlotHTML{5}{FCE4D6}{B4530F}\CanvasSlotHTML{6}{F6D8E6}{9E2A62}%
+  \CanvasSlotHTML{7}{E6E0F0}{6A3D9A}\CanvasColor{line}{black!25}}
+\def\cnv@leanbottom{%
+  \CanvasRegion{costs}{0}{\cnv@b}{50}{\cnv@f}{6}%
+  \CanvasRegion{revenue}{50}{\cnv@b}{50}{\cnv@f}{7}%
+  \CanvasFooter}
+\DeclareCanvasLayout{lean}{classic}{100}{60}{%
+  \cnv@bmcheader
+  \CanvasRegion{problem}{0}{\cnv@a}{20}{\cnv@h}{1}%
+  \CanvasRegion{solution}{20}{\cnv@a}{20}{\cnv@hh}{2}%
+  \CanvasRegion{metrics}{20}{\cnv@m}{20}{\cnv@hh}{2}%
+  \CanvasRegion{uvp}{40}{\cnv@a}{20}{\cnv@h}{3}%
+  \CanvasRegion{advantage}{60}{\cnv@a}{20}{\cnv@hh}{4}%
+  \CanvasRegion{channels}{60}{\cnv@m}{20}{\cnv@hh}{4}%
+  \CanvasRegion{segments}{80}{\cnv@a}{20}{\cnv@h}{5}%
+  \cnv@leanbottom}
+\DeclareCanvasLayout{lean}{current}{100}{60}{%
+  \cnv@bmcheader
+  \pgfmathsetmacro\cnv@p{.64*\cnv@h}%
+  \pgfmathsetmacro\cnv@q{\cnv@h-\cnv@p}%
+  \pgfmathsetmacro\cnv@s{\cnv@a+\cnv@p}%
+  \CanvasRegion{problem}{0}{\cnv@a}{20}{\cnv@p}{1}%
+  \CanvasRegion[dashed]{alternatives}{0}{\cnv@s}{20}{\cnv@q}{1}%
+  \CanvasRegion{solution}{20}{\cnv@a}{20}{\cnv@hh}{2}%
+  \CanvasRegion{metrics}{20}{\cnv@m}{20}{\cnv@hh}{2}%
+  \CanvasRegion{uvp}{40}{\cnv@a}{20}{\cnv@p}{3}%
+  \CanvasRegion[dashed]{concept}{40}{\cnv@s}{20}{\cnv@q}{3}%
+  \CanvasRegion{advantage}{60}{\cnv@a}{20}{\cnv@hh}{4}%
+  \CanvasRegion{channels}{60}{\cnv@m}{20}{\cnv@hh}{4}%
+  \CanvasRegion{segments}{80}{\cnv@a}{20}{\cnv@p}{5}%
+  \CanvasRegion[dashed]{earlyadopters}{80}{\cnv@s}{20}{\cnv@q}{5}%
+  \cnv@leanbottom}
+\DeclareCanvasVariantAlias{lean}{default,original,2010}{classic}
+\DeclareCanvasVariantAlias{lean}{new,leanstack}{current}
+%    \end{macrocode}
+%
+% \subsection{The project canvases of Xex\'eo}
+% The Software Project Canvas, the Data Warehouse Project Canvas and the
+% Data Science Canvas share a header with two bars, bands that ask the
+% 5W2H questions, hints at the bottom of each region and one palette.
+%    \begin{macrocode}
+\def\cnv@xpalette{%
+  \CanvasSlotHTML{1}{F4C7BF}{ED553B}\CanvasSlotHTML{2}{FFF0B7}{E0A526}%
+  \CanvasSlotHTML{3}{AAEDE7}{2E9C91}\CanvasSlotHTML{4}{C8E6FF}{3085CB}%
+  \CanvasSlotHTML{5}{C3EDB1}{5E9A44}\CanvasSlotHTML{6}{9AC6E8}{173F5F}%
+  \CanvasColorHTML{head}{434343}\CanvasColor{line}{white}%
+  \CanvasColor{guide}{black!58}}
+\def\cnv@xframe{%
+  \CanvasFrame{4.1}{3.2}%
+  \CanvasBar{0}{0}{69.6}{3.6}{project}{title}%
+  \CanvasBar{69.6}{0}{30.4}{3.6}{launch}{date}%
+  \pgfmathsetmacro\cnv@h{\CanvasBottom-\CanvasTop}%
+  \pgfmathsetmacro\cnv@hh{\cnv@h/2}%
+  \pgfmathsetmacro\cnv@m{\CanvasTop+\cnv@hh}}
+%    \end{macrocode}
+% |\cnv@xcol|\marg{position}\marg{slot}\marg{band}\marg{top}\marg{bottom}
+% draws one column of five; |\cnv@xcolsplit| draws a column whose two
+% regions answer different questions.  The alternative orders of the
+% Software Project Canvas are permutations of these columns.
+%    \begin{macrocode}
+\def\cnv@xcol#1#2#3#4#5{%
+  \pgfmathsetmacro\cnv@x{20*#1}%
+  \pgfmathsetmacro\cnv@xb{20*#1+2.3}%
+  \CanvasBand{\cnv@x}{\CanvasTop}{2.3}{\cnv@h}{#2}{#3}%
+  \CanvasRegion[hint=#4-hint]{#4}{\cnv@xb}{\CanvasTop}{17.7}{\cnv@hh}{#2}%
+  \CanvasRegion[hint=#5-hint]{#5}{\cnv@xb}{\cnv@m}{17.7}{\cnv@hh}{#2}}
+\def\cnv@xcolsplit#1#2#3#4#5#6#7{%
+  \pgfmathsetmacro\cnv@x{20*#1}%
+  \pgfmathsetmacro\cnv@xb{20*#1+2.3}%
+  \CanvasBand{\cnv@x}{\CanvasTop}{2.3}{\cnv@hh}{#2}{#3}%
+  \CanvasRegion[hint=#4-hint]{#4}{\cnv@xb}{\CanvasTop}{17.7}{\cnv@hh}{#2}%
+  \CanvasBand{\cnv@x}{\cnv@m}{2.3}{\cnv@hh}{#5}{#6}%
+  \CanvasRegion[hint=#7-hint]{#7}{\cnv@xb}{\cnv@m}{17.7}{\cnv@hh}{#5}}
+%    \end{macrocode}
+%
+% \subsubsection{Software Project Canvas}
+%    \begin{macrocode}
+\DeclareCanvasType{spc}{name=Software Project Canvas,environment=spc}
+\DeclareCanvasText{spc}{credit}
+  {Software Project Canvas \textcopyright{} 2021 by Geraldo Xex\'eo is
+   licensed under CC BY-SA 4.0}
+  {Software Project Canvas \textcopyright{} 2021 de Geraldo Xex\'eo,
+   licenciado sob CC BY-SA 4.0}
+\DeclareCanvasText{spc}{design}{Original design by Yasmin Lima}
+  {Design original de Yasmin Lima}
+\DeclareCanvasRegion[alias={problemas,oportunidades,opportunities},
+    hint en=Complaints \textbar{} Improvement suggestions,
+    hint pt=Reclama\c{c}\~oes \textbar{} Sugest\~oes de melhoria]
+  {spc}{problems}{Problems \& Opportunities}{Problemas \& Oportunidades}
+\DeclareCanvasRegion[alias={objetivos,metas,targets},
+    hint en=Business interventions \textbar{} What the business must start
+      doing \textbar{} Results to reach,
+    hint pt=Interven\c{c}\~oes no neg\'ocio \textbar{} O que o neg\'ocio
+      deve passar a fazer \textbar{} Resultados a alcan\c{c}ar]
+  {spc}{goals}{Goals \& Targets}{Objetivos \& Metas}
+\DeclareCanvasRegion[alias={rnf,restricoes,constraints},
+    hint en=Required performance \textbar{} Non-functional characteristics,
+    hint pt=Desempenho exigido \textbar{} Caracter\'{\i}sticas n\~ao
+      funcionais]
+  {spc}{nfr}{Non-Functional Requirements \& Constraints}
+  {Requisitos N\~ao Funcionais \& Restri\c{c}\~oes}
+\DeclareCanvasRegion[alias={rf,requisitos,requirements,functional},
+    hint en=What the software will do \textbar{} Features,
+    hint pt=O que o software vai fazer \textbar{} Funcionalidades]
+  {spc}{fr}{Functional Requirements}{Requisitos Funcionais}
+\DeclareCanvasRegion[alias={partes,partesinteressadas},
+    hint en=Who is affected \textbar{} Who affects \textbar{} Who buys
+      \textbar{} Who will use,
+    hint pt=Quem \'e afetado \textbar{} Quem afeta \textbar{} Quem compra
+      \textbar{} Quem vai usar]
+  {spc}{stakeholders}{Stakeholders}{Partes Interessadas}
+\DeclareCanvasRegion[alias={equipe},
+    hint en=Who will develop,hint pt=Quem vai desenvolver]
+  {spc}{team}{Team}{Equipe}
+\DeclareCanvasRegion[alias={premissas,subsidios,inputs},
+    hint en=What is needed to build the software{,} run the project and
+      make the product succeed,
+    hint pt=O que \'e necess\'ario para fazer o software{,} para o projeto
+      acontecer e para o produto dar certo]
+  {spc}{assumptions}{Inputs \& Assumptions}{Subs\'{\i}dios \& Premissas}
+\DeclareCanvasRegion[alias={entregas},
+    hint en=Product roadmap \textbar{} Delivery dates of requirements,
+    hint pt=Roadmap do produto \textbar{} Prazos para entrega dos
+      requisitos]
+  {spc}{deliverables}{Deliverables}{Entregas}
+\DeclareCanvasRegion[alias={riscos},
+    hint en=Causes \textbar{} Likelihood \textbar{} Impact,
+    hint pt=Causas \textbar{} Chance \textbar{} Impacto]
+  {spc}{risks}{Risks}{Riscos}
+\DeclareCanvasRegion[alias={esforco},
+    hint en=Roles \textbar{} Person-months,
+    hint pt=Pap\'eis \textbar{} Pessoas/m\^es]
+  {spc}{effort}{Effort}{Esfor\c{c}o}
+\DeclareCanvasPalette{spc}{default}{\cnv@xpalette}
+\DeclareCanvasLayout{spc}{original}{100}{60}{%
+  \cnv@xframe
+  \cnv@xcol{0}{1}{why}{problems}{goals}%
+  \cnv@xcol{1}{2}{what}{nfr}{fr}%
+  \cnv@xcol{2}{3}{who}{stakeholders}{team}%
+  \cnv@xcolsplit{3}{4}{how}{assumptions}{5}{when}{deliverables}%
+  \cnv@xcol{4}{6}{howmuch}{risks}{effort}%
+  \CanvasFooter}
+\DeclareCanvasLayout{spc}{stakeholders}{100}{60}{%
+  \cnv@xframe
+  \cnv@xcol{0}{3}{who}{stakeholders}{team}%
+  \cnv@xcol{1}{1}{why}{problems}{goals}%
+  \cnv@xcol{2}{2}{what}{nfr}{fr}%
+  \cnv@xcolsplit{3}{4}{how}{assumptions}{5}{when}{deliverables}%
+  \cnv@xcol{4}{6}{howmuch}{risks}{effort}%
+  \CanvasFooter}
+\DeclareCanvasLayout{spc}{problems}{100}{60}{%
+  \cnv@xframe
+  \cnv@xcol{0}{1}{why}{problems}{goals}%
+  \cnv@xcol{1}{3}{who}{stakeholders}{team}%
+  \cnv@xcol{2}{2}{what}{nfr}{fr}%
+  \cnv@xcolsplit{3}{4}{how}{assumptions}{5}{when}{deliverables}%
+  \cnv@xcol{4}{6}{howmuch}{risks}{effort}%
+  \CanvasFooter}
+\DeclareCanvasVariant{spc}{datawarehouse}{dw}{original}{}
+\DeclareCanvasVariantAlias{spc}{default,standard}{original}
+\DeclareCanvasVariantAlias{spc}{dw,warehouse}{datawarehouse}
+%    \end{macrocode}
+%
+% \subsubsection{Data Warehouse Project Canvas}
+% A specialisation of the Software Project Canvas: it inherits texts and
+% the palette from its parent and relabels four regions.
+%    \begin{macrocode}
+\DeclareCanvasType{dw}{name=Data Warehouse Project Canvas,parent=spc,
+  environment=dwcanvas}
+\DeclareCanvasText{dw}{credit}
+  {Data Warehouse Project Canvas \textcopyright{} 2021 by Geraldo Xex\'eo
+   is licensed under CC BY-SA 4.0}
+  {Data Warehouse Project Canvas \textcopyright{} 2021 de Geraldo
+   Xex\'eo, licenciado sob CC BY-SA 4.0}
+\DeclareCanvasRegion[alias={problemas,oportunidades}]
+  {dw}{problems}{Problems \& Opportunities}{Problemas \& Oportunidades}
+\DeclareCanvasRegion[alias={beneficios,goals},
+    hint en=Soft \textbar{} Hard; qualitative \textbar{} quantitative;
+      subjective \textbar{} objective,
+    hint pt=Soft \textbar{} Hard; qualitativos \textbar{} quantitativos;
+      subjetivos \textbar{} objetivos]
+  {dw}{benefits}{Benefits}{Benef\'{\i}cios}
+\DeclareCanvasRegion[alias={fontes,sistemasfonte,systems},
+    hint en=Systems and other data sources that can be used,
+    hint pt=Sistemas e outras fontes de dados que podem ser usados]
+  {dw}{sources}{Source Systems}{Sistemas Fonte}
+\DeclareCanvasRegion[alias={demandas,demandasdebi,questions},
+    hint en=Which questions can be answered \textbar{} Which information
+      is needed,
+    hint pt=Que perguntas podem ser respondidas \textbar{} Que
+      informa\c{c}\~oes s\~ao necess\'arias]
+  {dw}{bi}{BI Demands}{Demandas de BI}
+\DeclareCanvasRegion[alias={partes,partesinteressadas}]
+  {dw}{stakeholders}{Stakeholders}{Partes Interessadas}
+\DeclareCanvasRegion[alias={equipe}]{dw}{team}{Team}{Equipe}
+\DeclareCanvasRegion[alias={compromissos,premissas,assumptions},
+    hint en=What is needed for the project to succeed,
+    hint pt=O que \'e necess\'ario para o projeto dar certo]
+  {dw}{commitments}{Commitments \& Assumptions}
+  {Compromissos \& Premissas}
+\DeclareCanvasRegion[alias={entregas}]
+  {dw}{deliverables}{Deliverables}{Entregas}
+\DeclareCanvasRegion[alias={riscos}]{dw}{risks}{Risks}{Riscos}
+\DeclareCanvasRegion[alias={investimento,effort},
+    hint en=Roles \textbar{} Person-months \textbar{} Infrastructure,
+    hint pt=Pap\'eis \textbar{} Pessoas/m\^es \textbar{} Infraestrutura]
+  {dw}{investment}{Investment}{Investimento}
+\DeclareCanvasLayout{dw}{original}{100}{60}{%
+  \cnv@xframe
+  \cnv@xcol{0}{1}{why}{problems}{benefits}%
+  \cnv@xcol{1}{2}{what}{sources}{bi}%
+  \cnv@xcol{2}{3}{who}{stakeholders}{team}%
+  \cnv@xcolsplit{3}{4}{how}{commitments}{5}{when}{deliverables}%
+  \cnv@xcol{4}{6}{howmuch}{risks}{investment}%
+  \CanvasFooter}
+%    \end{macrocode}
+%
+% \subsubsection{Data Science Canvas}
+%    \begin{macrocode}
+\DeclareCanvasType{ds}{name=Data Science Canvas,environment=dscanvas}
+\DeclareCanvasText{ds}{credit}
+  {Data Science Canvas \textcopyright{} 2022 by Geraldo Xex\'eo is
+   licensed under CC BY-SA 4.0}
+  {Data Science Canvas \textcopyright{} 2022 de Geraldo Xex\'eo,
+   licenciado sob CC BY-SA 4.0}
+\DeclareCanvasText{ds}{design}{Original design by Yasmin Lima}
+  {Design original de Yasmin Lima}
+\DeclareCanvasRegion[alias={partes,partesinteressadas},
+    guide en={Who asks, who decides, who uses the results?},
+    guide pt=Quem pede{,} quem decide{,} quem usa os resultados?]
+  {ds}{stakeholders}{Stakeholders}{Partes Interessadas}
+\DeclareCanvasRegion[alias={problemas,questions},
+    guide en=Which question or decision should the data support?,
+    guide pt=Que pergunta ou decis\~ao os dados devem apoiar?]
+  {ds}{problems}{Problems}{Problemas}
+\DeclareCanvasRegion[alias={dados,dadosnecessarios,dataneeded},
+    guide en=Which variables and granularity are needed?,
+    guide pt=Que vari\'aveis e que granularidade s\~ao necess\'arias?]
+  {ds}{data}{Data Needed}{Dados Necess\'arios}
+\DeclareCanvasRegion[alias={fontes,fontesdedados,datasources},
+    guide en=Where do the data come from{,} and who owns them?,
+    guide pt=De onde v\^em os dados{,} e quem \'e o dono deles?]
+  {ds}{sources}{Data Sources}{Fontes de Dados}
+\DeclareCanvasRegion[alias={visualizacoes,visualisations,charts},
+    guide en=How will the results be shown and used?,
+    guide pt=Como os resultados ser\~ao mostrados e usados?]
+  {ds}{visualizations}{Visualizations}{Visualiza\c{c}\~oes}
+\DeclareCanvasRegion[alias={passos,entregas,deliverables},
+    guide en=Milestones and deliverables over time.,
+    guide pt=Marcos e entregas ao longo do tempo.]
+  {ds}{steps}{Steps \& Deliverables}{Passos e Entregas}
+\DeclareCanvasPalette{ds}{default}{\cnv@xpalette}
+\DeclareCanvasLayout{ds}{standard}{100}{60}{%
+  \cnv@xframe
+  \pgfmathsetmacro\cnv@ra{.25*\cnv@h}%
+  \pgfmathsetmacro\cnv@rb{.49*\cnv@h}%
+  \pgfmathsetmacro\cnv@rc{\cnv@h-\cnv@ra-\cnv@rb}%
+  \pgfmathsetmacro\cnv@yb{\CanvasTop+\cnv@ra}%
+  \pgfmathsetmacro\cnv@yc{\cnv@yb+\cnv@rb}%
+  \CanvasBand{0}{\CanvasTop}{2.3}{\cnv@ra}{6}{who}%
+  \CanvasRegion{stakeholders}{2.3}{\CanvasTop}{97.7}{\cnv@ra}{6}%
+  \CanvasBand{0}{\cnv@yb}{2.3}{\cnv@rb}{1}{why}%
+  \CanvasRegion{problems}{2.3}{\cnv@yb}{22.7}{\cnv@rb}{1}%
+  \CanvasBand{25}{\cnv@yb}{2.3}{\cnv@rb}{3}{what}%
+  \CanvasRegion{data}{27.3}{\cnv@yb}{22.7}{\cnv@rb}{3}%
+  \CanvasBand{50}{\cnv@yb}{2.3}{\cnv@rb}{5}{where}%
+  \CanvasRegion{sources}{52.3}{\cnv@yb}{22.7}{\cnv@rb}{5}%
+  \CanvasBand{75}{\cnv@yb}{2.3}{\cnv@rb}{2}{how}%
+  \CanvasRegion{visualizations}{77.3}{\cnv@yb}{22.7}{\cnv@rb}{2}%
+  \CanvasBand{0}{\cnv@yc}{2.3}{\cnv@rc}{4}{when}%
+  \CanvasRegion{steps}{2.3}{\cnv@yc}{97.7}{\cnv@rc}{4}%
+  \CanvasFooter}
+%    \end{macrocode}
+%
+% \subsection{HoPE Canvas}
+% The House of Purpose Expression has a roof (what the world needs, what we
+% can do, what we love), two bands for purpose and project, a body adapted
+% from the Business Model Canvas and a foundation.  The |sokrates2026|
+% variant extends the foundation from two to five regions; |roof=false|
+% restricts the canvas to its bands, body and foundation.
+%    \begin{macrocode}
+\DeclareCanvasType{hope}{name en=HoPE Canvas: House of Purpose Expression,
+  name pt=HoPE Canvas: Casa da Express\~ao do Prop\'osito,
+  options={style=notes},environment=hopecanvas}
+\DeclareCanvasText{hope}{credit}
+  {HoPE Canvas (House of Purpose Expression) by Claudio Dipolitto, 2021}
+  {HoPE Canvas (House of Purpose Expression), de Claudio Dipolitto, 2021}
+\DeclareCanvasText{hope}{credit-sokrates2026}
+  {HoPE Canvas by Claudio Dipolitto (2021); 2026 layout of the SokratesAI
+   project}
+  {HoPE Canvas de Claudio Dipolitto (2021); leiaute de 2026 do projeto
+   SokratesAI}
+\DeclareCanvasRegion[alias={mundo,worldneeds},
+    guide en=Which needs of society does the purpose answer?,
+    guide pt=A que necessidades da sociedade o prop\'osito responde?]
+  {hope}{world}{The world needs\ldots}{O que o mundo precisa}
+\DeclareCanvasRegion[alias={podemos,candoo,wecando},
+    guide en=Which competences can we offer?,
+    guide pt=Que compet\^encias podemos oferecer?]
+  {hope}{can}{We can do\ldots}{O que podemos fazer}
+\DeclareCanvasRegion[alias={amamos,welove},
+    guide en=What moves us; our values.,
+    guide pt=O que nos move; nossos valores.]
+  {hope}{love}{We love\ldots}{O que amamos}
+\DeclareCanvasRegion[alias={proposito}]{hope}{purpose}{Purpose}
+  {Prop\'osito}
+\DeclareCanvasRegion[alias={projeto}]{hope}{project}{Project}{Projeto}
+\DeclareCanvasText{hope}{purpose-sub}{broad, ambitious goal}
+  {amplo e ambicioso}
+\DeclareCanvasText{hope}{project-sub}{focused, attainable target}
+  {focado e alcan\c{c}\'avel}
+\DeclareCanvasRegion[alias={oportunidades,desafios,challenges},
+    guide en=Trends and problems that open the way.,
+    guide pt=Tend\^encias e problemas que abrem caminho.]
+  {hope}{opportunities}{Opportunities, Challenges}
+  {Oportunidades e Desafios}
+\DeclareCanvasRegion[alias={stakeholders,apoiadores,parceiros},
+    guide en=Who supports{,} funds or co-creates?,
+    guide pt=Quem apoia{,} financia ou cocria?]
+  {hope}{partners}{Stakeholders and Partners}{Apoiadores e Parceiros}
+\DeclareCanvasRegion[alias={atividades},
+    guide en=What must we do?,guide pt=O que precisamos fazer?]
+  {hope}{activities}{Key Activities}{Atividades}
+\DeclareCanvasRegion[alias={recursos},
+    guide en=What do we need to have?,guide pt=O que precisamos ter?]
+  {hope}{resources}{Key Resources}{Recursos}
+\DeclareCanvasRegion[alias={valor,valueproposition},
+    guide en=What value is created for all involved?,
+    guide pt=Que valor \'e criado para todos os envolvidos?]
+  {hope}{value}{Collective Value Proposition}{Valor Compartilhado}
+\DeclareCanvasRegion[alias={relationships,relacionamento},
+    guide en=How do we engage each group?,
+    guide pt=Como nos relacionamos com cada grupo?]
+  {hope}{relationship}{Relationships}{Relacionamento}
+\DeclareCanvasRegion[alias={canais},
+    guide en=How do we reach them?,guide pt=Como chegamos at\'e eles?]
+  {hope}{channels}{Channels}{Canais}
+\DeclareCanvasRegion[alias={necessidades,benefits},
+    guide en=What do the beneficiaries need and expect?,
+    guide pt=O que os benefici\'arios precisam e esperam?]
+  {hope}{needs}{Needs and Expected Benefits}{Necessidades e Ganhos}
+\DeclareCanvasRegion[alias={beneficiarios},
+    guide en=Who benefits?,guide pt=Quem se beneficia?]
+  {hope}{beneficiaries}{Beneficiaries}{Benefici\'arios}
+\DeclareCanvasRegion[alias={custos,sharedcosts,custoscompartilhados},
+    guide en=Costs shared by the network.,
+    guide pt=Custos divididos pela rede.]
+  {hope}{costs}{Shared Costs}{Custos Compartilhados}
+\DeclareCanvasRegion[alias={custosdiretos},
+    guide en=Costs of our own operation.,
+    guide pt=Custos da nossa pr\'opria opera\c{c}\~ao.]
+  {hope}{directcosts}{Direct Costs}{Custos Diretos}
+\DeclareCanvasRegion[alias={sustenta,impact,impacto},
+    guide en=Which indicators show that the purpose is served?,
+    guide pt=Que indicadores mostram que o prop\'osito est\'a sendo
+      cumprido?]
+  {hope}{sustain}{What Sustains the Purpose}{O que Sustenta o Prop\'osito}
+\DeclareCanvasText{hope}{sustain-sub}{impact indicators}
+  {indicadores de impacto}
+\DeclareCanvasRegion[alias={ganhos,collectivegains},
+    guide en=Gains for society and partners.,
+    guide pt=Ganhos para a sociedade e os parceiros.]
+  {hope}{gains}{Collective Gains}{Ganhos Compartilhados}
+\DeclareCanvasRegion[alias={financiamento,receitas,revenue},
+    guide en=Grants{,} contracts and revenue models.,
+    guide pt=Editais{,} contratos e modelos de receita.]
+  {hope}{funding}{Funding \& Revenues}{Financiamento e Receitas}
+\DeclareCanvasPalette{hope}{default}{%
+  \CanvasColorHTML{roof}{DCEBF5}\CanvasColorHTML{roofline}{1F3864}%
+  \CanvasColorHTML{title}{1F3864}\CanvasColor{line}{cnv@title!55}%
+  \CanvasColorHTML{accent}{ED7D31}\CanvasColorHTML{note}{FFF2CC}%
+  \CanvasColorHTML{name}{17858A}%
+  \CanvasSlotHTML{8}{FFF2CC}{ED7D31}\CanvasSlotHTML{9}{DDEBF7}{1F3864}}
+%    \end{macrocode}
+% The roof is a triangle on the grid; the sloped title is a TikZ node on
+% its left edge.  Without the roof the purpose and project bands go on top.
+%    \begin{macrocode}
+\def\cnv@hoperoof{%
+  \ifcnv@roof
+    \cnv@limb=2\cnv@lw
+    \path[fill=cnv@roof,draw=cnv@roofline,line width=\cnv@limb]
+      (0,25) -- (50,0.4) -- (100,25) -- cycle;
+    \path (0,25) -- node[pos=.42,sloped,anchor=south,yshift=\cnv@pad,
+        font=\cnv@setfont{1.3}\bfseries,text=cnv@name]
+      {\cnv@text{name}} (50,0.4);
+    \CanvasRegion[fill=none,draw=none,align=center,
+      title color=cnv@roofline]{world}{37}{5.8}{26}{6.2}{0}%
+    \CanvasRegion[fill=none,draw=none,align=center,
+      title color=cnv@roofline]{can}{25.5}{11.9}{24}{5.1}{0}%
+    \CanvasRegion[fill=none,draw=none,align=center,
+      title color=cnv@roofline]{love}{50.5}{11.9}{24}{5.1}{0}%
+    \CanvasRegion[title=side,side=16,style=plain,subtitle=purpose-sub,
+      draw=cnv@accent]{purpose}{33.5}{17.2}{50}{3.8}{8}%
+    \CanvasRegion[title=side,side=16,style=plain,subtitle=project-sub,
+      draw=cnv@accent]{project}{33.5}{21.1}{58}{3.8}{8}%
+    \def\cnv@a{25.4}%
+  \else
+    \CanvasRegion[title=side,side=21,style=plain,subtitle=purpose-sub,
+      draw=cnv@accent]{purpose}{21}{0.3}{79}{4.7}{8}%
+    \CanvasRegion[title=side,side=21,style=plain,subtitle=project-sub,
+      draw=cnv@accent]{project}{21}{5.1}{79}{4.7}{8}%
+    \def\cnv@a{10.1}%
+  \fi
+  \CanvasRegionStyle{align=center}%
+  \pgfmathsetmacro\cnv@b{\cnv@a+.66*(\CanvasBottom-\cnv@a)}%
+  \pgfmathsetmacro\cnv@h{\cnv@b-\cnv@a}%
+  \pgfmathsetmacro\cnv@hh{\cnv@h/2}%
+  \pgfmathsetmacro\cnv@m{\cnv@a+\cnv@hh}%
+  \pgfmathsetmacro\cnv@f{\CanvasBottom-\cnv@b}%
+  \CanvasRegion{opportunities}{0}{\cnv@a}{20}{\cnv@hh}{0}%
+  \CanvasRegion[title=left]{partners}{0}{\cnv@m}{20}{\cnv@hh}{0}%
+  \CanvasRegion{activities}{20}{\cnv@a}{20}{\cnv@hh}{0}%
+  \CanvasRegion{resources}{20}{\cnv@m}{20}{\cnv@hh}{0}%
+  \CanvasRegion{value}{40}{\cnv@a}{20}{\cnv@h}{0}%
+  \CanvasRegion{relationship}{60}{\cnv@a}{20}{\cnv@hh}{0}%
+  \CanvasRegion{channels}{60}{\cnv@m}{20}{\cnv@hh}{0}%
+  \CanvasRegion{needs}{80}{\cnv@a}{20}{\cnv@hh}{0}%
+  \CanvasRegion[title=right]{beneficiaries}{80}{\cnv@m}{20}{\cnv@hh}{0}}
+\DeclareCanvasLayout{hope}{original}{100}{60}{%
+  \CanvasFrame{0}{3}%
+  \cnv@hoperoof
+  \CanvasRegion{costs}{0}{\cnv@b}{50}{\cnv@f}{0}%
+  \CanvasRegion{gains}{50}{\cnv@b}{50}{\cnv@f}{0}%
+  \CanvasFooter}
+\DeclareCanvasLayout{hope}{sokrates2026}{100}{60}{%
+  \CanvasFrame{0}{3}%
+  \cnv@hoperoof
+  \CanvasRegion{costs}{0}{\cnv@b}{20}{\cnv@f}{0}%
+  \CanvasRegion{directcosts}{20}{\cnv@b}{20}{\cnv@f}{0}%
+  \CanvasRegion[subtitle=sustain-sub]{sustain}{40}{\cnv@b}{20}{\cnv@f}{9}%
+  \CanvasRegion{gains}{60}{\cnv@b}{20}{\cnv@f}{0}%
+  \CanvasRegion{funding}{80}{\cnv@b}{20}{\cnv@f}{0}%
+  \CanvasFooter}
+\DeclareCanvasVariantAlias{hope}{default,2021}{original}
+\DeclareCanvasVariantAlias{hope}{sokrates,2026}{sokrates2026}
+%    \end{macrocode}
+%
+% \subsection{SEMAT Canvas}
+% The regions are the seven alphas of the Essence kernel, plus the sponsor
+% inside the stakeholders.  The |areas| variant annotates the columns with
+% the three areas of concern of Essence and uses the |essence| palette.
+%    \begin{macrocode}
+\DeclareCanvasType{semat}{name en=SEMAT Canvas,name pt=Canvas SEMAT,
+  ratio=.72,environment=sematcanvas}
+\DeclareCanvasText{semat}{credit}
+  {\textcopyright{} 2016 Geraldo Xex\'eo. Alphas from the OMG Essence
+   kernel}
+  {\textcopyright{} 2016 Geraldo Xex\'eo. Alfas do n\'ucleo Essence
+   da OMG}
+\DeclareCanvasText{semat}{project}{Project:}{Projeto:}
+\DeclareCanvasText{semat}{customer}{CUSTOMER}{CLIENTE}
+\DeclareCanvasText{semat}{solution}{SOLUTION}{SOLU\c{C}\~AO}
+\DeclareCanvasText{semat}{endeavor}{ENDEAVOR}{EMPREENDIMENTO}
+\DeclareCanvasRegion[alias={partes,partesinteressadas},
+    guide en=People{,} groups or organisations who affect or are affected
+      by the system.,
+    guide pt=Pessoas{,} grupos ou organiza\c{c}\~oes que afetam o sistema
+      ou s\~ao afetados por ele.]
+  {semat}{stakeholders}{Stakeholders}{Partes Interessadas}
+\DeclareCanvasRegion[alias={patrocinador}]
+  {semat}{sponsor}{Sponsor}{Patrocinador}
+\DeclareCanvasRegion[alias={opportunities,oportunidade,oportunidades},
+    guide en=The situation that makes it right to build or change the
+      system.,
+    guide pt=A situa\c{c}\~ao que torna adequado desenvolver ou mudar o
+      sistema.]
+  {semat}{opportunity}{Opportunities}{Oportunidades}
+\DeclareCanvasRegion[alias={requisitos},
+    guide en=What the system must do to address the opportunity and
+      satisfy the stakeholders.,
+    guide pt=O que o sistema deve fazer para aproveitar a oportunidade e
+      satisfazer as partes interessadas.]
+  {semat}{requirements}{Requirements}{Requisitos}
+\DeclareCanvasRegion[alias={softwaresystem,sistema},
+    guide en=The software{,} hardware and data that provide value.,
+    guide pt=O software{,} o hardware e os dados que geram valor.]
+  {semat}{system}{Software System}{Sistema de Software}
+\DeclareCanvasRegion[alias={trabalho},
+    guide en=Activity involving effort to achieve a result.,
+    guide pt=Atividade que envolve esfor\c{c}o para alcan\c{c}ar um
+      resultado.]
+  {semat}{work}{Work}{Trabalho}
+\DeclareCanvasRegion[alias={equipe},
+    guide en=The people actively engaged in the work.,
+    guide pt=As pessoas ativamente envolvidas no trabalho.]
+  {semat}{team}{Team}{Equipe}
+\DeclareCanvasRegion[alias={wayofwork,formadetrabalho,forma},
+    guide en=The practices and tools the team uses{,} tailored to the
+      work.,
+    guide pt=As pr\'aticas e ferramentas que a equipe usa{,} adaptadas ao
+      trabalho.]
+  {semat}{wayofworking}{Way of Work}{Forma de Trabalho}
+\DeclareCanvasPalette{semat}{default}{%
+  \CanvasColorHTML{bg}{D0CECE}\CanvasColor{line}{black!80}%
+  \CanvasColor{title}{black}\CanvasColor{name}{black}%
+  \CanvasColor{field}{white}\cnv@slotsall{white}{black!60}}
+\DeclareCanvasPalette{semat}{essence}{%
+  \CanvasColor{bg}{white}\CanvasColor{line}{black!45}%
+  \CanvasSlotHTML{1}{D9EAD3}{38761D}\CanvasSlotHTML{2}{FFF2CC}{B07F00}%
+  \CanvasSlotHTML{3}{DDEBF7}{1F4E79}\CanvasColorHTML{name}{1F4E79}}
+\def\cnv@semat#1{%
+  \CanvasFrame{4.4}{3.4}%
+  \CanvasRegionStyle{title size=1.25}%
+  \CanvasBar[fill=cnv@field,text=cnv@title,draw=cnv@line]%
+    {0.4}{0.4}{59.2}{3.6}{project}{title}%
+  \pgfmathsetmacro\cnv@a{\CanvasTop+#1}%
+  \pgfmathsetmacro\cnv@h{\CanvasBottom-\cnv@a}%
+  \pgfmathsetmacro\cnv@hh{\cnv@h/2}%
+  \pgfmathsetmacro\cnv@m{\cnv@a+\cnv@hh}%
+  \pgfmathsetmacro\cnv@t{\cnv@h/3}%
+  \pgfmathsetmacro\cnv@ta{\cnv@a+\cnv@t}%
+  \pgfmathsetmacro\cnv@tb{\cnv@a+2*\cnv@t}%
+  \pgfmathsetmacro\cnv@sy{\cnv@a+.8}%
+  \CanvasRegion[skip=9]{stakeholders}{0.4}{\cnv@a}{33}{\cnv@hh}{1}%
+  \CanvasRegion[dashed,rounded,title size=.95,fill=cnv@field]%
+    {sponsor}{19.4}{\cnv@sy}{13}{7.6}{1}%
+  \CanvasRegion{opportunity}{0.4}{\cnv@m}{33}{\cnv@hh}{1}%
+  \CanvasRegion{requirements}{33.4}{\cnv@a}{33}{\cnv@hh}{2}%
+  \CanvasRegion{system}{33.4}{\cnv@m}{33}{\cnv@hh}{2}%
+  \CanvasRegion{work}{66.4}{\cnv@a}{33.2}{\cnv@t}{3}%
+  \CanvasRegion{team}{66.4}{\cnv@ta}{33.2}{\cnv@t}{3}%
+  \CanvasRegion{wayofworking}{66.4}{\cnv@tb}{33.2}{\cnv@t}{3}%
+  \CanvasFooter[name]}
+\DeclareCanvasLayout{semat}{standard}{100}{60}{\cnv@semat{0}}
+\DeclareCanvasLayout{semat}{areas}{100}{60}{%
+  \CanvasFrame{4.4}{3.4}%
+  \CanvasHBand{0.4}{\CanvasTop}{33}{2.6}{1}{customer}%
+  \CanvasHBand{33.4}{\CanvasTop}{33}{2.6}{2}{solution}%
+  \CanvasHBand{66.4}{\CanvasTop}{33.2}{2.6}{3}{endeavor}%
+  \cnv@semat{2.6}}
+\DeclareCanvasVariant{semat}{areas}{semat}{areas}{color=essence}
+\DeclareCanvasVariantAlias{semat}{default,original}{standard}
+\DeclareCanvasVariantAlias{semat}{essence}{areas}
+%    \end{macrocode}
+%
+% \subsection{ENDO-GDC}
+% The game design canvas for endogenous educational games: what to teach
+% (problem, player, content, learning goals, feedback) and how to play
+% (story, aesthetics, dynamics, mechanics, game goals), on a ground of
+% inspirations and constraints.
+%    \begin{macrocode}
+\DeclareCanvasType{endogdc}{name=ENDO-GDC,environment=endogdc}
+\DeclareCanvasText{endogdc}{credit}
+  {ENDO-GDC \textcopyright{} 2019--2021 LUDES/COPPE/UFRJ
+   (B.\,B. Taucei and G. Xex\'eo), MIT License}
+  {ENDO-GDC \textcopyright{} 2019--2021 LUDES/COPPE/UFRJ
+   (B.\,B. Taucei e G. Xex\'eo), Licen\c{c}a MIT}
+\DeclareCanvasRegion[alias={problema},
+    guide en=Which real problem should the players learn to face?,
+    guide pt=Que problema real os jogadores devem aprender a enfrentar?]
+  {endogdc}{problem}{Problem}{Problema}
+\DeclareCanvasRegion[alias={jogador,aluno,learner},
+    guide en=Who plays{,} what they know and what motivates them.,
+    guide pt=Quem joga{,} o que j\'a sabe e o que o motiva.]
+  {endogdc}{player}{Player/Learner}{Jogador/Aluno}
+\DeclareCanvasRegion[alias={conteudo,conteudopedagogico},
+    guide en=Which knowledge must the game carry?,
+    guide pt=Que conhecimento o jogo deve transmitir?]
+  {endogdc}{content}{Pedagogical Content}{Conte\'udo Pedag\'ogico}
+\DeclareCanvasRegion[alias={historia,narrative,narrativa},
+    guide en=Setting{,} characters and plot that frame the play.,
+    guide pt=Cen\'ario{,} personagens e enredo que d\~ao sentido ao jogo.]
+  {endogdc}{story}{Story}{Hist\'oria}
+\DeclareCanvasRegion[alias={aprendizado,objetivosdeaprendizado},
+    guide en=What should the players be able to do after playing?,
+    guide pt=O que os jogadores devem saber fazer depois de jogar?]
+  {endogdc}{learning}{Learning Goals}{Objetivos de Aprendizado}
+\DeclareCanvasRegion[alias={feedbacks,feedbackseducativos},
+    guide en=How does the game show progress and mistakes?,
+    guide pt=Como o jogo mostra progresso e erros?]
+  {endogdc}{feedback}{Educational Feedback}{Feedbacks Educativos}
+\DeclareCanvasRegion[alias={estetica},
+    guide en=Which emotions should the play evoke?,
+    guide pt=Que emo\c{c}\~oes o jogo deve despertar?]
+  {endogdc}{aesthetics}{Aesthetics}{Est\'etica}
+\DeclareCanvasRegion[alias={dinamicas},
+    guide en=Which behaviours emerge during play?,
+    guide pt=Que comportamentos surgem durante o jogo?]
+  {endogdc}{dynamics}{Dynamics}{Din\^amicas}
+\DeclareCanvasRegion[alias={mecanicas},
+    guide en=Rules{,} actions and components.,
+    guide pt=Regras{,} a\c{c}\~oes e componentes.]
+  {endogdc}{mechanics}{Mechanics}{Mec\^anicas}
+\DeclareCanvasRegion[alias={objetivos,objetivosdojogo,gamegoals},
+    guide en=How does a player win or finish?,
+    guide pt=Como o jogador vence ou termina?]
+  {endogdc}{goals}{Game Goals}{Objetivos do Jogo}
+\DeclareCanvasRegion[alias={inspiracoes},
+    guide en=Games and works that inspire this one.,
+    guide pt=Jogos e obras que inspiram este.]
+  {endogdc}{inspirations}{Inspirations}{Inspira\c{c}\~oes}
+\DeclareCanvasRegion[alias={restricoes},
+    guide en=Limits of time{,} budget{,} platform and audience.,
+    guide pt=Limites de tempo{,} or\c{c}amento{,} plataforma e
+      p\'ublico.]
+  {endogdc}{constraints}{Constraints}{Restri\c{c}\~oes}
+\DeclareCanvasPalette{endogdc}{default}{%
+  \CanvasSlotHTML{1}{E4E4E6}{6E6E73}\CanvasSlotHTML{2}{FCCF8B}{B9770E}%
+  \CanvasSlotHTML{3}{F9C4DC}{B0426F}\CanvasSlotHTML{4}{C9E7C4}{3F7F37}%
+  \CanvasSlotHTML{5}{FFFAB3}{9A8A00}\CanvasSlotHTML{6}{BBD3EA}{2F5E8F}%
+  \CanvasColor{line}{white}\CanvasColor{title}{black!80}}
+\DeclareCanvasLayout{endogdc}{standard}{100}{60}{%
+  \CanvasFrame{0}{3}%
+  \pgfmathsetmacro\cnv@h{\CanvasBottom}%
+  \pgfmathsetmacro\cnv@ra{.164*\cnv@h}%
+  \pgfmathsetmacro\cnv@rc{.582*\cnv@h}%
+  \pgfmathsetmacro\cnv@rd{\cnv@h-2*\cnv@ra-\cnv@rc}%
+  \pgfmathsetmacro\cnv@yb{\cnv@ra}%
+  \pgfmathsetmacro\cnv@yc{2*\cnv@ra}%
+  \pgfmathsetmacro\cnv@yd{\cnv@yc+\cnv@rc}%
+  \pgfmathsetmacro\cnv@t{\cnv@rc/3}%
+  \pgfmathsetmacro\cnv@ta{\cnv@yc+\cnv@t}%
+  \pgfmathsetmacro\cnv@tb{\cnv@yc+2*\cnv@t}%
+  \CanvasRegion{problem}{0}{0}{50}{\cnv@ra}{1}%
+  \CanvasRegion{player}{50}{0}{50}{\cnv@ra}{1}%
+  \CanvasRegion{content}{0}{\cnv@yb}{50}{\cnv@ra}{2}%
+  \CanvasRegion{story}{50}{\cnv@yb}{50}{\cnv@ra}{3}%
+  \CanvasRegion[rounded]{learning}{0}{\cnv@yc}{16.3}{\cnv@rc}{2}%
+  \CanvasRegion[rounded]{feedback}{16.3}{\cnv@yc}{16.3}{\cnv@rc}{4}%
+  \CanvasRegion[rounded]{aesthetics}{32.6}{\cnv@yc}{51.1}{\cnv@t}{5}%
+  \CanvasRegion{dynamics}{32.6}{\cnv@ta}{51.1}{\cnv@t}{5}%
+  \CanvasRegion[rounded]{mechanics}{32.6}{\cnv@tb}{51.1}{\cnv@t}{5}%
+  \CanvasRegion[rounded]{goals}{83.7}{\cnv@yc}{16.3}{\cnv@rc}{3}%
+  \CanvasRegion{inspirations}{0}{\cnv@yd}{50}{\cnv@rd}{5}%
+  \CanvasRegion{constraints}{50}{\cnv@yd}{50}{\cnv@rd}{6}%
+  \CanvasFooter}
+\DeclareCanvasVariantAlias{endogdc}{default,original}{standard}
+%</package>
+%    \end{macrocode}
+%
+% \Finale
+% \endinput
+% Local Variables:
+% mode: doctex
+% TeX-master: t
+% End:
+
+% \iffalse
+%<*readme>
+%<<CNVREADMEEND
+# canvas
+
+<!-- Generated from canvas.dtx; edit the DTX source. -->
+
+Planning canvases drawn with TikZ: the Business Model Canvas, the Lean
+Canvas, the Software Project Canvas and others, one canvas per page, filled
+from cards written in the LaTeX source.
+
+```latex
+\documentclass{article}
+\usepackage[a4paper,landscape,margin=10mm]{geometry}
+\usepackage{canvas}
+\pagestyle{empty}
+\begin{document}
+\begin{bmc}[title=City bike sharing,author=Team A,date=2026-12-02]
+  \card{segments}{Commuters without a car}
+  \card{value}{A bike within five minutes of home}
+\end{bmc}
+\end{document}
+```
+
+## Features
+
+- Eight canvases, each with its own environment and variants.
+- Labels, guide questions, hints and credits in English and Portuguese;
+  `lang=auto` follows babel or polyglossia; other languages can be added.
+- Text that does not fit its region shrinks, region by region.
+- Empty regions show their guide question in grey, so a blank canvas
+  teaches how to fill it.
+- Card styles `list`, `plain` and `notes` (sticky notes).
+- Palettes from the original posters, `color=bw`, or any xcolor tint.
+- Fill-order badges, header fields (title, author, date, version).
+- A public declaration API, based on a small theory of canvases, to
+  declare new canvases the same way the built-in ones are declared.
+- Works with pdfLaTeX, LuaLaTeX and XeLaTeX.
+
+## Canvases and credits
+
+| Environment   | Canvas                         | Authors                                  | Licence of the canvas |
+|---------------|--------------------------------|------------------------------------------|-----------------------|
+| `bmc`         | Business Model Canvas          | A. Osterwalder, Y. Pigneur; Strategyzer AG | CC BY-SA 3.0        |
+| `leancanvas`  | Lean Canvas                    | Ash Maurya; LeanStack                    | CC BY-SA 3.0          |
+| `spc`         | Software Project Canvas        | Geraldo Xexéo; design by Yasmin Lima     | CC BY-SA 4.0          |
+| `dwcanvas`    | Data Warehouse Project Canvas  | Geraldo Xexéo; design by Yasmin Lima     | CC BY-SA 4.0          |
+| `dscanvas`    | Data Science Canvas            | Geraldo Xexéo; design by Yasmin Lima     | CC BY-SA 4.0          |
+| `hopecanvas`  | HoPE Canvas                    | Claudio Dipolitto                        | none stated; drawn with credit |
+| `sematcanvas` | SEMAT Canvas                   | Geraldo Xexéo; OMG Essence alphas        | © 2016 Geraldo Xexéo  |
+| `endogdc`     | ENDO-GDC                       | B. B. Taucei, G. Xexéo; LUDES/COPPE/UFRJ | MIT                   |
+
+The package redraws these canvases and prints their attribution in the
+footer of every canvas; it claims no ownership of them. Keep the footer
+(`credit=true`, the default) when you publish a canvas.
+
+## Installation
+
+The package is distributed as `canvas.dtx` and `canvas.ins`:
+
+```sh
+tex canvas.ins          # writes canvas.sty and the other extracted files
+```
+
+Copy `canvas.sty` to a directory searched by TeX, for example
+`TEXMFHOME/tex/latex/canvas/`.
+
+## Documentation
+
+- `canvas.pdf`: user manual, canvas theory and documented implementation.
+- `canvas-quickref-en.pdf`, `canvas-quickref-pt.pdf`: quick references.
+- `canvas-examples.pdf`: every canvas and variant, in colour.
+
+To build them:
+
+```sh
+tex canvas.ins
+pdflatex canvas.dtx
+makeindex -s gind.ist -o canvas.ind canvas.idx
+makeindex -s gglo.ist -o canvas.gls canvas.glo
+pdflatex canvas.dtx
+pdflatex canvas-quickref-en.tex
+pdflatex canvas-quickref-pt.tex
+pdflatex canvas-examples.tex
+```
+
+or `make all` (Unix) or `build.bat` (Windows).
+
+## Files
+
+| File | Role |
+|------|------|
+| `canvas.dtx` | Single source: code, manual and the extracted files |
+| `canvas.ins` | Installer; regenerated from `canvas.dtx` |
+| `README.md`, `canvas-quickref-*.tex`, `canvas-examples.tex` | Extracted from `canvas.dtx` |
+
+## Licence
+
+The code and documentation of the package are distributed under the MIT
+licence (see `LICENSE`). The canvases keep the licences listed above.
+
+Copyright (C) 2026 Geraldo Xexéo.
+%CNVREADMEEND
+%</readme>
+%<*quickrefen>
+%<<CNVQUICKENEND
+% Generated from canvas.dtx. Edit the DTX source.
+% !TeX program = pdflatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=14mm]{geometry}
+\usepackage{array,booktabs}
+\usepackage{canvas}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{.35em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand\sect[1]{\par\medskip{\large\bfseries\sffamily #1}\par\smallskip}
+\begin{document}
+\raggedright
+{\LARGE\bfseries\sffamily canvas}\enspace
+{\large\sffamily quick reference}\hfill
+{\sffamily version \canvasversion}\par
+\smallskip\hrule\medskip
+
+\sect{Minimal document}
+\begin{verbatim}
+\usepackage[a4paper,landscape,margin=10mm]{geometry}
+\usepackage{canvas}
+...
+\begin{bmc}[title=City bike sharing,author=Team A,date=2026-12-02]
+  \card{segments}{Commuters without a car}
+  \card[red]{value}{A bike within five minutes of home}
+\end{bmc}
+\end{verbatim}
+
+\sect{Canvases}
+\begin{tabular}{@{}lL{50mm}L{80mm}@{}}
+\toprule
+Environment & Canvas & Variants\\
+\midrule
+\verb|bmc| & Business Model Canvas & \canvasvariants{bmc}\\
+\verb|leancanvas| & Lean Canvas & \canvasvariants{lean}\\
+\verb|spc| & Software Project Canvas & \canvasvariants{spc}\\
+\verb|dwcanvas| & Data Warehouse Project Canvas & \canvasvariants{dw}\\
+\verb|dscanvas| & Data Science Canvas & \canvasvariants{ds}\\
+\verb|hopecanvas| & HoPE Canvas & \canvasvariants{hope}\\
+\verb|sematcanvas| & SEMAT Canvas & \canvasvariants{semat}\\
+\verb|endogdc| & ENDO-GDC & \canvasvariants{endogdc}\\
+\midrule
+\multicolumn{3}{@{}L{170mm}@{}}{Any type:
+  \texttt{\textbackslash begin\{canvas\}[keys]\{type\} ...
+  \textbackslash end\{canvas\}}}\\
+\bottomrule
+\end{tabular}
+
+\sect{Cards}
+\verb|\card[colour]{region}{text}| adds a card.  The region is an
+identifier or an alias (\verb|partners|, \verb|Key Partners|,
+\verb|parcerias|); case and spaces do not matter.  \verb|\canvascard| is a
+synonym.  Empty regions show their guide question.
+
+\sect{Options}
+Give them to the environment, to \verb|\canvasset{...}| or to
+\verb|\usepackage[...]{canvas}|.
+
+\begin{tabular}{@{}L{24mm}L{52mm}L{24mm}L{60mm}@{}}
+\toprule
+Key & Values & Key & Values\\
+\midrule
+\verb|lang| & \verb|en|, \verb|pt|, \verb|auto| & \verb|title| & text\\
+\verb|variant| & a variant name & \verb|author| & text\\
+\verb|color| & \verb|default|, \verb|bw|, palette, colour & \verb|date| &
+  text\\
+\verb|guides| & \verb|auto|, \verb|always|, \verb|never| & \verb|version|
+  & text\\
+\verb|style| & \verb|list|, \verb|plain|, \verb|notes| & \verb|header| &
+  \verb|true|, \verb|false|\\
+\verb|notecolor| & a colour & \verb|credit| & \verb|true|, \verb|false|\\
+\verb|width| & a dimension (\verb|\linewidth|) & \verb|order| &
+  \verb|true|, \verb|false|\\
+\verb|height| & \verb|auto|, \verb|page|, a dimension & \verb|roof| &
+  \verb|true|, \verb|false| (HoPE)\\
+\verb|fontsize| & \verb|auto|, a dimension & \verb|hints| & \verb|true|,
+  \verb|false|\\
+\verb|font| & \verb|\sffamily| & \verb|border| & \verb|true|,
+  \verb|false|\\
+\bottomrule
+\end{tabular}
+
+\sect{Languages}
+\verb|\canvaslabel{type}{key}{lang}{text}| and
+\verb|\canvasguide{type}{region}{lang}{text}| change a text or add a
+language; missing texts fall back to English.
+
+\sect{Declaring a canvas}
+{\small\begin{tabular}{@{}L{100mm}L{76mm}@{}}
+\verb|\DeclareCanvasType{type}{keys}| & \verb|name en|, \verb|name pt|,
+  \verb|environment|, \verb|parent|, \verb|ratio|, \verb|options|\\
+\verb|\DeclareCanvasText{type}{key}{en}{pt}| & texts such as
+  \verb|credit|, \verb|design|\\
+\verb|\DeclareCanvasRegion[keys]{type}{id}{en}{pt}| & \verb|alias|,
+  \verb|order|, \verb|guide en|, \verb|guide pt|, \verb|hint en|,
+  \verb|hint pt|\\
+\verb|\DeclareCanvasPalette{type}{name}{code}| & \verb|\CanvasSlot|,
+  \verb|\CanvasColor| (and \verb|HTML| forms)\\
+\verb|\DeclareCanvasLayout{type}{name}{gw}{gh}{code}| & TikZ code on a
+  \(gw\times gh\) grid, \(y\) downwards\\
+\verb|\DeclareCanvasVariant{type}{name}{target}{layout}{keys}| & plus
+  \verb|\DeclareCanvasVariantAlias|\\
+\end{tabular}\par}
+
+\begin{flushleft}
+Layout commands: \verb|\CanvasFrame{head}{foot}|,
+\verb|\CanvasRegion[keys]{id}{x}{y}{w}{h}{slot}|,
+\verb|\CanvasBand|, \verb|\CanvasHBand|, \verb|\CanvasBar|,
+\verb|\CanvasField|, \verb|\CanvasName|, \verb|\CanvasText|,
+\verb|\CanvasFooter|, \verb|\CanvasRegionStyle|, \verb|\CanvasIf|.
+\end{flushleft}
+
+\sect{Example}
+\begin{leancanvas}[order,title=StudyBuddy,height=70mm]
+  \card{problem}{Students study alone before exams}
+  \card{segments}{First-year students}
+  \card{uvp}{Find a study partner in your course in one minute}
+\end{leancanvas}
+
+\vfill
+{\footnotesize The canvases belong to their authors and keep their
+licences; the package prints their attribution in every footer.  Manual:
+\texttt{canvas.pdf}.  Examples: \texttt{canvas-examples.pdf}.}
+\end{document}
+%CNVQUICKENEND
+%</quickrefen>
+%<*quickrefpt>
+%<<CNVQUICKPTEND
+% Generated from canvas.dtx. Edit the DTX source.
+% !TeX program = pdflatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}
+\usepackage[brazilian]{babel}
+\usepackage[a4paper,margin=14mm]{geometry}
+\usepackage{array,booktabs}
+\usepackage{canvas}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{.35em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand\sect[1]{\par\medskip{\large\bfseries\sffamily #1}\par\smallskip}
+\begin{document}
+\raggedright
+{\LARGE\bfseries\sffamily canvas}\enspace
+{\large\sffamily referência rápida}\hfill
+{\sffamily versão \canvasversion}\par
+\smallskip\hrule\medskip
+
+\sect{Documento mínimo}
+\begin{verbatim}
+\usepackage[a4paper,landscape,margin=10mm]{geometry}
+\usepackage[brazilian]{babel}
+\usepackage{canvas}
+...
+\begin{bmc}[title=Bicicletas compartilhadas,author=Equipe A]
+  \card{segmentos}{Quem vai ao trabalho sem carro}
+  \card[red]{proposta}{Uma bicicleta a cinco minutos de casa}
+\end{bmc}
+\end{verbatim}
+
+\sect{Canvas}
+\begin{tabular}{@{}lL{50mm}L{80mm}@{}}
+\toprule
+Ambiente & Canvas & Variantes\\
+\midrule
+\verb|bmc| & Business Model Canvas & \canvasvariants{bmc}\\
+\verb|leancanvas| & Lean Canvas & \canvasvariants{lean}\\
+\verb|spc| & Software Project Canvas & \canvasvariants{spc}\\
+\verb|dwcanvas| & Data Warehouse Project Canvas & \canvasvariants{dw}\\
+\verb|dscanvas| & Data Science Canvas & \canvasvariants{ds}\\
+\verb|hopecanvas| & HoPE Canvas & \canvasvariants{hope}\\
+\verb|sematcanvas| & Canvas SEMAT & \canvasvariants{semat}\\
+\verb|endogdc| & ENDO-GDC & \canvasvariants{endogdc}\\
+\midrule
+\multicolumn{3}{@{}L{170mm}@{}}{Qualquer tipo:
+  \texttt{\textbackslash begin\{canvas\}[chaves]\{tipo\} ...
+  \textbackslash end\{canvas\}}}\\
+\bottomrule
+\end{tabular}
+
+\sect{Cartões}
+\texttt{\textbackslash card[cor]\{região\}\{texto\}} acrescenta um cartão.  A região é um
+identificador ou um apelido (\verb|partners|, \verb|Key Partners|,
+\verb|parcerias|); maiúsculas e espaços não importam.  \verb|\canvascard|
+é um sinônimo.  Regiões vazias mostram a sua pergunta-guia.
+
+\sect{Opções}
+Use-as no ambiente, em \verb|\canvasset{...}| ou em
+\verb|\usepackage[...]{canvas}|.
+
+\begin{tabular}{@{}L{24mm}L{52mm}L{24mm}L{60mm}@{}}
+\toprule
+Chave & Valores & Chave & Valores\\
+\midrule
+\verb|lang| & \verb|en|, \verb|pt|, \verb|auto| & \verb|title| & texto\\
+\verb|variant| & nome de variante & \verb|author| & texto\\
+\verb|color| & \verb|default|, \verb|bw|, paleta, cor & \verb|date| &
+  texto\\
+\verb|guides| & \verb|auto|, \verb|always|, \verb|never| & \verb|version|
+  & texto\\
+\verb|style| & \verb|list|, \verb|plain|, \verb|notes| & \verb|header| &
+  \verb|true|, \verb|false|\\
+\verb|notecolor| & uma cor & \verb|credit| & \verb|true|, \verb|false|\\
+\verb|width| & dimensão (\verb|\linewidth|) & \verb|order| &
+  \verb|true|, \verb|false|\\
+\verb|height| & \verb|auto|, \verb|page|, dimensão & \verb|roof| &
+  \verb|true|, \verb|false| (HoPE)\\
+\verb|fontsize| & \verb|auto|, dimensão & \verb|hints| & \verb|true|,
+  \verb|false|\\
+\verb|font| & \verb|\sffamily| & \verb|border| & \verb|true|,
+  \verb|false|\\
+\bottomrule
+\end{tabular}
+
+\sect{Idiomas}
+Com \verb|lang=auto| o idioma segue o \textsf{babel}.
+\verb|\canvaslabel{tipo}{chave}{idioma}{texto}| e
+\texttt{\textbackslash canvasguide\{tipo\}\{região\}\{idioma\}\{texto\}} mudam um texto ou
+acrescentam um idioma; textos ausentes usam o inglês.
+
+\sect{Declarar um canvas}
+{\small\begin{tabular}{@{}L{100mm}L{76mm}@{}}
+\verb|\DeclareCanvasType{tipo}{chaves}| & \verb|name en|, \verb|name pt|,
+  \verb|environment|, \verb|parent|, \verb|ratio|, \verb|options|\\
+\verb|\DeclareCanvasText{tipo}{chave}{en}{pt}| & textos como
+  \verb|credit|, \verb|design|\\
+\verb|\DeclareCanvasRegion[chaves]{tipo}{id}{en}{pt}| & \verb|alias|,
+  \verb|order|, \verb|guide en|, \verb|guide pt|, \verb|hint en|,
+  \verb|hint pt|\\
+\texttt{\textbackslash DeclareCanvasPalette\{tipo\}\{nome\}\{código\}} & \verb|\CanvasSlot|,
+  \verb|\CanvasColor| (e formas \verb|HTML|)\\
+\texttt{\textbackslash DeclareCanvasLayout\{tipo\}\{nome\}\{gw\}\{gh\}\{código\}} & código TikZ numa
+  grade \(gw\times gh\), \(y\) para baixo\\
+\verb|\DeclareCanvasVariant{tipo}{nome}{alvo}{leiaute}{chaves}| & e
+  \verb|\DeclareCanvasVariantAlias|\\
+\end{tabular}\par}
+
+\begin{flushleft}
+Comandos de leiaute: \texttt{\textbackslash CanvasFrame\{cab\}\{rodapé\}},
+\verb|\CanvasRegion[chaves]{id}{x}{y}{w}{h}{cor}|,
+\verb|\CanvasBand|, \verb|\CanvasHBand|, \verb|\CanvasBar|,
+\verb|\CanvasField|, \verb|\CanvasName|, \verb|\CanvasText|,
+\verb|\CanvasFooter|, \verb|\CanvasRegionStyle|, \verb|\CanvasIf|.
+\end{flushleft}
+
+\sect{Exemplo}
+\begin{leancanvas}[order,title=Parceiro de Estudo,height=70mm]
+  \card{problema}{Alunos estudam sozinhos para as provas}
+  \card{segmentos}{Calouros}
+  \card{uvp}{Encontre um parceiro de estudo do seu curso em um minuto}
+\end{leancanvas}
+
+\vfill
+{\footnotesize Os canvas pertencem aos seus autores e mantêm as suas
+licenças; o pacote imprime a atribuição no rodapé de cada canvas.
+Manual: \texttt{canvas.pdf}.  Exemplos: \texttt{canvas-examples.pdf}.}
+\end{document}
+%CNVQUICKPTEND
+%</quickrefpt>
+%<*examples>
+%<<CNVEXAMPLESEND
+% Generated from canvas.dtx. Edit the DTX source.
+% !TeX program = pdflatex
+% Every canvas and variant of the canvas package, one per page.
+% All projects, people and figures are fictional.
+\documentclass{article}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}
+\usepackage[brazilian,english]{babel}
+\usepackage[a4paper,landscape,margin=10mm]{geometry}
+\usepackage{canvas}
+\pagestyle{empty}
+\canvasset{height=page}
+
+% A canvas declared with the public API (see the manual).
+\DeclareCanvasType{retro}{name en=Retrospective,
+  name pt=Retrospectiva,environment=retrocanvas}
+\DeclareCanvasText{retro}{credit}
+  {Example canvas of the canvas manual}
+  {Canvas de exemplo do manual do pacote canvas}
+\DeclareCanvasRegion[alias={good,well},order=1,
+    guide en=What helped us?,guide pt=O que nos ajudou?]
+  {retro}{wentwell}{Went well}{Deu certo}
+\DeclareCanvasRegion[alias={bad,improve},order=2,
+    guide en=What slowed us down?,guide pt=O que nos atrasou?]
+  {retro}{toimprove}{To improve}{A melhorar}
+\DeclareCanvasRegion[order=3,guide en=What could we try?,
+    guide pt=O que podemos tentar?]
+  {retro}{ideas}{Ideas}{Ideias}
+\DeclareCanvasRegion[order=4,guide en={Who does what, by when?},
+    guide pt={Quem faz o quê, até quando?}]
+  {retro}{actions}{Actions}{Ações}
+\DeclareCanvasPalette{retro}{default}{%
+  \CanvasSlotHTML{1}{E2F0D9}{3B6E22}\CanvasSlotHTML{2}{F8D9D9}{A32020}%
+  \CanvasSlotHTML{3}{FFF2CC}{9C6500}\CanvasSlotHTML{4}{DEEAF6}{2F5597}}
+\DeclareCanvasLayout{retro}{standard}{100}{60}{%
+  \CanvasFrame{4}{2.5}%
+  \CanvasBar{0}{0}{100}{3.6}{name}{title}%
+  \pgfmathsetmacro\RetroMid{\CanvasTop+.55*(\CanvasBottom-\CanvasTop)}%
+  \pgfmathsetmacro\RetroUp{\RetroMid-\CanvasTop}%
+  \pgfmathsetmacro\RetroLow{\CanvasBottom-\RetroMid}%
+  \CanvasRegionStyle{title color=band}%
+  \CanvasRegion{wentwell}{0}{\CanvasTop}{33.3}{\RetroUp}{1}%
+  \CanvasRegion{toimprove}{33.3}{\CanvasTop}{33.4}{\RetroUp}{2}%
+  \CanvasRegion{ideas}{66.7}{\CanvasTop}{33.3}{\RetroUp}{3}%
+  \CanvasRegion{actions}{0}{\RetroMid}{100}{\RetroLow}{4}%
+  \CanvasFooter}
+\DeclareCanvasVariant{retro}{print}{retro}{standard}{bw}
+
+\begin{document}
+
+% 1. Business Model Canvas, English, filled.
+\begin{bmc}[title=City bike sharing,author=Team A,date=2026-12-02,
+    version=3]
+  \card{partners}{City hall}
+  \card{partners}{Bike maker}
+  \card{partners}{Payment provider}
+  \card{activities}{Rebalancing bikes between stations}
+  \card{activities}{Maintenance}
+  \card{resources}{Bikes and docking stations}
+  \card{resources}{Mobile app}
+  \card{value}{A bike within five minutes of home}
+  \card{value}{No bike of your own to store or repair}
+  \card{relationships}{Self-service, with support by chat}
+  \card{channels}{App}
+  \card{channels}{Stations in metro exits}
+  \card{segments}{Commuters without a car}
+  \card{segments}{Tourists}
+  \card{costs}{Bikes and stations (depreciation)}
+  \card{costs}{Rebalancing trucks and staff}
+  \card{revenue}{Monthly pass}
+  \card{revenue}{Pay per ride}
+  \card{revenue}{Advertising on stations}
+\end{bmc}
+\clearpage
+
+% 2. Business Model Canvas, Portuguese, questions variant.
+\begin{bmc}[lang=pt,variant=questions,title=Biblioteca comunitária,
+    author=Associação de moradores,date=dezembro de 2026]
+  \card{segmentos}{Famílias do bairro}
+  \card{proposta}{Livros e um lugar tranquilo para estudar}
+  \card{canais}{Mural da praça e grupo de mensagens}
+  \card{receita}{Doações mensais}
+\end{bmc}
+\clearpage
+
+% 3. Business Model Canvas in black and white, sticky notes, fill order.
+\begin{bmc}[bw,style=notes,order,title=Repair café,author=Volunteers]
+  \card{value}{Fix it instead of throwing it away}
+  \card{segments}{Neighbours with broken appliances}
+  \card{activities}{Monthly repair sessions}
+  \card{resources}{Volunteer repairers}
+  \card{costs}{Room rent}
+  \card{revenue}{Voluntary contributions}
+\end{bmc}
+\clearpage
+
+% 4. Lean Canvas, classic layout.
+\begin{leancanvas}[title=StudyBuddy,author=Founders,date=2027-01,
+    version=1]
+  \card{problem}{Students study alone before exams}
+  \card{problem}{Study groups break up after the first week}
+  \card{solution}{Match students by course and timetable}
+  \card{metrics}{Weekly study sessions per user}
+  \card{uvp}{Find a study partner in your course in one minute}
+  \card{advantage}{Partnership with the student union}
+  \card{channels}{Student union newsletter}
+  \card{segments}{First-year students}
+  \card{costs}{Hosting, campus ambassadors}
+  \card{revenue}{Premium plan for tutors}
+\end{leancanvas}
+\clearpage
+
+% 5. Lean Canvas, current layout with fill order.
+\begin{leancanvas}[variant=current,order,title=StudyBuddy,version=2]
+  \card{problem}{Students study alone before exams}
+  \card{alternatives}{Course chat groups}
+  \card{alternatives}{Library notice boards}
+  \card{solution}{Match students by course and timetable}
+  \card{uvp}{Find a study partner in your course in one minute}
+  \card{concept}{Tinder for study groups}
+  \card{segments}{First-year students}
+  \card{earlyadopters}{Engineering freshmen before the first exams}
+  \card{channels}{Student union newsletter}
+  \card{metrics}{Weekly study sessions per user}
+\end{leancanvas}
+\clearpage
+
+% 6. Software Project Canvas, Portuguese, original order.
+\begin{spc}[lang=pt,title=Matrícula online,date=março de 2027]
+  \card{problems}{Filas na secretaria no início do semestre}
+  \card{problems}{Erros de digitação nas inscrições}
+  \card{goals}{Matrícula em um dia}
+  \card{goals}{Zero formulários em papel}
+  \card{fr}{Escolher disciplinas com pré-requisitos verificados}
+  \card{nfr}{Suportar 5\,000 acessos simultâneos}
+  \card{stakeholders}{Alunos, coordenadores, secretaria}
+  \card{team}{3 desenvolvedores, 1 analista}
+  \card{assumptions}{Integração com o sistema acadêmico}
+  \card{deliverables}{Piloto em um curso em fevereiro}
+  \card{risks}{Atraso na integração}
+  \card{effort}{12 pessoas-mês}
+\end{spc}
+\clearpage
+
+% 7. Software Project Canvas, starting from the stakeholders.
+\begin{spc}[variant=stakeholders,title=Online enrolment,date=March 2027]
+  \card{stakeholders}{Students, coordinators, registry office}
+  \card{problems}{Queues at the registry office}
+  \card{goals}{Enrolment in one day}
+  \card{fr}{Choose courses with checked prerequisites}
+  \card{team}{3 developers, 1 analyst}
+  \card{effort}{12 person-months}
+\end{spc}
+\clearpage
+
+% 8. Software Project Canvas, starting from the problems.
+\begin{spc}[variant=problems,title=Online enrolment,date=March 2027]
+  \card{problems}{Queues at the registry office}
+  \card{stakeholders}{Students, coordinators, registry office}
+  \card{goals}{Enrolment in one day}
+  \card{risks}{Late integration with the academic system}
+  \card{deliverables}{Pilot in one programme in February}
+\end{spc}
+\clearpage
+
+% 9. Data Warehouse Project Canvas, Portuguese.
+\begin{dwcanvas}[lang=pt,title=Sucesso discente,date=junho de 2027]
+  \card{problems}{Evasão não é vista a tempo}
+  \card{benefits}{Intervenção antes do fim do semestre}
+  \card{sources}{Sistema acadêmico}
+  \card{sources}{Ambiente virtual de aprendizagem}
+  \card{bi}{Evasão por curso e período}
+  \card{bi}{Alunos em risco por turma}
+  \card{stakeholders}{Pró-reitoria de graduação}
+  \card{team}{2 engenheiros de dados}
+  \card{commitments}{Acesso aos dados anonimizados}
+  \card{deliverables}{Painel por curso em maio}
+  \card{risks}{Qualidade dos dados antigos}
+  \card{investment}{6 pessoas-mês}
+\end{dwcanvas}
+\clearpage
+
+% 10. Data Science Canvas.
+\begin{dscanvas}[title=Dropout prediction,date=June 2027]
+  \card{stakeholders}{Undergraduate office; course coordinators}
+  \card{problems}{Which students are likely to drop out this term?}
+  \card{data}{Grades, attendance, logins, financial aid}
+  \card{sources}{Academic system, learning platform}
+  \card{visualizations}{Risk list per class, updated weekly}
+  \card{steps}{Baseline model in March; pilot in two courses in May}
+\end{dscanvas}
+\clearpage
+
+% 11. HoPE Canvas, original layout.
+\begin{hopecanvas}[title=Reading circles]
+  \card{world}{Adults who read with confidence}
+  \card{can}{Train volunteer mediators}
+  \card{love}{Stories and conversation}
+  \card{purpose}{Everyone in the city reads for pleasure}
+  \card{project}{Reading circles in ten public libraries}
+  \card{opportunities}{New library opening hours}
+  \card{partners}{Public libraries}
+  \card{partners}{Publishers}
+  \card{activities}{Weekly circles}
+  \card{resources}{Volunteer mediators}
+  \card{value}{Reading as a shared pleasure}
+  \card{relationship}{Same mediator every week}
+  \card{channels}{Library newsletters}
+  \card{needs}{A friendly place to start reading}
+  \card{beneficiaries}{Adults who stopped reading}
+  \card{costs}{Training, books}
+  \card{gains}{More library members}
+\end{hopecanvas}
+\clearpage
+
+% 12. HoPE Canvas without the roof, Portuguese.
+\begin{hopecanvas}[lang=pt,roof=false]
+  \card{purpose}{Todos na cidade leem por prazer}
+  \card{project}{Rodas de leitura em dez bibliotecas públicas}
+  \card{partners}{Bibliotecas públicas}
+  \card{value}{A leitura como prazer compartilhado}
+  \card{beneficiaries}{Adultos que deixaram de ler}
+\end{hopecanvas}
+\clearpage
+
+% 13. HoPE Canvas, 2026 layout.
+\begin{hopecanvas}[variant=sokrates2026]
+  \card{purpose}{Every student learns to ask good questions}
+  \card{project}{A Socratic tutor for first-year courses}
+  \card{value}{A tutor that asks instead of answering}
+  \card{directcosts}{Model usage, hosting}
+  \card{sustain}{Share of students who ask follow-up questions}
+  \card{funding}{Research grant; university licences}
+\end{hopecanvas}
+\clearpage
+
+% 14. SEMAT Canvas.
+\begin{sematcanvas}[title=Library loans]
+  \card{stakeholders}{Students}
+  \card{stakeholders}{Librarians}
+  \card{sponsor}{Library director}
+  \card{opportunity}{Loans by phone, without queues}
+  \card{requirements}{Reserve, renew and return books}
+  \card{system}{Mobile app and loan service}
+  \card{work}{Four sprints of two weeks}
+  \card{team}{Two developers, one designer}
+  \card{wayofworking}{Scrum, code review, continuous integration}
+\end{sematcanvas}
+\clearpage
+
+% 15. SEMAT Canvas, areas of concern, Portuguese.
+\begin{sematcanvas}[variant=areas,lang=pt,title=Empréstimo de livros]
+  \card{stakeholders}{Alunos}
+  \card{sponsor}{Diretora da biblioteca}
+  \card{opportunity}{Empréstimo pelo celular}
+  \card{requirements}{Reservar, renovar e devolver}
+  \card{work}{Quatro sprints de duas semanas}
+\end{sematcanvas}
+\clearpage
+
+% 16. ENDO-GDC, Portuguese.
+\begin{endogdc}[lang=pt]
+  \card{problema}{Ciclo da água}
+  \card{player}{Alunos do 6.º ano, que já viram o tema em aula}
+  \card{content}{Evaporação, condensação, precipitação}
+  \card{story}{Uma gota de água viaja do mar à montanha}
+  \card{learning}{Explicar as etapas do ciclo}
+  \card{feedback}{Cartas de pergunta ao fim de cada volta}
+  \card{aesthetics}{Descoberta e cooperação}
+  \card{dynamics}{Os jogadores negociam o caminho da gota}
+  \card{mecanicas}{Tabuleiro, cartas de evaporação e chuva}
+  \card{goals}{Levar a gota de volta ao mar}
+  \card{inspirations}{Jogos cooperativos de tabuleiro}
+  \card{constraints}{Uma aula de 50 minutos}
+\end{endogdc}
+\clearpage
+
+% 17. Colours: a tint and a palette of another canvas.
+\begin{leancanvas}[color=teal,title={StudyBuddy (tinted with color=teal)}]
+  \card{problem}{Students study alone before exams}
+  \card{uvp}{Find a study partner in your course in one minute}
+  \card{segments}{First-year students}
+\end{leancanvas}
+\clearpage
+
+% 18. Long text: each region shrinks on its own.
+\begin{bmc}[title=Text that does not fit,guides=never]
+  \card{channels}{This region holds much more text than it can show at
+    the base size.  The package first wraps the text, then reduces the font
+    in steps, and finally scales the content, so that nothing leaves the
+    region.  The other regions keep their size.}
+  \card{channels}{A second card in the same region.  The cards of a region
+    shrink together, so that they keep the same size.}
+  \card{channels}{A third card.  The package first wraps the text, then
+    reduces the font in steps, and finally scales the content.}
+  \card{channels}{A fourth card.  The package first wraps the text, then
+    reduces the font in steps, and finally scales the content.}
+  \card{channels}{A fifth card.  The package first wraps the text, then
+    reduces the font in steps, and finally scales the content.}
+  \card{relationships}{This region has a short card at the base size.}
+  \card{value}{A short card keeps the base size.}
+\end{bmc}
+\clearpage
+
+% 19. A canvas declared in this document with the public API.
+\begin{retrocanvas}[title=Sprint 12,order]
+  \card{good}{Pairing on the parser}
+  \card{good}{Daily demo to the product owner}
+  \card{improve}{Reviews wait two days}
+  \card{ideas}{Review before lunch}
+  \card{actions}{Review within one day (Ana, next sprint)}
+\end{retrocanvas}
+\end{document}
+%CNVEXAMPLESEND
+%</examples>
+%<*installer>
+%<<CNVINSTALLEREND
+% Generated from canvas.dtx. Edit the DTX installer block.
+\input docstrip.tex
+\keepsilent
+\askforoverwritefalse
+\preamble
+This is a generated file. Edit canvas.dtx, not this file.
+Copyright (C) 2026 by Geraldo Xexeo.
+Distributed under the MIT License.
+The canvases drawn by this package belong to their authors and keep
+their own licences; see the manual, canvas.pdf.
+\endpreamble
+\generate{\file{canvas.sty}{\from{canvas.dtx}{package}}}
+\nopreamble
+\nopostamble
+\generate{
+  \file{README.md}{\from{canvas.dtx}{readme}}
+  \file{canvas-quickref-en.tex}{\from{canvas.dtx}{quickrefen}}
+  \file{canvas-quickref-pt.tex}{\from{canvas.dtx}{quickrefpt}}
+  \file{canvas-examples.tex}{\from{canvas.dtx}{examples}}
+  \file{canvas.ins}{\from{canvas.dtx}{installer}}
+}
+\endbatchfile
+%CNVINSTALLEREND
+%</installer>
+% \fi
