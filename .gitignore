@@ -13,12 +13,12 @@
 *.fdb_latexmk
 *.synctex.gz
 
-# Generated from canvas.dtx by tex canvas.ins.
-# canvas.ins, README.md and the .tex files are committed so that the
+# Generated from canvaskit.dtx by tex canvaskit.ins.
+# canvaskit.ins, README.md and the .tex files are committed so that the
 # repository can be read and built without running docstrip first.
-canvas.sty
+canvaskit.sty
 
 # Rendered pages and CTAN staging area
 png/
-ctan-submission/canvas/
+ctan-submission/canvaskit/
 ctan-submission/*.zip
