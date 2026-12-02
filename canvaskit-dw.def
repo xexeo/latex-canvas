@@ -1,0 +1,38 @@
+%%
+%% This is file `canvaskit-dw.def',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% canvaskit.dtx  (with options: `dw')
+%% This is a generated file. Edit canvaskit.dtx, not this file.
+%% Copyright (C) 2026 by Geraldo Xexeo.
+%% Distributed under the MIT License.
+%% The canvases drawn by this package belong to their authors and keep
+%% their own licences; see the manual, canvaskit.pdf.
+\ProvidesFile{canvaskit-dw.def}[2026/12/02 v2.0.0 canvaskit: Data Warehouse Project Canvas]
+\usecanvas{spc}
+\DeclareCanvasType{dw}{parent=spc,environment=dwcanvas}
+\DeclareCanvasRegion[alias={problemas,oportunidades}]{dw}{problems}
+\DeclareCanvasRegion[alias={beneficios,goals}]{dw}{benefits}
+\DeclareCanvasRegion[alias={fontes,sistemasfonte,systems}]{dw}{sources}
+\DeclareCanvasRegion[alias={demandas,demandasdebi,questions}]{dw}{bi}
+\DeclareCanvasRegion[alias={partes,partesinteressadas}]{dw}{stakeholders}
+\DeclareCanvasRegion[alias={equipe}]{dw}{team}
+\DeclareCanvasRegion[alias={compromissos,premissas,assumptions}]
+  {dw}{commitments}
+\DeclareCanvasRegion[alias={entregas}]{dw}{deliverables}
+\DeclareCanvasRegion[alias={riscos}]{dw}{risks}
+\DeclareCanvasRegion[alias={investimento,effort}]{dw}{investment}
+\DeclareCanvasLayout{dw}{original}{100}{60}{%
+  \ckXframe
+  \ckXcol{0}{1}{why}{problems}{benefits}%
+  \ckXcol{1}{2}{what}{sources}{bi}%
+  \ckXcol{2}{3}{who}{stakeholders}{team}%
+  \ckXcolsplit{3}{4}{how}{commitments}{5}{when}{deliverables}%
+  \ckXcol{4}{6}{howmuch}{risks}{investment}%
+  \CanvasFooter}
+
+\endinput
+%%
+%% End of file `canvaskit-dw.def'.
