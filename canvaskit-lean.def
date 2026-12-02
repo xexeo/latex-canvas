@@ -1,0 +1,78 @@
+%%
+%% This is file `canvaskit-lean.def',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% canvaskit.dtx  (with options: `lean')
+%% This is a generated file. Edit canvaskit.dtx, not this file.
+%% Copyright (C) 2026 by Geraldo Xexeo.
+%% Distributed under the MIT License.
+%% The canvases drawn by this package belong to their authors and keep
+%% their own licences; see the manual, canvaskit.pdf.
+\ProvidesFile{canvaskit-lean.def}[2026/12/02 v2.0.0 canvaskit: Lean Canvas]
+\usecanvas{bmc}
+\DeclareCanvasType{lean}{environment=leancanvas}
+\DeclareCanvasRegion[alias={problema,problems},order=2]{lean}{problem}
+\DeclareCanvasRegion[alias={existingalternatives,alternativas},order=2]
+  {lean}{alternatives}
+\DeclareCanvasRegion[alias={solucao,solutions},order=4]{lean}{solution}
+\DeclareCanvasRegion[alias={keymetrics,metricas},order=8]{lean}{metrics}
+\DeclareCanvasRegion[alias={uniquevalueproposition,value,proposta},order=3]
+  {lean}{uvp}
+\DeclareCanvasRegion[alias={highlevelconcept,conceito},order=3]{lean}{concept}
+\DeclareCanvasRegion[alias={unfairadvantage,vantagem},order=9]{lean}{advantage}
+\DeclareCanvasRegion[alias={canais},order=5]{lean}{channels}
+\DeclareCanvasRegion[alias={customersegments,segmentos,clientes},order=1]
+  {lean}{segments}
+\DeclareCanvasRegion[alias={adopters,adotantes,primeirosadotantes},order=1]
+  {lean}{earlyadopters}
+\DeclareCanvasRegion[alias={coststructure,custos},order=7]{lean}{costs}
+\DeclareCanvasRegion[alias={revenuestreams,receitas,receita},order=6]
+  {lean}{revenue}
+\DeclareCanvasPalette{lean}{default}{%
+  \CanvasSlotHTML{1}{FADBD8}{B03A2E}\CanvasSlotHTML{2}{DEEAF6}{2F5597}%
+  \CanvasSlotHTML{3}{FFF2CC}{9C6500}\CanvasSlotHTML{4}{E2F0D9}{3B6E22}%
+  \CanvasSlotHTML{5}{FCE4D6}{B4530F}\CanvasSlotHTML{6}{F6D8E6}{9E2A62}%
+  \CanvasSlotHTML{7}{E6E0F0}{6A3D9A}\CanvasColor{line}{black!25}}
+\gdef\ckLeanBottom{%
+  \CanvasRegion{costs}{0}{\ckB}{50}{\ckF}{6}%
+  \CanvasRegion{revenue}{50}{\ckB}{50}{\ckF}{7}%
+  \CanvasFooter}
+\DeclareCanvasLayout{lean}{classic}{100}{60}{%
+  \ckBMCheader
+  \CanvasRegion{problem}{0}{\ckA}{20}{\ckH}{1}%
+  \CanvasRegion{solution}{20}{\ckA}{20}{\ckHH}{2}%
+  \CanvasRegion{metrics}{20}{\ckM}{20}{\ckHH}{2}%
+  \CanvasRegion{uvp}{40}{\ckA}{20}{\ckH}{3}%
+  \CanvasRegion{advantage}{60}{\ckA}{20}{\ckHH}{4}%
+  \CanvasRegion{channels}{60}{\ckM}{20}{\ckHH}{4}%
+  \CanvasRegion{segments}{80}{\ckA}{20}{\ckH}{5}%
+  \ckLeanBottom}
+\DeclareCanvasLayout{lean}{current}{100}{60}{%
+  \ckBMCheader
+  \pgfmathsetmacro\ckP{\CanvasParam{subsplit}{.64}*\ckH}%
+  \pgfmathsetmacro\ckQ{\ckH-\ckP}%
+  \pgfmathsetmacro\ckS{\ckA+\ckP}%
+  \CanvasRegion{problem}{0}{\ckA}{20}{\ckP}{1}%
+  \CanvasRegion[dashed]{alternatives}{0}{\ckS}{20}{\ckQ}{1}%
+  \CanvasRegion{solution}{20}{\ckA}{20}{\ckHH}{2}%
+  \CanvasRegion{metrics}{20}{\ckM}{20}{\ckHH}{2}%
+  \CanvasRegion{uvp}{40}{\ckA}{20}{\ckP}{3}%
+  \CanvasRegion[dashed]{concept}{40}{\ckS}{20}{\ckQ}{3}%
+  \CanvasRegion{advantage}{60}{\ckA}{20}{\ckHH}{4}%
+  \CanvasRegion{channels}{60}{\ckM}{20}{\ckHH}{4}%
+  \CanvasRegion{segments}{80}{\ckA}{20}{\ckP}{5}%
+  \CanvasRegion[dashed]{earlyadopters}{80}{\ckS}{20}{\ckQ}{5}%
+  \ckLeanBottom}
+\DeclareCanvasVariantAlias{lean}{default,original,2010}{classic}
+\DeclareCanvasVariantAlias{lean}{new,leanstack}{current}
+\CanvasGeometry{lean}{a4}{gw=100,gh=68.6,split=.67}
+\CanvasGeometry{lean}{letter}{gw=100,gh=75.5,split=.70,font=1.05}
+\CanvasGeometry[current]{lean}{a4}{gw=100,gh=68.6,split=.70,subsplit=.62}
+\CanvasGeometry[current]{lean}{letter}{gw=100,gh=75.5,split=.72,
+  subsplit=.64,font=1.05}
+
+\endinput
+%%
+%% End of file `canvaskit-lean.def'.
