@@ -14,8 +14,9 @@ makeindex -s gglo.ist -o canvaskit.gls canvaskit.glo
 %ENGINE% %FLAGS% canvaskit.dtx || goto :error
 %ENGINE% %FLAGS% canvaskit-quickref-en.tex || goto :error
 %ENGINE% %FLAGS% canvaskit-quickref-pt.tex || goto :error
-%ENGINE% %FLAGS% canvaskit-examples.tex || goto :error
-echo Built canvaskit.pdf, canvaskit-quickref-en.pdf, canvaskit-quickref-pt.pdf and canvaskit-examples.pdf with %ENGINE%.
+%ENGINE% %FLAGS% canvaskit-examples-a4.tex || goto :error
+%ENGINE% %FLAGS% canvaskit-examples-letter.tex || goto :error
+echo Built canvaskit.pdf, canvaskit-quickref-en.pdf, canvaskit-quickref-pt.pdf and the A4 and Letter examples with %ENGINE%.
 exit /b 0
 
 :error
