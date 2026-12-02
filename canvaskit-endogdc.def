@@ -1,0 +1,65 @@
+%%
+%% This is file `canvaskit-endogdc.def',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% canvaskit.dtx  (with options: `endogdc')
+%% This is a generated file. Edit canvaskit.dtx, not this file.
+%% Copyright (C) 2026 by Geraldo Xexeo.
+%% Distributed under the MIT License.
+%% The canvases drawn by this package belong to their authors and keep
+%% their own licences; see the manual, canvaskit.pdf.
+\ProvidesFile{canvaskit-endogdc.def}[2026/12/02 v2.0.0 canvaskit: ENDO-GDC]
+\DeclareCanvasType{endogdc}{environment=endogdc}
+\DeclareCanvasRegion[alias={problema}]{endogdc}{problem}
+\DeclareCanvasRegion[alias={jogador,aluno,learner}]{endogdc}{player}
+\DeclareCanvasRegion[alias={conteudo,conteudopedagogico}]{endogdc}{content}
+\DeclareCanvasRegion[alias={historia,narrative,narrativa}]{endogdc}{story}
+\DeclareCanvasRegion[alias={aprendizado,objetivosdeaprendizado}]
+  {endogdc}{learning}
+\DeclareCanvasRegion[alias={feedbacks,feedbackseducativos}]{endogdc}{feedback}
+\DeclareCanvasRegion[alias={estetica}]{endogdc}{aesthetics}
+\DeclareCanvasRegion[alias={dinamicas}]{endogdc}{dynamics}
+\DeclareCanvasRegion[alias={mecanicas}]{endogdc}{mechanics}
+\DeclareCanvasRegion[alias={objetivos,objetivosdojogo,gamegoals}]
+  {endogdc}{goals}
+\DeclareCanvasRegion[alias={inspiracoes}]{endogdc}{inspirations}
+\DeclareCanvasRegion[alias={restricoes}]{endogdc}{constraints}
+\DeclareCanvasPalette{endogdc}{default}{%
+  \CanvasSlotHTML{1}{E4E4E6}{6E6E73}\CanvasSlotHTML{2}{FCCF8B}{B9770E}%
+  \CanvasSlotHTML{3}{F9C4DC}{B0426F}\CanvasSlotHTML{4}{C9E7C4}{3F7F37}%
+  \CanvasSlotHTML{5}{FFFAB3}{9A8A00}\CanvasSlotHTML{6}{BBD3EA}{2F5E8F}%
+  \CanvasColor{line}{white}\CanvasColor{title}{black!80}}
+\DeclareCanvasLayout{endogdc}{standard}{100}{60}{%
+  \CanvasFrame{0}{3}%
+  \pgfmathsetmacro\ckH{\CanvasBottom}%
+  \pgfmathsetmacro\ckRA{\CanvasParam{row}{.164}*\ckH}%
+  \pgfmathsetmacro\ckRC{\CanvasParam{middle}{.582}*\ckH}%
+  \pgfmathsetmacro\ckRD{\ckH-2*\ckRA-\ckRC}%
+  \pgfmathsetmacro\ckYB{\ckRA}%
+  \pgfmathsetmacro\ckYC{2*\ckRA}%
+  \pgfmathsetmacro\ckYD{\ckYC+\ckRC}%
+  \pgfmathsetmacro\ckT{\ckRC/3}%
+  \pgfmathsetmacro\ckTA{\ckYC+\ckT}%
+  \pgfmathsetmacro\ckTB{\ckYC+2*\ckT}%
+  \CanvasRegion{problem}{0}{0}{50}{\ckRA}{1}%
+  \CanvasRegion{player}{50}{0}{50}{\ckRA}{1}%
+  \CanvasRegion{content}{0}{\ckYB}{50}{\ckRA}{2}%
+  \CanvasRegion{story}{50}{\ckYB}{50}{\ckRA}{3}%
+  \CanvasRegion[rounded]{learning}{0}{\ckYC}{16.3}{\ckRC}{2}%
+  \CanvasRegion[rounded]{feedback}{16.3}{\ckYC}{16.3}{\ckRC}{4}%
+  \CanvasRegion[rounded]{aesthetics}{32.6}{\ckYC}{51.1}{\ckT}{5}%
+  \CanvasRegion{dynamics}{32.6}{\ckTA}{51.1}{\ckT}{5}%
+  \CanvasRegion[rounded]{mechanics}{32.6}{\ckTB}{51.1}{\ckT}{5}%
+  \CanvasRegion[rounded]{goals}{83.7}{\ckYC}{16.3}{\ckRC}{3}%
+  \CanvasRegion{inspirations}{0}{\ckYD}{50}{\ckRD}{5}%
+  \CanvasRegion{constraints}{50}{\ckYD}{50}{\ckRD}{6}%
+  \CanvasFooter}
+\DeclareCanvasVariantAlias{endogdc}{default,original}{standard}
+\CanvasGeometry{endogdc}{a4}{gw=100,gh=68.6,row=.164,middle=.582}
+\CanvasGeometry{endogdc}{letter}{gw=100,gh=75.5,row=.16,middle=.6,font=1.05}
+
+\endinput
+%%
+%% End of file `canvaskit-endogdc.def'.
