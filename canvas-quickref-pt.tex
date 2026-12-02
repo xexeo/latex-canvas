@@ -1,0 +1,133 @@
+
+% Generated from canvas.dtx. Edit the DTX source.
+% !TeX program = pdflatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}
+\usepackage[brazilian]{babel}
+\usepackage[a4paper,margin=14mm]{geometry}
+\usepackage{array,booktabs}
+\usepackage{canvas}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{.35em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand\sect[1]{\par\medskip{\large\bfseries\sffamily #1}\par\smallskip}
+\begin{document}
+\raggedright
+{\LARGE\bfseries\sffamily canvas}\enspace
+{\large\sffamily refer^^c3^^aancia r^^c3^^a1pida}\hfill
+{\sffamily vers^^c3^^a3o \canvasversion}\par
+\smallskip\hrule\medskip
+
+\sect{Documento m^^c3^^adnimo}
+\begin{verbatim}
+\usepackage[a4paper,landscape,margin=10mm]{geometry}
+\usepackage[brazilian]{babel}
+\usepackage{canvas}
+...
+\begin{bmc}[title=Bicicletas compartilhadas,author=Equipe A]
+  \card{segmentos}{Quem vai ao trabalho sem carro}
+  \card[red]{proposta}{Uma bicicleta a cinco minutos de casa}
+\end{bmc}
+\end{verbatim}
+
+\sect{Canvas}
+\begin{tabular}{@{}lL{50mm}L{80mm}@{}}
+\toprule
+Ambiente & Canvas & Variantes\\
+\midrule
+\verb|bmc| & Business Model Canvas & \canvasvariants{bmc}\\
+\verb|leancanvas| & Lean Canvas & \canvasvariants{lean}\\
+\verb|spc| & Software Project Canvas & \canvasvariants{spc}\\
+\verb|dwcanvas| & Data Warehouse Project Canvas & \canvasvariants{dw}\\
+\verb|dscanvas| & Data Science Canvas & \canvasvariants{ds}\\
+\verb|hopecanvas| & HoPE Canvas & \canvasvariants{hope}\\
+\verb|sematcanvas| & Canvas SEMAT & \canvasvariants{semat}\\
+\verb|endogdc| & ENDO-GDC & \canvasvariants{endogdc}\\
+\midrule
+\multicolumn{3}{@{}L{170mm}@{}}{Qualquer tipo:
+  \texttt{\textbackslash begin\{canvas\}[chaves]\{tipo\} ...
+  \textbackslash end\{canvas\}}}\\
+\bottomrule
+\end{tabular}
+
+\sect{Cart^^c3^^b5es}
+\texttt{\textbackslash card[cor]\{regi^^c3^^a3o\}\{texto\}} acrescenta um cart^^c3^^a3o.  A regi^^c3^^a3o ^^c3^^a9 um
+identificador ou um apelido (\verb|partners|, \verb|Key Partners|,
+\verb|parcerias|); mai^^c3^^basculas e espa^^c3^^a7os n^^c3^^a3o importam.  \verb|\canvascard|
+^^c3^^a9 um sin^^c3^^b4nimo.  Regi^^c3^^b5es vazias mostram a sua pergunta-guia.
+
+\sect{Op^^c3^^a7^^c3^^b5es}
+Use-as no ambiente, em \verb|\canvasset{...}| ou em
+\verb|\usepackage[...]{canvas}|.
+
+\begin{tabular}{@{}L{24mm}L{52mm}L{24mm}L{60mm}@{}}
+\toprule
+Chave & Valores & Chave & Valores\\
+\midrule
+\verb|lang| & \verb|en|, \verb|pt|, \verb|auto| & \verb|title| & texto\\
+\verb|variant| & nome de variante & \verb|author| & texto\\
+\verb|color| & \verb|default|, \verb|bw|, paleta, cor & \verb|date| &
+  texto\\
+\verb|guides| & \verb|auto|, \verb|always|, \verb|never| & \verb|version|
+  & texto\\
+\verb|style| & \verb|list|, \verb|plain|, \verb|notes| & \verb|header| &
+  \verb|true|, \verb|false|\\
+\verb|notecolor| & uma cor & \verb|credit| & \verb|true|, \verb|false|\\
+\verb|width| & dimens^^c3^^a3o (\verb|\linewidth|) & \verb|order| &
+  \verb|true|, \verb|false|\\
+\verb|height| & \verb|auto|, \verb|page|, dimens^^c3^^a3o & \verb|roof| &
+  \verb|true|, \verb|false| (HoPE)\\
+\verb|fontsize| & \verb|auto|, dimens^^c3^^a3o & \verb|hints| & \verb|true|,
+  \verb|false|\\
+\verb|font| & \verb|\sffamily| & \verb|border| & \verb|true|,
+  \verb|false|\\
+\bottomrule
+\end{tabular}
+
+\sect{Idiomas}
+Com \verb|lang=auto| o idioma segue o \textsf{babel}.
+\verb|\canvaslabel{tipo}{chave}{idioma}{texto}| e
+\texttt{\textbackslash canvasguide\{tipo\}\{regi^^c3^^a3o\}\{idioma\}\{texto\}} mudam um texto ou
+acrescentam um idioma; textos ausentes usam o ingl^^c3^^aas.
+
+\sect{Declarar um canvas}
+{\small\begin{tabular}{@{}L{100mm}L{76mm}@{}}
+\verb|\DeclareCanvasType{tipo}{chaves}| & \verb|name en|, \verb|name pt|,
+  \verb|environment|, \verb|parent|, \verb|ratio|, \verb|options|\\
+\verb|\DeclareCanvasText{tipo}{chave}{en}{pt}| & textos como
+  \verb|credit|, \verb|design|\\
+\verb|\DeclareCanvasRegion[chaves]{tipo}{id}{en}{pt}| & \verb|alias|,
+  \verb|order|, \verb|guide en|, \verb|guide pt|, \verb|hint en|,
+  \verb|hint pt|\\
+\texttt{\textbackslash DeclareCanvasPalette\{tipo\}\{nome\}\{c^^c3^^b3digo\}} & \verb|\CanvasSlot|,
+  \verb|\CanvasColor| (e formas \verb|HTML|)\\
+\texttt{\textbackslash DeclareCanvasLayout\{tipo\}\{nome\}\{gw\}\{gh\}\{c^^c3^^b3digo\}} & c^^c3^^b3digo TikZ numa
+  grade \(gw\times gh\), \(y\) para baixo\\
+\verb|\DeclareCanvasVariant{tipo}{nome}{alvo}{leiaute}{chaves}| & e
+  \verb|\DeclareCanvasVariantAlias|\\
+\end{tabular}\par}
+
+\begin{flushleft}
+Comandos de leiaute: \texttt{\textbackslash CanvasFrame\{cab\}\{rodap^^c3^^a9\}},
+\verb|\CanvasRegion[chaves]{id}{x}{y}{w}{h}{cor}|,
+\verb|\CanvasBand|, \verb|\CanvasHBand|, \verb|\CanvasBar|,
+\verb|\CanvasField|, \verb|\CanvasName|, \verb|\CanvasText|,
+\verb|\CanvasFooter|, \verb|\CanvasRegionStyle|, \verb|\CanvasIf|.
+\end{flushleft}
+
+\sect{Exemplo}
+\begin{leancanvas}[order,title=Parceiro de Estudo,height=70mm]
+  \card{problema}{Alunos estudam sozinhos para as provas}
+  \card{segmentos}{Calouros}
+  \card{uvp}{Encontre um parceiro de estudo do seu curso em um minuto}
+\end{leancanvas}
+
+\vfill
+{\footnotesize Os canvas pertencem aos seus autores e mant^^c3^^aam as suas
+licen^^c3^^a7as; o pacote imprime a atribui^^c3^^a7^^c3^^a3o no rodap^^c3^^a9 de cada canvas.
+Manual: \texttt{canvas.pdf}.  Exemplos: \texttt{canvas-examples.pdf}.}
+\end{document}
