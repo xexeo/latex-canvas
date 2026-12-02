@@ -24,12 +24,12 @@ jobs:
       - name: Compile manual, quick references and examples
         uses: xu-cheng/latex-action@v3
         with:
-          pre_compile: tex -interaction=nonstopmode canvas.ins
+          pre_compile: tex -interaction=nonstopmode canvaskit.ins
           root_file: |
-            canvas.dtx
-            canvas-quickref-en.tex
-            canvas-quickref-pt.tex
-            canvas-examples.tex
+            canvaskit.dtx
+            canvaskit-quickref-en.tex
+            canvaskit-quickref-pt.tex
+            canvaskit-examples.tex
           latexmk_use_lualatex: ${{ matrix.engine == 'lualatex' }}
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
 
