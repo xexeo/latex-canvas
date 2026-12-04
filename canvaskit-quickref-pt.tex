@@ -66,6 +66,14 @@ um identificador ou um apelido (\verb|parcerias|, \verb|partners|,
 \verb|Key Partners|); mai\'usculas e espa\c{c}os n\~ao importam.  C\'elulas
 do mapa da jornada: \verb|\card{acoes/2}|, \verb|\card{acoes/Compra}|.
 \verb|\canvascard| \'e sin\^onimo.  Regi\~oes vazias mostram a pergunta
+Apar\^encia: \verb|\card[notes,red!20]|, \verb|\card[numbered]|, \verb|\card[done]|;
+chaves \verb|shape|, \verb|color|, \verb|text color|, \verb|font|, \verb|align|,
+\verb|marker|, \verb|fill|, \verb|frame|, \verb|padding|, \verb|skip|, \verb|label|.
+Configura\c{c}\~oes: \verb|\CanvasCardSetup[tipo/regiao]{chaves}| no pre\^ambulo,
+\verb|\cardsetup[regiao]{chaves}| dentro do canvas, \verb|cards={chaves}| no
+ambiente.  Estilos: \verb|list|, \verb|plain|, \verb|notes|, \verb|box|,
+\verb|numbered|, \verb|checklist|, \verb|dashes|; novos com
+\verb|\DeclareCardStyle{nome}{chaves}|.
 guia.
 
 \sect{P\'agina e no texto}
@@ -98,7 +106,7 @@ Chave & Valores & Chave & Valores\\
   \verb|version| & texto\\
 \verb|guides| & \verb|auto|, \verb|always|, \verb|never| & \verb|header|
   & \verb|true|, \verb|false|\\
-\verb|style| & \verb|list|, \verb|plain|, \verb|notes| & \verb|credit| &
+\verb|style| & estilo de cart\~ao; \verb|cards| & \verb|credit| &
   \verb|true|, \verb|false|\\
 \verb|notecolor| & uma cor & \verb|order| & \verb|true|, \verb|false|\\
 \verb|width|, \verb|height| & \verb|auto|, uma dimens\~ao & \verb|roof| &
