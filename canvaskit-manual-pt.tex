@@ -1,0 +1,1609 @@
+
+% Generated from canvaskit.dtx. Edit the DTX source.
+% !TeX program = pdflatex
+% Manual do usuario do canvaskit em portugues (teoria e guia do usuario).
+% A implementacao documentada esta so no manual em ingles, canvaskit.pdf.
+\documentclass[a4paper]{ltxdoc}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern}
+\usepackage[english,main=brazilian]{babel}
+\usepackage[a4paper,left=29mm,right=20mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{array,longtable,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\usepackage{canvaskit}
+\usepackage[hidelinks]{hyperref}
+\setlength\parskip{.35em}
+\setlength\emergencystretch{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\setcounter{tocdepth}{2}
+\setlength\LTpre{.5em}
+\setlength\LTpost{.8em}
+\renewcommand\MacroFont{\ttfamily\fontsize{7.4}{8.6}\selectfont}
+\makeatletter
+\let\CNVPrintDescribeMacro\PrintDescribeMacro
+\renewcommand\PrintDescribeMacro[1]{{%
+  \renewcommand\MacroFont{\ttfamily\fontsize{6}{7}\selectfont}%
+  \CNVPrintDescribeMacro{#1}}}
+\def\verbatim@font{\normalfont\ttfamily\small}
+\makeatother
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tikzset{
+  kg/.style={draw,rounded corners=2pt,inner sep=3pt,minimum height=5mm,
+    font=\sffamily\scriptsize,align=center},
+  kgprim/.style={kg,fill=blue!10,draw=blue!55!black},
+  kgcomp/.style={kg,fill=orange!15,draw=orange!70!black},
+  kgfam/.style={kg,fill=orange!15,draw=orange!70!black,text width=27mm},
+  kgsrc/.style={kg,dashed,fill=white,draw=black!55,text width=27mm},
+  kgedge/.style={-{Stealth[length=2mm]},draw=black!60},
+  kglab/.style={font=\sffamily\tiny,fill=white,inner sep=1pt,text=black!75}}
+\GetFileInfo{canvaskit.sty}
+\title{O pacote \textsf{canvaskit}\\[.3em]
+  \large Canvas de planejamento desenhados com Ti\emph{k}Z\\
+  Manual do usu\'ario}
+\author{Geraldo Xex\'eo}
+\date{Vers\~ao \fileversion, \filedate}
+\MakeShortVerb{\|}
+\begin{document}
+\maketitle
+\begin{abstract}
+O \textsf{canvaskit} desenha canvas de planejamento (o Business Model
+Canvas, o Value Proposition Canvas, o Lean Canvas, o Empathy Map, o
+Customer Journey Map, a SWOT, o Project Model Canvas, o Software Project
+Canvas e outros) com Ti\emph{k}Z, a partir de cart\~oes escritos no c\'odigo
+\LaTeX.  Um canvas ocupa uma p\'agina em paisagem s\'o sua, ajustada para A4 ou
+Carta, ou fica em linha numa minipage, numa figura ou numa c\'elula de
+tabela.  Os r\'otulos das regi\~oes e as perguntas-guia existem em ingl\^es e em
+portugu\^es; o texto que n\~ao cabe na sua regi\~ao diminui; cores, temas,
+variantes e idiomas s\~ao op\c{c}\~oes.
+O pacote se apoia numa pequena teoria do que \'e um canvas: oito conceitos
+primitivos, doze conceitos compostos e sete axiomas.  Todos os canvas do
+pacote s\~ao declarados com os mesmos comandos p\'ublicos que a teoria nomeia,
+e assim o usu\'ario pode declarar canvas novos do mesmo jeito.
+A Parte~\ref{part:theory} apresenta a teoria, a Parte~\ref{part:guide} o
+guia do usu\'ario e a Parte~\ref{part:reference} as refer\^encias.
+Este manual traduz a teoria e o guia do usu\'ario do manual em ingl\^es,
+\texttt{canvaskit.pdf}, que tamb\'em traz a implementa\c{c}\~ao documentada.
+\end{abstract}
+\tableofcontents
+\clearpage
+\part{Uma teoria de canvas}\label{part:theory}
+
+\section{O que \'e um canvas}
+
+Um \emph{canvas} \'e um modelo visual de uma p\'agina que divide uma quest\~ao de planejamento em regi\~oes nomeadas e pede \`as pessoas que preencham cada regi\~ao com notas curtas.  O Business Model Canvas \cite{osterwalder2010} popularizou a forma; ele descende de uma ontologia de modelos de neg\'ocio \cite{osterwalder2004}.  Seguiram-se dezenas de canvas \cite{thoring2019}, para startups \cite{maurya2012}, projetos \cite{finocchio2013}, prop\'osito \cite{dipolitto2021}, engenharia de software \cite{jacobson2012} e design de jogos \cite{taucei2019}.
+
+Um canvas tem duas faces.  Seu \emph{modelo de conte\'udo} diz quais conceitos um plano deve abordar (segmentos de clientes, proposta de valor, custos).  Seu \emph{desenho} diz onde cada conceito fica na p\'agina, como \'e rotulado, qual pergunta o orienta e como \'e colorido.  A pesquisa formalizou o modelo de conte\'udo de canvas espec\'{\i}ficos (Se\c{c}\~ao~\ref{sec:related}).  Este pacote precisa do desenho, e precisa dele para muitos canvas ao mesmo tempo; esta parte, portanto, enuncia uma teoria do desenho.  A teoria tem tr\^es usos: ela nomeia os conceitos da interface p\'ublica (Tabela~\ref{tab:api}), fixa o comportamento que o c\'odigo deve garantir (os axiomas da Se\c{c}\~ao~\ref{sec:axioms}) e classifica as variantes de um canvas (Se\c{c}\~ao~\ref{sec:transformations}).
+
+\section{Conceitos primitivos}\label{sec:primitives}
+
+Um conceito primitivo n\~ao \'e definido em termos dos demais.
+A Tabela~\ref{tab:primitives} lista os oito primitivos e a parte da interface que realiza cada um.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Conceitos primitivos.}\label{tab:primitives}
+\begin{tabular}{@{}L{19mm}L{80mm}L{48mm}@{}}
+\toprule
+Conceito & Defini\c{c}\~ao & Realizado por\\
+\midrule
+Superf\'{\i}cie & O ret\^angulo sobre o qual um canvas \'e desenhado: uma p\'agina em paisagem ou uma caixa no texto. & chaves |paper|, |mode|, |margin|, |width|,
+  |height|\\
+Grade & Um sistema de coordenadas de $g_w\times g_h$ unidades sobre a superf\'{\i}cie, com
+  $y$ crescendo para baixo. & argumentos de |\DeclareCanvasLayout|\\
+\'Area & Um ret\^angulo $(x,y,w,h)$ da grade. & coordenadas de
+  |\CanvasRegion|, |\CanvasBand|\\
+Texto & Uma cadeia de caracteres impressa pelo canvas, identificada por uma chave e fornecida em
+  um ou mais idiomas. & |\DeclareCanvasText|, |\canvaslabel|\\
+Idioma & Um c\'odigo que seleciona um valor de cada texto. & chave |lang|\\
+Cor & Uma cor nomeada. & \textsf{xcolor}, |\CanvasColor|\\
+Cart\~ao & Uma pe\c{c}a de conte\'udo escrita pelo usu\'ario. & |\card|\\
+Campo & Um valor que descreve a inst\^ancia como um todo (t\'{\i}tulo,
+  autor, data, vers\~ao). & chaves |title|, |author|, |date|,
+  |version|\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conceitos compostos}\label{sec:composed}
+
+Conceitos compostos s\~ao constru\'{\i}dos a partir de primitivos e de outros conceitos compostos.  A Tabela~\ref{tab:api} apresenta cada um com sua composi\c{c}\~ao e os comandos que o declaram ou desenham; a tabela tamb\'em \'e um mapa da interface p\'ublica.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Conceitos compostos e os comandos que os realizam.}
+\label{tab:api}
+\begin{tabular}{@{}L{19mm}L{70mm}L{58mm}@{}}
+\toprule
+Conceito & Composi\c{c}\~ao & Declarado ou desenhado por\\
+\midrule
+Regi\~ao & identificador $+$ \'area $+$ texto do r\'otulo $+$ slot de cor, opcionalmente
+  com uma pergunta-guia e uma dica & |\DeclareCanvasRegion|, |\CanvasRegion|\\
+Pergunta-guia & texto exibido dentro de uma regi\~ao vazia: a pergunta que a regi\~ao
+  responde & |guide en|, |guide pt|, |\DeclareCanvasGuide|, chave
+  |guides|\\
+Dica & texto sempre impresso no rodap\'e de uma regi\~ao & |hint en|,
+  |hint pt|, chave |hints|\\
+Faixa & \'area $+$ texto que agrupa regi\~oes sob uma pergunta (\emph{Por qu\^e?},
+  \emph{Quem?}) & |\CanvasBand|, |\CanvasHBand|\\
+Cabe\c{c}alho & \'areas que mostram o nome do canvas e os campos & |\CanvasFrame|,
+  |\CanvasName|, |\CanvasField|, |\CanvasBar|\\
+Rodap\'e & texto que credita os autores do canvas e sua licen\c{c}a &
+  |\CanvasFooter|, chave |credit|\\
+Paleta & mapa de slots e pap\'eis de cor para cores &
+  |\DeclareCanvasPalette|, chave |color|\\
+Layout & grade $+$ posicionamento de regi\~oes, faixas, cabe\c{c}alho e rodap\'e &
+  |\DeclareCanvasLayout|\\
+Variante & layout $+$ chaves de op\c{c}\~ao, possivelmente com outro tipo-alvo &
+  |\DeclareCanvasVariant|, chave |variant|\\
+Ordem de preenchimento & ordena\c{c}\~ao das regi\~oes na ordem em que s\~ao preenchidas &
+  |order=| de |\DeclareCanvasRegion|, chave |order|\\
+Geometria & tamanho da grade $+$ par\^ametros de layout para um papel &
+  |\CanvasGeometry|, |\CanvasParam|, chave |paper|\\
+Decora\c{c}\~ao & desenho que n\~ao \'e uma regi\~ao (um telhado, uma seta) &
+  |\DeclareCanvasDecoration|, chaves |decoration|, |background|\\
+Tema & paleta compartilhada por todos os tipos & |\DeclareCanvasTheme|, chave
+  |theme|\\
+Chave de inst\^ancia & op\c{c}\~ao declarada por um tipo & |\DeclareCanvasKey|\\
+Configura\c{c}\~ao & c\'odigo que deriva regi\~oes a partir das chaves de inst\^ancia (as etapas de uma
+  jornada) & |\DeclareCanvasSetup|\\
+Tipo de canvas & nome $+$ regi\~oes $+$ textos $+$ paletas $+$ variantes,
+  opcionalmente com um tipo pai & |\DeclareCanvasType|\\
+Inst\^ancia de canvas & tipo $+$ variante $+$ idioma $+$ paleta $+$ campos
+  $+$ cart\~oes & os ambientes de canvas\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Em s\'{\i}mbolos, um \emph{tipo de canvas} \'e uma tupla $T=(R,X,P,V,\pi)$ em que $R$
+\'e um conjunto finito de identificadores de regi\~ao, $X$ associa uma chave de texto e um idioma a um texto, $P$ \'e um conjunto de paletas, $V$ \'e um conjunto n\~ao vazio de variantes com uma variante padr\~ao, e $\pi$ \'e um tipo pai opcional, do qual
+$T$ herda textos e paletas.  Um \emph{layout} \'e $L=(g_w,g_h,\varphi)$
+em que $\varphi$ associa um subconjunto $R_L\subseteq R$ a \'areas da
+grade $g_w\times g_h$ e posiciona faixas, cabe\c{c}alho e rodap\'e.  Uma
+\emph{variante} \'e $v=(T',L,\kappa)$: um tipo-alvo, um layout e chaves de op\c{c}\~ao.  Uma \emph{inst\^ancia} \'e $I=(T,v,\ell,p,F,C)$ em que $\ell$ \'e um idioma, $p$ uma paleta, $F$ os campos e $C$ uma lista de cart\~oes
+$(r,t,c)$ com $r\in R$, texto $t$ e uma cor opcional $c$.  Desenhar $I$
+executa o layout de $v$ e preenche cada regi\~ao $r\in R_L$ com os cart\~oes de $C$ cuja regi\~ao \'e $r$, ou com a pergunta-guia de $r$ quando n\~ao h\'a nenhum.
+
+A Figura~\ref{fig:kg} desenha os conceitos e suas rela\c{c}\~oes como um grafo de conhecimento.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[kgcomp] (inst)  at (8,0)     {Inst\^ancia de canvas};
+\node[kgcomp] (type)  at (2,0)     {Tipo de canvas};
+\node[kgprim] (card)  at (14,0)    {Cart\~ao};
+\node[kgcomp] (var)   at (2,-2)    {Variante};
+\node[kgprim] (field) at (11,-2)   {Campo};
+\node[kgcomp] (pal)   at (0.6,-4)  {Paleta};
+\node[kgcomp] (lay)   at (4.5,-4)  {Layout};
+\node[kgcomp] (head)  at (8,-4)    {Cabe\c{c}alho};
+\node[kgprim] (col)   at (0.6,-6)  {Cor};
+\node[kgcomp] (foot)  at (2.6,-6)  {Rodap\'e};
+\node[kgcomp] (band)  at (6,-6)    {Faixa};
+\node[kgcomp] (reg)   at (10,-6)   {Regi\~ao};
+\node[kgcomp] (ord)   at (14,-6)   {Ordem de preenchimento};
+\node[kgprim] (surf)  at (1,-8)    {Superf\'{\i}cie};
+\node[kgprim] (grid)  at (4.5,-8)  {Grade};
+\node[kgprim] (area)  at (8,-8)    {\'Area};
+\node[kgcomp] (guide) at (11,-8)   {Pergunta-guia};
+\node[kgcomp] (hint)  at (13.6,-8) {Dica};
+\node[kgprim] (text)  at (9,-10)   {Texto};
+\node[kgprim] (lang)  at (13,-10)  {Idioma};
+\path[kgedge] (inst) -- node[kglab]{inst\^ancia de} (type);
+\path[kgedge] (type) to[out=150,in=210,looseness=5]
+  node[kglab,left]{especializa} (type);
+\path[kgedge] (type) -- node[kglab]{oferece} (var);
+\path[kgedge] (inst) -- node[kglab]{seleciona} (var);
+\path[kgedge] (inst) -- node[kglab]{cont\'em} (card);
+\path[kgedge] (inst) -- node[kglab]{preenche} (field);
+\path[kgedge] (var) -- node[kglab]{usa} (lay);
+\path[kgedge] (var) -- node[kglab]{colore com} (pal);
+\path[kgedge] (pal) -- node[kglab]{atribui} (col);
+\path[kgedge] (lay) -- node[kglab]{posiciona} (head);
+\path[kgedge] (lay) -- node[kglab]{posiciona} (foot);
+\path[kgedge] (lay) -- node[kglab]{posiciona} (band);
+\path[kgedge] (lay) -- node[kglab,pos=.62]{posiciona} (reg);
+\path[kgedge] (lay) -- node[kglab,pos=.3]{sobre} (grid);
+\path[kgedge] (head) -- node[kglab]{mostra} (field);
+\path[kgedge] (card) -- node[kglab,pos=.3]{em} (reg);
+\path[kgedge] (ord) -- node[kglab]{ordena} (reg);
+\path[kgedge] (band) -- node[kglab]{agrupa} (reg);
+\path[kgedge] (reg) -- node[kglab]{ocupa} (area);
+\path[kgedge] (area) -- node[kglab]{parte de} (grid);
+\path[kgedge] (grid) -- node[kglab]{divide} (surf);
+\path[kgedge] (reg) -- node[kglab]{orientada por} (guide);
+\path[kgedge] (reg) -- node[kglab,pos=.6]{mostra} (hint);
+\path[kgedge] (reg) -- node[kglab,pos=.62]{rotulada por} (text);
+\path[kgedge] (guide) -- node[kglab]{\'e um} (text);
+\path[kgedge] (hint) -- node[kglab,pos=.4]{\'e um} (text);
+\path[kgedge] (foot) -- node[kglab,pos=.35]{mostra} (text);
+\path[kgedge] (text) -- node[kglab]{em} (lang);
+\node[kgprim,anchor=west] (lp) at (0,-11.1) {primitivo};
+\node[kgcomp,anchor=west] at ([xshift=3mm]lp.east) {composto};
+\end{tikzpicture}
+\caption{Grafo de conhecimento dos conceitos de um canvas.  Os n\'os azuis s\~ao
+  primitivos, os n\'os laranja s\~ao compostos; as arestas s\~ao lidas da cauda para a
+  cabe\c{c}a (``uma inst\^ancia de canvas \emph{seleciona} uma variante'').}
+\label{fig:kg}
+\end{figure}
+
+\section{Axiomas}\label{sec:axioms}
+
+Os axiomas afirmam o que todo canvas desenhado pelo pacote satisfaz.
+Cada um \'e garantido por uma parte da implementa\c{c}\~ao, indicada entre colchetes.
+
+\begin{description}
+\item[A1 Parti\c{c}\~ao.] As regi\~oes de um layout n\~ao se sobrep\~oem, exceto quando o layout declara uma regi\~ao aninhada (o patrocinador dentro dos stakeholders do SEMAT Canvas).  [C\'odigo de layout; o espa\c{c}o entre \'areas.]
+\item[A2 Posicionamento.] Todo cart\~ao pertence a exatamente uma regi\~ao, designada pelo seu identificador ou por um alias.  Um nome desconhecido \'e um erro, nunca uma perda silenciosa.  [|\cnv@resolveregion|.]
+\item[A3 Bilinguismo.] Todo texto tem um valor em cada idioma suportado; um valor ausente recorre ao ingl\^es, e um texto ausente imprime sua chave para que a omiss\~ao fique vis\'{\i}vel.  [|\cnv@lookup|.]
+\item[A4 Identidade est\'avel.] Um identificador de regi\~ao significa a mesma coisa em todas as variantes de um tipo.  Variantes movem, dividem, acrescentam, removem ou recoloram regi\~oes, mas nunca d\~ao um novo significado a um identificador.  Por isso, os mesmos cart\~oes podem ser desenhados em qualquer variante; um cart\~ao cuja regi\~ao uma variante n\~ao desenha gera um aviso.  [|\cnv@checkdrawn|.]
+\item[A5 Conten\c{c}\~ao.] O conte\'udo nunca sai de sua regi\~ao.  O texto quebra linha; quando ainda fica alto demais, a fonte diminui em etapas at\'e 52\,\%; quando nem isso basta, o conte\'udo \'e composto com maior largura e ajustado em escala.  [|\cnv@fitcontent|.]
+\item[A6 Orienta\c{c}\~ao.] Uma regi\~ao vazia exibe sua pergunta-guia, de modo que um canvas em branco ensina como preench\^e-lo.  A chave |guides| altera isso para |always| ou |never|.  [|\cnv@regioncontent|.]
+\item[A7 Atribui\c{c}\~ao.] O canvas credita seus autores originais e sua licen\c{c}a, a menos que o usu\'ario remova o rodap\'e com |credit=false|.  [|\CanvasFooter|.]
+\end{description}
+
+\section{Transforma\c{c}\~oes entre variantes}\label{sec:transformations}
+
+Canvas mudam: autores os redesenham, usu\'arios os adaptam, e fam\'{\i}lias de canvas crescem umas a partir das outras.  Por causa do axioma~A4, uma mudan\c{c}a pode ser descrita como uma transforma\c{c}\~ao de um layout ou de um tipo que mant\'em os identificadores de regi\~ao.  Sete transforma\c{c}\~oes cobrem todas as variantes deste pacote.
+
+\begin{description}
+\item[Permuta\c{c}\~ao] reordena as mesmas regi\~oes.  As tr\^es variantes do Software Project Canvas (|original|, |stakeholders|, |problems|) partem das raz\~oes, das pessoas ou dos problemas.
+\item[Refinamento] divide uma regi\~ao em sub\'areas com seus pr\'oprios identificadores.  O Lean Canvas |current| separa alternativas existentes, o conceito de alto n\'{\i}vel e os primeiros adotantes.
+\item[Extens\~ao] acrescenta regi\~oes.  O layout HoPE |sokrates2026| acrescenta custos diretos, o que sustenta o prop\'osito e o financiamento.
+\item[Restri\c{c}\~ao] remove uma parte.  |roof=false| desenha o HoPE Canvas sem seu telhado; |header=false| e |credit=false| removem cabe\c{c}alho e rodap\'e.
+\item[Especializa\c{c}\~ao] cria um tipo filho que herda textos e a paleta e renomeia regi\~oes.  O Data Warehouse Project Canvas especializa o Software Project Canvas.
+\item[Anota\c{c}\~ao] acrescenta marcas sem alterar a estrutura: perguntas-guia em cada regi\~ao (a variante |questions| do BMC) ou selos de ordem de preenchimento (|order|).
+\item[Recolora\c{c}\~ao] altera apenas a paleta: |color=bw|, um tom como |color=teal|, ou a paleta |essence| da variante |areas| do SEMAT.
+\end{description}
+
+O mesmo vocabul\'ario descreve como canvas descendem uns dos outros (Figura~\ref{fig:family}).  O Lean Canvas adapta o Business Model Canvas substituindo quatro de suas regi\~oes; o HoPE Canvas estende um corpo semelhante ao BMC com um telhado inspirado no Ikigai; o Data Warehouse Project Canvas especializa o Software Project Canvas.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[kgfam] (lean0) at (1.7,0)  {Lean Canvas\\Maurya, 2010};
+\node[kgfam] (bmc)   at (5.7,0)  {Business Model Canvas\\Osterwalder and
+  Pigneur, 2010};
+\node[kgsrc] (iki)   at (13.4,0) {Ikigai};
+\node[kgsrc] (pmc)   at (5.7,-2.2) {Project Model Canvas\\Finocchio,
+  2013};
+\node[kgfam] (hope)  at (11.2,-2.2) {HoPE Canvas\\Dipolitto, 2021};
+\node[kgsrc] (wh)    at (1.7,-4.4) {Perguntas 5W2H};
+\node[kgfam] (spc)   at (5.7,-4.4) {Software Project Canvas\\Xex\'eo,
+  2021};
+\node[kgfam] (hope26) at (11.2,-4.4) {HoPE Canvas\\layout 2026};
+\node[kgfam] (dw)    at (3.7,-6.6) {Data Warehouse Project Canvas,
+  2021};
+\node[kgfam] (ds)    at (7.9,-6.6) {Data Science Canvas\\Xex\'eo, 2022};
+\node[kgsrc] (ess)   at (1.7,-8.8) {N\'ucleo Essence\\OMG, 2014};
+\node[kgfam] (semat) at (5.7,-8.8) {SEMAT Canvas\\Xex\'eo, 2016};
+\node[kgsrc] (mda)   at (9.7,-8.8) {Framework MDA\\Hunicke et al., 2004};
+\node[kgfam] (endo)  at (13.4,-8.8) {ENDO-GDC\\Taucei e Xex\'eo,
+  2019};
+\node[kgfam] (vpc)   at (9.7,0)   {Value Proposition Canvas\\2014};
+\node[kgfam] (pmcd)  at (1.7,-2.2) {Project Model Canvas\\(desenhado)};
+\path[kgedge] (lean0) -- node[kglab]{adapta} (bmc);
+\path[kgedge] (pmc) -- node[kglab]{adapta} (bmc);
+\path[kgedge] (hope) -- node[kglab]{corpo adapta} (bmc);
+\path[kgedge] (hope) -- node[kglab]{teto de} (iki);
+\path[kgedge] (spc) -- node[kglab]{inspirado em} (pmc);
+\path[kgedge] (spc) -- node[kglab]{faixas pedem} (wh);
+\path[kgedge] (hope26) -- node[kglab]{variante de} (hope);
+\path[kgedge] (dw) -- node[kglab]{especializa} (spc);
+\path[kgedge] (ds) -- node[kglab]{compartilha faixas} (spc);
+\path[kgedge] (semat) -- node[kglab]{alfas de} (ess);
+\path[kgedge] (endo) -- node[kglab]{regi\~oes de} (mda);
+\path[kgedge] (vpc) -- node[kglab]{amplia} (bmc);
+\path[kgedge] (pmcd) -- node[kglab]{desenha} (pmc);
+\node[kgfam,anchor=west,text width=] (lf) at (8.6,-11) {desenhado pelo
+  pacote};
+\node[kgsrc,anchor=west,text width=] at ([xshift=3mm]lf.east) {fonte};
+\end{tikzpicture}
+\caption{A fam\'{\i}lia de canvas deste pacote e suas fontes.  O Empathy Map, o Customer
+  Journey Map e a SWOT v\^em de outras tradi\c{c}\~oes (design thinking, service
+  design, planejamento estrat\'egico) e n\~ao s\~ao desenhados.}
+\label{fig:family}
+\end{figure}
+
+\section{Uma gram\'atica de canvas}\label{sec:grammar}
+
+A teoria produz uma pequena gram\'atica.  Um documento declara tipos de canvas e depois escreve inst\^ancias deles; as declara\c{c}\~oes s\~ao as mesmas para os canvas embutidos e para os novos (Se\c{c}\~ao~\ref{sec:declare}).
+
+\begin{verbatim}
+type      ::= \DeclareCanvasType{id}{type-keys}
+              key* setup? region+ palette* decoration* layout+
+              variant* geometry*
+texts     ::= \DeclareCanvasLabels{type}{lang}{key=text, ...}
+              \DeclareCanvasGuides{type}{lang}{region=text, ...}
+region    ::= \DeclareCanvasRegion[alias, order, label/guide/hint lang]
+                {type}{id}
+geometry  ::= \CanvasGeometry[variant]{type}{paper}{gw, gh, params}
+palette   ::= \DeclareCanvasPalette{type}{name}{slot-or-role*}
+layout    ::= \DeclareCanvasLayout{type}{name}{gw}{gh}{drawing}
+drawing   ::= frame? (\CanvasRegion | \CanvasBand | \CanvasBar
+                | \CanvasField | \CanvasName | \CanvasText | TikZ)*
+              \CanvasFooter?
+variant   ::= \DeclareCanvasVariant{type}{name}{target}{layout}{keys}
+instance  ::= \begin{env}[keys] card* \end{env}
+card      ::= \card[colour | color=, stage=]{region-or-alias}{text}
+\end{verbatim}
+
+\section{Trabalhos relacionados}\label{sec:related}
+
+\paragraph{Canvas como ontologias.}  O Business Model Canvas \'e a face visual da Business Model Ontology, que define nove blocos de constru\c{c}\~ao e suas rela\c{c}\~oes \cite{osterwalder2004,osterwalder2010}.  Gordijn, Osterwalder e Pigneur compararam essa ontologia com o e3value \cite{gordijn2005}; Meertens et al.\ e Iacob et al.\ mapearam o canvas para o ArchiMate, para conectar modelos de neg\'ocio \`a arquitetura empresarial \cite{meertens2012,iacob2014}.  Esses trabalhos formalizam o conte\'udo de um canvas, n\~ao o seu desenho.
+
+\paragraph{Metamodelos de canvas.}  Veiga, Kudo e Bulc\~ao-Neto examinaram v\'arios canvas, extra\'{\i}ram seus elementos comuns e propuseram o MM4Canvas, um metamodelo gen\'erico de canvas baseado no OMG Meta Object Facility \cite{veiga2024}.  Benkeltoum construiu um metamodelo UML do Business Model Canvas e o usou para gerar uma ferramenta de modelagem espec\'{\i}fica de dom\'{\i}nio \cite{benkeltoum2026}.  Ambos tratam o canvas como um modelo a ser editado e analisado; como o canvas \'e disposto na p\'agina pertence \`a ferramenta.
+
+\paragraph{Teorias de design de canvas.}  Avdiji et al.\ propuseram uma teoria de design para \emph{ferramentas de investiga\c{c}\~ao visual}, a classe de artefatos \`a qual pertencem os canvas \cite{avdiji2020}.  M\"oller e Steffen derivaram uma taxonomia das op\c{c}\~oes de design dessas ferramentas a partir de 39 exemplos \cite{moller2022}.  Thoring, Mueller e Badke-Schaub analisaram 123 canvas de inova\c{c}\~ao e descreveram seu espa\c{c}o de design com uma caixa morfol\'ogica \cite{thoring2019}.  Fritscher e Pigneur discutiram o suporte computacional ao Business Model Canvas como um compromisso entre criatividade e restri\c{c}\~oes \cite{fritscher2010}.  Os princ\'{\i}pios de Moody para nota\c{c}\~oes visuais \cite{moody2009} explicam por que r\'otulos, cores e posi\c{c}\~ao importam para ler um canvas de relance.
+
+\paragraph{Lacuna.}  At\'e onde sabemos, nenhum trabalho publicado oferece um relato declarativo e execut\'avel de como um canvas \'e \emph{desenhado}: suas regi\~oes em uma grade, seus r\'otulos e perguntas-guia em v\'arios idiomas, suas paletas e as transforma\c{c}\~oes que relacionam as variantes de um canvas ou os canvas de uma fam\'{\i}lia.  A teoria desta parte preenche essa lacuna no n\'{\i}vel de um pacote de composi\c{c}\~ao tipogr\'afica.  Ela complementa os metamodelos de conte\'udo: um identificador de regi\~ao deste pacote corresponde a um conceito desse metamodelo, e a gram\'atica da Se\c{c}\~ao~\ref{sec:grammar} poderia ser gerada a partir de um deles.
+
+\clearpage
+\part{Guia do usu\'ario}\label{part:guide}
+
+\section{In\'{\i}cio r\'apido}
+
+Carregue o pacote e escreva um ambiente por canvas.  Cada |\card|
+nomeia uma regi\~ao e fornece o texto de uma nota.  Por padr\~ao, um canvas
+recebe uma p\'agina em paisagem pr\'opria, com margens de 10\,mm.
+
+\begin{verbatim}
+\documentclass{article}
+\usepackage{canvaskit}
+\begin{document}
+\begin{bmc}[title=Compartilhamento de bicicletas urbanas,author=Equipe A,date=2026-12-02]
+  \card{segments}{Pessoas que se deslocam sem carro}
+  \card{value}{Uma bicicleta a cinco minutos de casa}
+  \card{channels}{Aplicativo e estacoes de acoplamento}
+  \card{revenue}{Passe mensal}
+\end{bmc}
+\end{document}
+\end{verbatim}
+
+O documento pode estar em retrato: a p\'agina do canvas \'e girada, e a
+p\'agina do PDF recebe |/Rotate 90| para que os visualizadores a mostrem
+na posi\c{c}\~ao correta, como ocorre com \textsf{pdflscape}.  As regi\~oes sem
+cart\~oes mostram a sua pergunta-guia em cinza.  Dentro de um minipage,
+de uma figura ou de uma c\'elula de tabela, ou com |[inline]|, o canvas \'e
+desenhado no texto, na largura da linha.  Este manual usa canvas em
+linha; os arquivos |canvaskit-examples-a4.pdf| e
+|canvaskit-examples-letter.pdf| mostram todos os canvas em p\'aginas
+inteiras.
+
+\begin{bmc}[inline,title=Compartilhamento de bicicletas urbanas,author=Equipe A,date=2026-12-02]
+  \card{segments}{Pessoas que se deslocam sem carro}
+  \card{value}{Uma bicicleta a cinco minutos de casa}
+  \card{channels}{Aplicativo e esta\c{c}\~oes de acoplamento}
+  \card{revenue}{Passe mensal}
+\end{bmc}
+
+O pacote requer \textsf{tikz} (e, portanto, \textsf{xcolor} e
+\textsf{pgfkeys}) e \textsf{graphicx}, e funciona com pdf\LaTeX,
+Lua\LaTeX\ e Xe\LaTeX.  Ele \'e gerado a partir de |canvaskit.dtx| por
+|tex canvaskit.ins|, que escreve |canvaskit.sty|, um
+|canvaskit-|\meta{canvas}|.def| por canvas e um
+|canvaskit-|\meta{lang}|.ldf| por idioma.
+
+\section{Ambientes e cart\~oes}
+
+\DescribeEnv{bmc}
+\DescribeEnv{leancanvas}
+\DescribeEnv{spc}
+\DescribeEnv{dwcanvas}
+\DescribeEnv{dscanvas}
+\DescribeEnv{hopecanvas}
+\DescribeEnv{sematcanvas}
+\DescribeEnv{endogdc}
+\DescribeEnv{vpc}
+\DescribeEnv{empathymap}
+\DescribeEnv{journeymap}
+\DescribeEnv{swot}
+\DescribeEnv{pmcanvas}
+Cada canvas embutido tem seu pr\'oprio ambiente (Tabela~\ref{tab:types}).
+O arquivo de um canvas \'e lido na primeira vez que o seu ambiente \'e
+usado, de modo que um documento paga apenas pelos canvas que desenha.
+|\usecanvas|\marg{list} ou uma op\c{c}\~ao do pacote
+(|\usepackage[vpc,swot]{canvaskit}|) os l\^e no pre\^ambulo;
+|\usecanvas{all}| l\^e todos os canvas embutidos.
+
+\DescribeEnv{canvas}
+O ambiente gen\'erico desenha qualquer tipo declarado, inclusive tipos
+cujo nome de ambiente j\'a esteja ocupado por outro pacote:
+|\begin{canvas}|\oarg{keys}\marg{type}\oarg{keys}.  Ele l\^e o arquivo do
+tipo, se necess\'ario.
+
+\DescribeMacro{\usecanvas}
+|\usecanvas|\marg{list} l\^e |canvaskit-|\meta{name}|.def| para cada
+nome.  \'E tamb\'em assim que se carrega um canvas pr\'oprio
+(Se\c{c}\~ao~\ref{sec:own}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Tipos de canvas, ambientes e variantes.}\label{tab:types}
+\begin{tabular}{@{}lllL{50mm}@{}}
+\toprule
+Tipo & Ambiente & Canvas & Variantes\\
+\midrule
+|bmc| & |bmc| & Business Model Canvas & \canvasvariants{bmc}\\
+|lean| & |leancanvas| & Lean Canvas & \canvasvariants{lean}\\
+|spc| & |spc| & Software Project Canvas & \canvasvariants{spc}\\
+|dw| & |dwcanvas| & Data Warehouse Project Canvas & \canvasvariants{dw}\\
+|ds| & |dscanvas| & Data Science Canvas & \canvasvariants{ds}\\
+|hope| & |hopecanvas| & HoPE Canvas & \canvasvariants{hope}\\
+|semat| & |sematcanvas| & SEMAT Canvas & \canvasvariants{semat}\\
+|endogdc| & |endogdc| & ENDO-GDC & \canvasvariants{endogdc}\\
+|vpc| & |vpc| & Value Proposition Canvas & \canvasvariants{vpc}\\
+|empathy| & |empathymap| & Empathy Map & \canvasvariants{empathy}\\
+|cjm| & |journeymap| & Customer Journey Map & \canvasvariants{cjm}\\
+|swot| & |swot| & SWOT (FOFA) & \canvasvariants{swot}\\
+|pmc| & |pmcanvas| & Project Model Canvas & \canvasvariants{pmc}\\
+|team| & |teamcanvas| & Team Canvas (exemplo) & \canvasvariants{team}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\DescribeMacro{\card}
+|\card|\oarg{options}\marg{region}\marg{text} adiciona um cart\~ao a uma
+regi\~ao.  A regi\~ao \'e um identificador ou um apelido, em qualquer
+caixa e com ou sem espa\c{c}os: |\card{Key Partners}{...}|,
+|\card{keypartners}{...}| e |\card{partners}{...}| s\~ao a mesma regi\~ao;
+apelidos em portugu\^es, como |\card{parcerias}{...}|, tamb\'em funcionam.
+As tabelas da Se\c{c}\~ao~\ref{sec:canvases} listam os identificadores e os
+apelidos.  O texto pode conter par\'agrafos, listas e f\'ormulas.  A op\c{c}\~ao
+\'e uma cor (qualquer express\~ao do \textsf{xcolor}, |\card[red]{...}|)
+ou uma lista de chaves com |color| e |stage|; |stage| nomeia a coluna
+de um mapa da jornada (Se\c{c}\~ao~\ref{sec:cjm}).
+
+\DescribeMacro{\canvascard}
+|\card| existe apenas dentro de um canvas.  |\canvascard| \'e um sin\^onimo
+para documentos nos quais outro pacote define |\card|.  Os cart\~oes
+aparecem na ordem em que s\~ao escritos.
+
+\subsection{Estilos de cart\~ao}
+
+A chave |style| escolhe a apar\^encia dos cart\~oes: |list| (marcadores, o
+padr\~ao), |plain| (par\'agrafos) ou |notes| (notas adesivas, o padr\~ao do
+HoPE Canvas).  A chave |notecolor| define a cor das notas.
+
+\begin{verbatim}
+\begin{leancanvas}[style=notes,notecolor=yellow!30,header=false]
+  \card{problem}{A matricula leva uma semana}
+  \card[green!25]{solution}{Matricula online}
+\end{leancanvas}
+\end{verbatim}
+
+\subsection{Texto que n\~ao cabe}
+
+Cada regi\~ao reduz o pr\'oprio texto quando ele fica alto ou largo demais,
+em etapas at\'e 52\,\% do tamanho-base, e depois o escala (axioma A5).
+As demais regi\~oes mant\^em o seu tamanho.  O tamanho-base acompanha o
+tamanho do canvas: cerca de 9\,pt em uma p\'agina A4 em paisagem e 5\,pt
+na largura deste manual, nunca menos que |minfontsize| (4\,pt).  A
+chave |fontsize| fixa o tamanho-base, e a chave |font| seleciona a
+fam\'{\i}lia (padr\~ao |\sffamily|).
+
+\section{Tamanho do papel, modos p\'agina e em linha}\label{sec:paper}
+
+\subsection{Dois tamanhos de papel}
+
+A4 e US Letter t\^em propor\c{c}\~oes diferentes (1,414 e 1,294 na orienta\c{c}\~ao
+paisagem).  Ampliar ou reduzir um mesmo desenho para os dois pap\'eis
+desperdi\c{c}a espa\c{c}o ou comprime as regi\~oes; por isso, cada canvas
+embutido tem duas geometrias ajustadas, uma por papel: o tamanho da sua
+grade e os par\^ametros do seu layout (a altura da linha inferior do BMC,
+o tamanho do c\'{\i}rculo da persona no Empathy Map).  A chave |paper|
+seleciona a geometria:
+\begin{description}
+\item[|paper=auto|] (padr\~ao) escolhe o papel cujas propor\c{c}\~oes s\~ao mais
+  pr\'oximas das da p\'agina atual;
+\item[|paper=a4|, |paper=letter|] for\c{c}a uma geometria (|a4| e |letter|
+  s\~ao atalhos).
+\end{description}
+Um canvas sem geometria para o papel \'e desenhado com a grade do seu
+layout, ajustada \`a p\'agina; nada quebra, apenas fica menos ajustado.
+
+\subsection{Modo p\'agina}
+
+No modo p\'agina (|mode=page| ou |page|), o canvas recebe uma p\'agina
+pr\'opria: a p\'agina atual \'e encerrada, o canvas preenche a p\'agina em
+paisagem, descontada a |margin| (padr\~ao 10\,mm) em cada lado, e o estilo
+de p\'agina \'e |empty|.  Em um documento em retrato, o canvas \'e girado em
+90 graus e a p\'agina recebe |/Rotate 90| (pelo gerenciamento de PDF do
+\LaTeX\ quando ele est\'a ativo, |\pdfpageattr| sob pdf\TeX,
+|\pdfvariable pageattr| sob Lua\TeX\ e um |\special| sob Xe\TeX), de
+modo que o leitor o v\^e na posi\c{c}\~ao correta e as demais p\'aginas
+continuam em retrato.  Em um documento em paisagem, o canvas \'e
+posicionado como est\'a.  N\~ao \'e necess\'aria nenhuma altera\c{c}\~ao do
+\textsf{geometry}.
+
+\subsection{Modo em linha}
+
+No modo em linha (|mode=inline| ou |inline|), o canvas \'e uma caixa no
+texto, t\~ao larga quanto |\linewidth| ou |width| e t\~ao alta quanto as
+propor\c{c}\~oes de sua geometria determinarem, nunca mais alta que
+|\textheight|.  Ele nunca se quebra entre p\'aginas, por isso funciona em
+um minipage, em uma figura, em uma c\'elula de tabela, em um documento de
+duas colunas e em um \textsf{tcolorbox}.  |mode=auto| (o padr\~ao)
+escolhe o modo em linha dentro de uma caixa (|\ifinner| do \TeX: um
+minipage, um flutuante, um parbox, uma c\'elula) ou quando |width| ou
+|height| \'e informado, e o modo p\'agina nos demais casos.
+
+\begin{verbatim}
+\noindent
+\begin{minipage}[c]{.48\textwidth}
+  \begin{swot}\card{s}{Marca forte}\card{t}{Novos concorrentes}\end{swot}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\textwidth}
+  A analise a esquerda ...
+\end{minipage}
+
+\begin{figure}[htbp]
+  \begin{vpc}[variant=profile]\card{jobs}{Deslocamento}\end{vpc}
+  \caption{Perfil do cliente.}
+\end{figure}
+\end{verbatim}
+
+\noindent
+\begin{minipage}[c]{.48\textwidth}
+  \begin{swot}\card{s}{Marca forte}\card{t}{Novos concorrentes}\end{swot}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\textwidth}
+  A an\'alise SWOT \`a esquerda \'e desenhada em um minipage de 48\,\% da
+  largura do texto.  Sua fonte \'e pequena (cerca de 4\,pt), de modo que
+  canvas em linha t\~ao estreitos comportam poucos cart\~oes, e curtos;
+  |minfontsize| mant\'em o texto leg\'{\i}vel, e as regi\~oes escalam o seu
+  texto quando ele n\~ao cabe.
+\end{minipage}
+
+\section{Op\c{c}\~oes}\label{sec:options}
+
+As op\c{c}\~oes s\~ao chaves passadas ao ambiente, a |\canvaskitset| (para
+todos os canvas seguintes) ou a |\usepackage| (para todo o documento).
+A Tabela~\ref{tab:options} as lista.  Um arquivo de canvas pode
+declarar chaves adicionais (|stages| e |emotions| do mapa da jornada,
+|axes| do SWOT).
+
+\DescribeMacro{\canvaskitset}
+|\canvaskitset|\marg{keys} define chaves para os canvas que seguem, no
+grupo atual.  Chaves expl\'{\i}citas de um ambiente prevalecem sobre
+|\canvaskitset|, que prevalece sobre as op\c{c}\~oes do tipo de canvas.
+
+\begin{longtable}{@{}L{22mm}L{34mm}L{16mm}L{71mm}@{}}
+\caption{Op\c{c}\~oes.}\label{tab:options}\\
+\toprule
+Chave & Valores & Padr\~ao & Significado\\
+\midrule\endfirsthead
+\toprule
+Chave & Valores & Padr\~ao & Significado\\
+\midrule\endhead
+\bottomrule\endfoot
+|lang|, |language| & |en|, |pt|, qualquer c\'odigo, |auto| & |auto| & Idioma
+  dos r\'otulos e das perguntas-guia.  |auto| adota o portugu\^es quando o
+  idioma atual do \textsf{babel} ou do \textsf{polyglossia} \'e o
+  portugu\^es.  As chaves |en|, |english|, |pt|, |portuguese| e
+  |brazilian| s\~ao atalhos.\\
+|variant| & um nome de variante & padr\~ao do tipo & Layout e configura\c{c}\~oes do
+  canvas (Se\c{c}\~ao~\ref{sec:variants}).\\
+|color|, |colour| & |default|, uma paleta, uma cor & |default| & Paleta do
+  tipo, ou um tom (Se\c{c}\~ao~\ref{sec:colours}).\\
+|theme| & |default|, |bw|, |gray|, um tema declarado & |default| &
+  Paleta compartilhada por todos os canvas.  |bw| \'e um atalho para
+  |theme=bw|.\\
+|paper| & |auto|, |a4|, |letter| & |auto| & Geometria
+  (Se\c{c}\~ao~\ref{sec:paper}).\\
+|mode| & |auto|, |page|, |inline| & |auto| & P\'agina pr\'opria ou no texto.
+  |page| e |inline| s\~ao atalhos.\\
+|margin| & uma dimens\~ao & |10mm| & Margem da p\'agina do canvas.\\
+|width| & |auto|, uma dimens\~ao & |auto| & Largura de um canvas em linha
+  (|auto|: |\linewidth|).  Inform\'a-la seleciona o modo em linha.\\
+|height| & |auto|, uma dimens\~ao & |auto| & Altura de um canvas em linha
+  (|auto|: a partir da geometria).\\
+|fontsize| & |auto|, uma dimens\~ao & |auto| & Tamanho-base da fonte.\\
+|minfontsize| & uma dimens\~ao & |4pt| & Menor tamanho-base autom\'atico.\\
+|font| & comandos de fonte & |\sffamily| & Fonte do canvas.\\
+|gap| & |auto|, uma dimens\~ao & |auto| & Espa\c{c}o entre as regi\~oes.\\
+|guides| & |auto|, |always|, |never| & |auto| & Quando imprimir as
+  perguntas-guia (axioma A6).\\
+|hints| & |true|, |false| & |true| & Imprime as dicas no rodap\'e das
+  regi\~oes dos canvas Xex\'eo.\\
+|style| & |list|, |plain|, |notes| & |list| & Estilo dos cart\~oes.\\
+|notecolor| & uma cor & paleta & Cor das notas adesivas.\\
+|title|, |project| & texto & vazio & T\'{\i}tulo do plano (cabe\c{c}alho).\\
+|author| & texto & vazio & Autor (cabe\c{c}alho).\\
+|date| & texto & vazio & Data ou data de lan\c{c}amento (cabe\c{c}alho).\\
+|version| & texto & vazio & Vers\~ao ou itera\c{c}\~ao (cabe\c{c}alho).\\
+|header| & |true|, |false| & |true| & Desenha o cabe\c{c}alho.\\
+|credit| & |true|, |false| & |true| & Desenha o rodap\'e de atribui\c{c}\~ao
+  (axioma A7).\\
+|order| & |true|, |false| & |false| & Desenha os selos de ordem de
+  preenchimento.\\
+|roof| & |true|, |false| & |true| & Desenha o telhado do HoPE Canvas.\\
+|border| & |true|, |false| & |false| & Emoldura todo o canvas.\\
+|background|, |decoration| & c\'odigo Ti\emph{k}Z & vazio & Desenhado antes
+  ou depois do layout, em coordenadas da grade.\\
+\end{longtable}
+
+\section{Idiomas}
+
+Todo r\'otulo, pergunta-guia, dica e cr\'edito existe em ingl\^es e em
+portugu\^es, nos arquivos |canvaskit-en.ldf| e |canvaskit-pt.ldf|.  Com
+|lang=auto|, o idioma segue o \textsf{babel} ou o \textsf{polyglossia},
+de modo que um documento em portugu\^es recebe canvas em portugu\^es.  Um
+arquivo de idioma \'e lido na primeira vez que um canvas o utiliza; um
+idioma sem arquivo recorre ao texto em ingl\^es, texto a texto (axioma
+A3).
+
+\DescribeMacro{\canvaslabel}
+\DescribeMacro{\canvasguide}
+|\canvaslabel|\marg{type}\marg{key}\marg{lang}\marg{text} e
+|\canvasguide|\marg{type}\marg{region}\marg{lang}\marg{text} alteram um
+r\'otulo ou uma pergunta-guia, ou acrescentam um idioma:
+
+\begin{verbatim}
+\canvaslabel{bmc}{partners}{es}{Socios clave}
+\canvaslabel{bmc}{segments}{es}{Segmentos de clientes}
+\begin{bmc}[lang=es] ... \end{bmc}
+\end{verbatim}
+
+Um idioma completamente novo vai em um arquivo
+|canvaskit-|\meta{lang}|.ldf|, com |\DeclareCanvasLabels| e
+|\DeclareCanvasGuides| (Se\c{c}\~ao~\ref{sec:declare}); copie
+|canvaskit-en.ldf| e traduza-o.
+
+\section{Cores, paletas e temas}\label{sec:colours}
+
+Cada canvas tem uma paleta padr\~ao extra\'{\i}da do seu p\^oster publicado.
+Tr\^es chaves a alteram, aplicadas nesta ordem: a paleta do tipo, depois
+|theme|, depois |color|, depois |notecolor|.
+\begin{itemize}
+\item |theme=bw| imprime bem em preto e branco; |theme=gray| usa regi\~oes
+  em cinza claro com linhas brancas.  Os temas s\~ao compartilhados por
+  todos os canvas.
+\item |color=|\meta{palette} seleciona outra paleta do tipo, como
+  |essence| para o SEMAT Canvas;
+\item qualquer outro valor de |color| \'e uma cor do \textsf{xcolor} que
+  tinge todo o canvas: |color=teal|, |color=blue!70!black|.
+\end{itemize}
+
+\begin{bmc}[inline,color=teal,header=false,credit=false,guides=never]
+  \card{value}{O mesmo canvas, tingido com \texttt{color=teal}}
+\end{bmc}
+
+\DescribeMacro{\CanvasColor}
+\DescribeMacro{\CanvasSlot}
+As paletas atribuem cores a \emph{pap\'eis} (|line|, |title|, |text|,
+|guide|, |head|, |headtext|, |bandtext|, |name|, |field|, |fieldline|,
+|roof|, |roofline|, |accent|, |note|, |bullet|, |badge|, |bg|, |good|,
+|bad|) e a dez \emph{slots} 0--9, cada um formado por um par de
+preenchimento claro e cor de faixa forte.  Dentro de uma paleta ou de
+um tema, |\CanvasColor|\marg{role}\marg{colour} e
+|\CanvasSlot|\marg{n}\marg{fill}\marg{band} os definem;
+|\CanvasColorHTML| e |\CanvasSlotHTML| recebem c\'odigos HTML.
+
+\section{Variantes}\label{sec:variants}
+
+Uma variante \'e um layout mais configura\c{c}\~oes (Se\c{c}\~ao~\ref{sec:transformations}).
+|variant=|\meta{name} seleciona-a; a Tabela~\ref{tab:types} lista as
+variantes, e apelidos como |default| ou |original| s\~ao aceitos.  Pelo
+axioma A4, os mesmos cart\~oes podem ser desenhados em todas as variantes:
+para ver o Software Project Canvas partindo das partes
+interessadas, altere apenas a variante.
+
+\begin{verbatim}
+\begin{spc}[variant=stakeholders] ... \end{spc}
+\begin{spc}[variant=problems] ... \end{spc}
+\end{verbatim}
+
+\section{Os canvas}\label{sec:canvases}
+
+Cada se\c{c}\~ao abaixo credita o canvas, lista suas regi\~oes com identificadores,
+r\'otulos e apelidos, e desenha um pequeno exemplo em linha.  As
+perguntas-guia s\~ao par\'afrases curtas escritas para este pacote; elas n\~ao
+reproduzem o texto dos cartazes originais.  A Se\c{c}\~ao~\ref{sec:credits}
+resume autores e licen\c{c}as.
+
+\subsection{Business Model Canvas}
+
+O Business Model Canvas foi criado por Alexander Osterwalder e Yves
+Pigneur \cite{osterwalder2004,osterwalder2010} e \'e publicado pela
+Strategyzer AG sob a licen\c{c}a Creative Commons Attribution-ShareAlike 3.0.
+O pacote desenha o cartaz padr\~ao: cabe\c{c}alho com os campos
+\emph{Projetado para}, \emph{Projetado por}, \emph{Data} e
+\emph{Itera\c{c}\~ao}, nove regi\~oes e a ordem de preenchimento do livro
+(|order|).  A variante |questions| imprime as perguntas-guia mesmo nas
+regi\~oes preenchidas.
+
+\begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+\toprule Identificador & Ingl\^es & Portugu\^es & Apelidos\\
+\midrule\endhead
+\canvasregionrows{bmc}
+\bottomrule
+\end{longtable}
+
+\begin{verbatim}
+\begin{bmc}[lang=pt,order,title=Bicicletas compartilhadas]
+  \card{segmentos}{Quem vai ao trabalho sem carro}
+  \card{proposta}{Uma bicicleta a cinco minutos de casa}
+\end{bmc}
+\end{verbatim}
+\begin{bmc}[inline,lang=pt,order,title=Bicicletas compartilhadas]
+  \card{segmentos}{Quem vai ao trabalho sem carro}
+  \card{proposta}{Uma bicicleta a cinco minutos de casa}
+\end{bmc}
+
+\subsection{Lean Canvas}
+
+O Lean Canvas foi criado por Ash Maurya \cite{maurya2012} como uma
+adapta\c{c}\~ao do Business Model Canvas e \'e publicado pela LeanStack sob a
+licen\c{c}a Creative Commons Attribution-ShareAlike 3.0.  A variante
+|classic| (apelidos |default|, |original|, |2010|) tem as nove regi\~oes do
+cartaz original; a variante |current| (apelidos |new|, |leanstack|)
+acrescenta os subcampos tracejados do cartaz atual: alternativas
+existentes sob o problema, o conceito de alto n\'{\i}vel sob a proposta \'unica
+de valor e os primeiros adotantes sob os segmentos de clientes.
+
+\begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+\toprule Identificador & Ingl\^es & Portugu\^es & Apelidos\\
+\midrule\endhead
+\canvasregionrows{lean}
+\bottomrule
+\end{longtable}
+
+\begin{verbatim}
+\begin{leancanvas}[variant=current,order]
+  \card{problem}{A matricula leva uma semana}
+  \card{alternatives}{Formularios em papel}
+  \card{earlyadopters}{Alunos do noturno}
+\end{leancanvas}
+\end{verbatim}
+\begin{leancanvas}[inline,variant=current,order]
+  \card{problem}{A matr\'{\i}cula leva uma semana}
+  \card{alternatives}{Formul\'arios em papel}
+  \card{earlyadopters}{Alunos do noturno}
+\end{leancanvas}
+
+\subsection{Software Project Canvas}
+
+O Software Project Canvas \textcopyright\ 2021 por Geraldo Xex\'eo \'e
+licenciado sob a licen\c{c}a Creative Commons Attribution-ShareAlike 4.0; o
+desenho original \'e de Yasmin Lima.  Faixas coloridas agrupam as regi\~oes
+sob as perguntas \emph{Por qu\^e? O qu\^e? Quem? Como? Quando? Quanto?}; pequenas
+dicas no rodap\'e de cada regi\~ao dizem o que escrever.  As variantes
+permutam as colunas: |original| come\c{c}a com as raz\~oes, |stakeholders|
+com as pessoas, |problems| com os problemas.  A variante |datawarehouse|
+desenha o Data Warehouse Project Canvas.  Sua rela\c{c}\~ao com o Project Model
+Canvas \'e descrita na Se\c{c}\~ao~\ref{sec:pmc}.
+
+\begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+\toprule Identificador & Ingl\^es & Portugu\^es & Apelidos\\
+\midrule\endhead
+\canvasregionrows{spc}
+\bottomrule
+\end{longtable}
+
+\begin{verbatim}
+\begin{spc}[lang=pt,title=Matricula online,date=marco de 2027]
+  \card{problems}{Filas na secretaria}
+  \card{goals}{Matricula em um dia}
+\end{spc}
+\end{verbatim}
+\begin{spc}[inline,lang=pt,title=Matr\'{\i}cula online,date=mar\c{c}o de 2027]
+  \card{problems}{Filas na secretaria}
+  \card{goals}{Matr\'{\i}cula em um dia}
+\end{spc}
+
+\subsection{Data Warehouse Project Canvas}
+
+O Data Warehouse Project Canvas \textcopyright\ 2021 por Geraldo Xex\'eo
+\'e licenciado sob a licen\c{c}a Creative Commons Attribution-ShareAlike 4.0;
+o desenho original \'e de Yasmin Lima.  Ele especializa o Software Project
+Canvas: as mesmas faixas e a mesma paleta, com regi\~oes para sistemas de
+origem, demandas de BI e equipe.  |\begin{dwcanvas}| e
+|\begin{spc}[variant=datawarehouse]| desenham-no.
+
+\begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+\toprule Identificador & Ingl\^es & Portugu\^es & Apelidos\\
+\midrule\endhead
+\canvasregionrows{dw}
+\bottomrule
+\end{longtable}
+
+\begin{verbatim}
+\begin{dwcanvas}[title=Sucesso do estudante]
+  \card{bi}{Evasao por curso e periodo}
+  \card{sources}{Registros academicos}
+\end{dwcanvas}
+\end{verbatim}
+\begin{dwcanvas}[inline,title=Sucesso do estudante]
+  \card{bi}{Evas\~ao por curso e per\'{\i}odo}
+  \card{sources}{Registros acad\^emicos}
+\end{dwcanvas}
+
+\subsection{Data Science Canvas}
+
+O Data Science Canvas \textcopyright\ 2022 por Geraldo Xex\'eo \'e
+licenciado sob a licen\c{c}a Creative Commons Attribution-ShareAlike 4.0; o
+desenho original \'e de Yasmin Lima.  Ele compartilha as faixas do Software
+Project Canvas e pergunta quem precisa da an\'alise, qual problema ela
+resolve, quais dados s\~ao necess\'arios e de onde v\^em, como os resultados
+s\~ao apresentados e quando s\~ao entregues.
+
+\begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+\toprule Identificador & Ingl\^es & Portugu\^es & Apelidos\\
+\midrule\endhead
+\canvasregionrows{ds}
+\bottomrule
+\end{longtable}
+
+\begin{verbatim}
+\begin{dscanvas}[title=Previsao de evasao]
+  \card{problems}{Quais alunos provavelmente vao abandonar o curso?}
+  \card{sources}{Matriculas e notas, 2015--2026}
+\end{dscanvas}
+\end{verbatim}
+\begin{dscanvas}[inline,title=Previs\~ao de evas\~ao]
+  \card{problems}{Quais alunos provavelmente v\~ao abandonar o curso?}
+  \card{sources}{Matr\'{\i}culas e notas, 2015--2026}
+\end{dscanvas}
+
+\subsection{HoPE Canvas}
+
+O HoPE Canvas (House of Purpose Expression) foi criado por Claudio
+Dipolitto \cite{dipolitto2021}.  Ele desenha um projeto como uma casa: um
+telhado inspirado no Ikigai (o que o mundo precisa, o que sabemos fazer,
+o que amamos) produz um prop\'osito e um projeto; o corpo abaixo adapta o
+Business Model Canvas ao valor coletivo.  A publica\c{c}\~ao original n\~ao
+informa licen\c{c}a; o pacote desenha o layout com cr\'edito ao seu autor e n\~ao
+reivindica direitos sobre ele.  A variante |original| segue o canvas
+publicado; a variante |sokrates2026| \'e o layout usado pelo projeto
+SokratesAI em 2026, com uma base de cinco regi\~oes.  O telhado \'e uma
+decora\c{c}\~ao (Se\c{c}\~ao~\ref{sec:own}); |roof=false| o omite.  Por padr\~ao, os
+cart\~oes s\~ao notas adesivas.
+
+\begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+\toprule Identificador & Ingl\^es & Portugu\^es & Apelidos\\
+\midrule\endhead
+\canvasregionrows{hope}
+\bottomrule
+\end{longtable}
+
+\begin{verbatim}
+\begin{hopecanvas}
+  \card{purpose}{Todo aluno aprende a fazer boas perguntas}
+  \card{value}{Um tutor que pergunta em vez de responder}
+\end{hopecanvas}
+\end{verbatim}
+\begin{hopecanvas}[inline]
+  \card{purpose}{Todo aluno aprende a fazer boas perguntas}
+  \card{value}{Um tutor que pergunta em vez de responder}
+\end{hopecanvas}
+
+\subsection{SEMAT Canvas}
+
+O SEMAT Canvas \textcopyright\ 2016 por Geraldo Xex\'eo organiza as sete
+alfas do kernel do OMG Essence \cite{omg2014,jacobson2012} (partes
+interessadas, oportunidade, requisitos, sistema de software, trabalho,
+equipe, forma de trabalho), com o patrocinador aninhado dentro das partes
+interessadas.  A variante |areas| (apelido |essence|) acrescenta as tr\^es
+\'areas de interesse do Essence (cliente, solu\c{c}\~ao, empreendimento) e usa
+suas cores.
+
+\begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+\toprule Identificador & Ingl\^es & Portugu\^es & Apelidos\\
+\midrule\endhead
+\canvasregionrows{semat}
+\bottomrule
+\end{longtable}
+
+\begin{verbatim}
+\begin{sematcanvas}[variant=areas,title=Emprestimos da biblioteca]
+  \card{sponsor}{Diretor da biblioteca}
+  \card{opportunity}{Emprestimos por telefone}
+\end{sematcanvas}
+\end{verbatim}
+\begin{sematcanvas}[inline,variant=areas,title=Empr\'estimos da biblioteca]
+  \card{sponsor}{Diretor da biblioteca}
+  \card{opportunity}{Empr\'estimos por telefone}
+\end{sematcanvas}
+
+\subsection{ENDO-GDC}
+
+O ENDO-GDC, o canvas de design de jogos para jogos educacionais
+end\'ogenos, foi criado por Bernardo B. Taucei e Geraldo Xex\'eo no LUDES,
+COPPE/UFRJ \cite{taucei2019}, e \'e distribu\'{\i}do sob a licen\c{c}a MIT.  Suas
+linhas centrais re\'unem a est\'etica, a din\^amica e as mec\^anicas do framework
+MDA \cite{hunicke2004}, entre o lado da aprendizagem (objetivos de
+aprendizagem, retorno educacional) e os objetivos do jogo.
+
+\begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+\toprule Identificador & Ingl\^es & Portugu\^es & Apelidos\\
+\midrule\endhead
+\canvasregionrows{endogdc}
+\bottomrule
+\end{longtable}
+
+\begin{verbatim}
+\begin{endogdc}[lang=pt]
+  \card{problema}{Ciclo da agua}
+  \card{mecanicas}{Cartas de evaporacao e chuva}
+\end{endogdc}
+\end{verbatim}
+\begin{endogdc}[inline,lang=pt]
+  \card{problema}{Ciclo da \'agua}
+  \card{mecanicas}{Cartas de evapora\c{c}\~ao e chuva}
+\end{endogdc}
+
+\subsection{Value Proposition Canvas}
+
+O Value Proposition Canvas foi criado por Alexander Osterwalder, Yves
+Pigneur, Greg Bernarda e Alan Smith \cite{osterwalder2014} e \'e publicado
+pela Strategyzer AG sob a licen\c{c}a Creative Commons
+Attribution-ShareAlike 3.0.  Ele amplia dois blocos do Business Model
+Canvas: o mapa de valor (um quadrado: produtos e servi\c{c}os, criadores de
+ganhos, aliviadores de dores) e o perfil do cliente (um c\'{\i}rculo: tarefas,
+ganhos e dores do cliente).  A variante |full| desenha ambos com a seta de
+encaixe entre eles; |profile| (apelidos |customer|, |perfil|) desenha
+apenas o c\'{\i}rculo, e |map| (apelidos |valuemap|, |mapa|) apenas o
+quadrado.  Os setores do c\'{\i}rculo s\~ao regi\~oes com um |path| pr\'oprio
+(Se\c{c}\~ao~\ref{sec:own}).
+
+\begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+\toprule Identificador & Ingl\^es & Portugu\^es & Apelidos\\
+\midrule\endhead
+\canvasregionrows{vpc}
+\bottomrule
+\end{longtable}
+
+\begin{verbatim}
+\begin{vpc}[title=Compartilhamento de bicicletas]
+  \card{jobs}{Chegar ao trabalho no horario}
+  \card{pains}{Congestionamentos}
+  \card{painrelievers}{Ciclovias, sem estacionamento}
+\end{vpc}
+\end{verbatim}
+\begin{vpc}[inline,title=Compartilhamento de bicicletas]
+  \card{jobs}{Chegar ao trabalho no hor\'ario}
+  \card{pains}{Congestionamentos}
+  \card{painrelievers}{Ciclovias, sem estacionamento}
+\end{vpc}
+
+\subsection{Empathy Map}
+
+O mapa de empatia foi criado por Dave Gray na XPLANE por volta de 2010 e
+popularizado pelo \emph{Gamestorming} \cite{gray2010}.  A variante
+|classic| desenha a forma comum: quatro quadrantes (diz, pensa, faz,
+sente) ao redor da persona.  A variante |xplane| (apelidos |2017|,
+|canvas|) segue o Empathy Map Canvas atualizado de 2017: uma linha de
+objetivos (com quem empatizamos, o que precisam fazer), os quatro sentidos
+ao redor de um c\'{\i}rculo central \emph{pensar e sentir}, e dores e ganhos na
+base.  O Empathy Map Canvas \'e \textcopyright\ 2017 Dave Gray; n\~ao
+encontramos licen\c{c}a expl\'{\i}cita para ele, por isso o pacote desenha o layout
+com cr\'edito e n\~ao reivindica direitos sobre ele
+(Se\c{c}\~ao~\ref{sec:credits}).
+
+\begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+\toprule Identificador & Ingl\^es & Portugu\^es & Apelidos\\
+\midrule\endhead
+\canvasregionrows{empathy}
+\bottomrule
+\end{longtable}
+
+\begin{verbatim}
+\begin{empathymap}[variant=xplane,title=Calouro do primeiro ano]
+  \card{who}{Ana, 18 anos, primeira da familia a cursar a universidade}
+  \card{say}{``nao quero incomodar o professor''}
+  \card{pains}{Medo de reprovar em calculo}
+\end{empathymap}
+\end{verbatim}
+\begin{empathymap}[inline,variant=xplane,title=Calouro do primeiro ano]
+  \card{who}{Ana, 18 anos, primeira da fam\'{\i}lia a cursar a universidade}
+  \card{say}{``n\~ao quero incomodar o professor''}
+  \card{pains}{Medo de reprovar em c\'alculo}
+\end{empathymap}
+
+\subsection{Customer Journey Map}\label{sec:cjm}
+
+Um customer journey map acompanha uma persona pelas etapas de uma
+experi\^encia; \'e um formato comum de design de servi\c{c}os, sem autor \'unico
+(ver \cite{kalbach2016}).  O pacote desenha as etapas como colunas e seis
+faixas como linhas: a\c{c}\~oes, pontos de contato, pensamentos, emo\c{c}\~oes,
+pontos de dor e oportunidades.  As etapas s\~ao uma chave de inst\^ancia:
+\begin{itemize}
+\item |stages={Discover,Compare,Buy,Use}| as define (entre chaves,
+  separadas por v\'{\i}rgulas); sem ela, o arquivo de idioma fornece cinco
+  etapas padr\~ao (conscientiza\c{c}\~ao, considera\c{c}\~ao, compra, uso, fideliza\c{c}\~ao);
+\item cada c\'elula \'e uma regi\~ao |lane/n|, com o nome da etapa como apelido:
+  |\card{actions/2}{...}|, |\card{actions/Compare}{...}| e
+  |\card[stage=2]{actions}{...}| v\~ao para a mesma c\'elula;
+\item |emotions={1,-1,-3,2}| (um n\'umero de $-3$ a $3$ por etapa) desenha a
+  curva de emo\c{c}\~oes na faixa de emo\c{c}\~oes.
+\end{itemize}
+
+\begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+\toprule Identificador & Ingl\^es & Portugu\^es & Apelidos\\
+\midrule\endhead
+\canvasregionrows{cjm}
+\bottomrule
+\end{longtable}
+
+\begin{verbatim}
+\begin{journeymap}[stages={Discover,Enrol,Study,Graduate},
+    emotions={1,-2,0,3},title={Ana, primeiro ano}]
+  \card{actions/1}{Ve o curso online}
+  \card[stage=Enrol]{pains}{Formularios em papel, filas longas}
+  \card{opportunities/2}{Matricula online}
+\end{journeymap}
+\end{verbatim}
+\begin{journeymap}[inline,stages={Discover,Enrol,Study,Graduate},
+    emotions={1,-2,0,3},title={Ana, primeiro ano}]
+  \card{actions/1}{V\^e o curso online}
+  \card[stage=Enrol]{pains}{Formul\'arios em papel, filas longas}
+  \card{opportunities/2}{Matr\'{\i}cula online}
+\end{journeymap}
+
+\subsection{SWOT e TOWS}
+
+A an\'alise SWOT (FOFA em portugu\^es) \'e uma t\'ecnica de planejamento
+estrat\'egico dos anos 1960, de dom\'{\i}nio p\'ublico; a matriz TOWS, que cruza os
+quatro quadrantes em estrat\'egias, \'e de Weihrich \cite{weihrich1982}.  A
+variante |classic| (apelidos |default|, |fofa|) desenha os quatro
+quadrantes com os eixos \emph{favor\'avel/desfavor\'avel} e \emph{origem
+interna/externa}; |plain| (chave |axes=false|) omite os eixos; |tows|
+(apelidos |matrix|, |strategies|) acrescenta as quatro c\'elulas de
+estrat\'egia SO, WO, ST e WT.
+
+\begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+\toprule Identificador & Ingl\^es & Portugu\^es & Apelidos\\
+\midrule\endhead
+\canvasregionrows{swot}
+\bottomrule
+\end{longtable}
+
+\begin{verbatim}
+\begin{swot}[variant=tows,lang=pt,title=Biblioteca digital]
+  \card{forcas}{Acervo grande}
+  \card{ameacas}{Cortes de verba}
+  \card{st}{Parcerias para manter o acervo}
+\end{swot}
+\end{verbatim}
+\begin{swot}[inline,variant=tows,lang=pt,title=Biblioteca digital]
+  \card{forcas}{Acervo grande}
+  \card{ameacas}{Cortes de verba}
+  \card{st}{Parcerias para manter o acervo}
+\end{swot}
+
+\subsection{Project Model Canvas}\label{sec:pmc}
+
+O Project Model Canvas foi criado por Jos\'e Finocchio J\'unior
+\cite{finocchio2013}.  O layout e os r\'otulos do pacote seguem o modelo
+oficial: um cabe\c{c}alho com o gerente do projeto (GP, chave |author|) e a
+s\'{\i}ntese do projeto (chave |title|), e cinco colunas que respondem
+\emph{Por qu\^e?} (justificativas, objetivo SMART, benef\'{\i}cios),
+\emph{O qu\^e?} (produto, requisitos), \emph{Quem?} (partes interessadas,
+equipe), \emph{Como?} (premissas, grupos de entregas, com as restri\c{c}\~oes
+abaixo de ambos) e \emph{Quando e quanto?} (riscos, cronograma, custos).  A
+variante |questions| (apelido |perguntas|) imprime a pergunta de cada
+coluna acima dela.  O modelo \'e distribu\'{\i}do gratuitamente ``sob uma licen\c{c}a
+Creative Commons'', sem nomear a licen\c{c}a; o pacote o desenha com cr\'edito e
+n\~ao reivindica direitos sobre ele (Se\c{c}\~ao~\ref{sec:credits}).
+
+\paragraph{Rela\c{c}\~ao com o Software Project Canvas.}  O Software Project
+Canvas descende do Project Model Canvas: mant\'em a ideia de agrupar os
+blocos de um plano sob as perguntas por qu\^e, o qu\^e, quem, como, quando e
+quanto, desenha essas perguntas como faixas coloridas e substitui os
+blocos gerais do projeto pelas preocupa\c{c}\~oes de um projeto de software
+(problemas e oportunidades, requisitos funcionais e n\~ao funcionais, insumos
+e premissas, entregas, riscos e esfor\c{c}o).  Os dois canvas podem ser usados
+juntos: o PMC para o termo de abertura do projeto, e o SPC para o software
+que o projeto constr\'oi.
+
+\begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+\toprule Identificador & Ingl\^es & Portugu\^es & Apelidos\\
+\midrule\endhead
+\canvasregionrows{pmc}
+\bottomrule
+\end{longtable}
+
+\begin{verbatim}
+\begin{pmcanvas}[lang=pt,author=Ana Souza,title=Matricula em um dia]
+  \card{justificativas}{Filas de uma semana}
+  \card{produto}{Sistema de matricula online}
+  \card{riscos}{Integracao com o sistema legado}
+\end{pmcanvas}
+\end{verbatim}
+\begin{pmcanvas}[inline,lang=pt,author=Ana Souza,
+    title=Matr\'{\i}cula em um dia]
+  \card{justificativas}{Filas de uma semana}
+  \card{produto}{Sistema de matr\'{\i}cula online}
+  \card{riscos}{Integra\c{c}\~ao com o sistema legado}
+\end{pmcanvas}
+
+\section{Comandos de declara\c{c}\~ao}\label{sec:declare}
+
+Os canvas embutidos s\~ao declarados com os comandos abaixo, em arquivos
+|canvaskit-|\meta{name}|.def|; nada no pacote os trata de forma especial.
+A Se\c{c}\~ao~\ref{sec:own} define um canvas completo com eles.
+Todas as declara\c{c}\~oes s\~ao globais, pois um arquivo de canvas pode ser lido
+dentro de um grupo. A Tabela~\ref{tab:declare} \'e o resumo.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Comandos de declara\c{c}\~ao e de desenho.}\label{tab:declare}
+\begin{tabular}{@{}L{86mm}L{62mm}@{}}
+\toprule
+Comando & Finalidade\\
+\midrule
+|\DeclareCanvasType|\marg{type}\marg{keys} & um tipo (chaves |environment|,
+  |parent|, |options|, |variant|, |ratio|, |name|)\\
+|\DeclareCanvasEnvironment|\marg{env}\marg{type} & mais um ambiente\\
+|\DeclareCanvasRegion|\oarg{keys}\marg{type}\marg{id} & uma regi\~ao (chaves
+  |alias|, |order|, |label |\meta{lang}, |guide |\meta{lang},
+  |hint |\meta{lang})\\
+|\DeclareCanvasAlias|\marg{type}\marg{id}\marg{list} & mais nomes\\
+|\DeclareCanvasLabels|\marg{type}\marg{lang}\marg{key=text,...} & textos
+  de um idioma\\
+|\DeclareCanvasGuides|\marg{type}\marg{lang}\marg{region=text,...} &
+  perguntas-guia de um idioma\\
+|\DeclareCanvasText|, |\DeclareCanvasGuide| & um texto em ingl\^es e portugu\^es\\
+|\DeclareCanvasPalette|\marg{type}\marg{name}\marg{code} & uma paleta\\
+|\DeclareCanvasTheme|\marg{name}\marg{code} & uma paleta para todos os tipos\\
+|\DeclareCanvasLayout|\marg{type}\marg{name}\marg{gw}\marg{gh}
+  \marg{code} & um layout e sua variante\\
+|\DeclareCanvasVariant|\marg{type}\marg{name}\marg{target}
+  \marg{layout}\marg{keys} & uma variante\\
+|\DeclareCanvasVariantAlias|\marg{type}\marg{list}\marg{variant} & mais
+  nomes de variante\\
+|\CanvasGeometry|\oarg{variant}\marg{type}\marg{paper}\marg{keys} & a
+  geometria para um papel (|gw|, |gh|, |font|, par\^ametros)\\
+|\CanvasParam|\marg{name}\marg{default} & um par\^ametro da geometria\\
+|\DeclareCanvasKey|\marg{key}\marg{default} & uma chave de inst\^ancia\\
+|\CanvasKeyValue|\marg{key}, |\CanvasIfKey|\marg{key}\marg{value}
+  \marg{true}\marg{false} & l\^e o valor\\
+|\DeclareCanvasSetup|\marg{type}\marg{code} & c\'odigo executado quando uma
+  inst\^ancia come\c{c}a\\
+|\DeclareCanvasDecoration|\marg{type}\marg{name}\marg{code} & uma forma que
+  n\~ao \'e regi\~ao\\
+\midrule
+|\CanvasFrame|\marg{header}\marg{footer} & reserva cabe\c{c}alho e rodap\'e\\
+|\CanvasRegion|\oarg{keys}\marg{id}\marg{x}\marg{y}\marg{w}\marg{h}
+  \marg{slot} & desenha uma regi\~ao\\
+|\CanvasRegionStyle|\marg{keys} & chaves para as regi\~oes seguintes\\
+|\CanvasBand|, |\CanvasHBand| & faixas verticais e horizontais\\
+|\CanvasName|, |\CanvasField|, |\CanvasBar| & partes do cabe\c{c}alho\\
+|\CanvasText|\oarg{keys}\marg{x}\marg{y}\marg{w}\marg{h}\marg{text} & uma
+  linha de texto ajustada ao espa\c{c}o\\
+|\CanvasDecoration|\marg{name} & desenha uma decora\c{c}\~ao\\
+|\CanvasFooter|\oarg{text} & a atribui\c{c}\~ao\\
+|\CanvasTop|, |\CanvasBottom|, |\CanvasWidth|, |\CanvasHeight| & a \'area
+  livre e a grade\\
+|\CanvasUnit|, |\CanvasXUnit|, |\CanvasYUnit|, |\CanvasPoint| & comprimentos
+  e coordenadas\\
+|\CanvasLabel|\marg{key}, |\CanvasValue|\marg{field}, |\CanvasFont|%
+  \marg{factor}, |\CanvasIf|\marg{flag}, |\CanvasPaper| & auxiliares\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\DescribeMacro{\DeclareCanvasType}
+|\DeclareCanvasType|\marg{type}\marg{keys} cria um tipo. Chaves:
+|environment| (o nome de seu ambiente), |parent| (um tipo do qual herdar
+textos e paletas), |options| (chaves padr\~ao de suas inst\^ancias),
+|variant| (a variante padr\~ao), |ratio| (altura/largura quando nenhuma
+geometria se aplica) e |name| (o nome, em todos os idiomas).
+
+\DescribeMacro{\DeclareCanvasRegion}
+|\DeclareCanvasRegion|\oarg{keys}\marg{type}\marg{id} declara uma regi\~ao.
+Chaves: |alias| (uma lista de outros nomes), |order| (ordem de
+preenchimento), e |label|~\meta{lang}, |guide|~\meta{lang}, |hint|~\meta{lang}
+para textos dados em linha (qualquer c\'odigo de idioma). Valores com v\'{\i}rgulas
+devem estar entre chaves.
+
+\DescribeMacro{\DeclareCanvasLabels}
+\DescribeMacro{\DeclareCanvasGuides}
+|\DeclareCanvasLabels|\marg{type}\marg{lang}\marg{key=text,...} fornece
+textos de um idioma: r\'otulos de regi\~oes (pelo identificador), o nome do
+canvas (|name|), o cr\'edito (|credit|, ou |credit-|\meta{variant}) e qualquer
+chave que um layout imprima com |\CanvasLabel|. |\DeclareCanvasGuides|
+fornece as perguntas-guia. O tipo |*| guarda textos compartilhados por todos
+os canvas. Arquivos de idioma consistem nesses dois comandos.
+
+\DescribeMacro{\DeclareCanvasPalette}
+\DescribeMacro{\DeclareCanvasTheme}
+|\DeclareCanvasPalette|\marg{type}\marg{name}\marg{code} declara uma paleta;
+a paleta |default| \'e aplicada a toda inst\^ancia.
+|\DeclareCanvasTheme|\marg{name}\marg{code} declara uma paleta que todos os
+tipos compartilham e que a chave |theme| seleciona. Layouts nomeiam cores
+apenas por meio de pap\'eis e slots, ent\~ao os temas se aplicam a todos os canvas.
+
+\DescribeMacro{\DeclareCanvasLayout}
+|\DeclareCanvasLayout|\marg{type}\marg{name}\marg{gw}\marg{gh}\marg{code}
+declara um layout sobre uma grade de reserva de \meta{gw}${}\times{}$\meta{gh}
+unidades e a variante de mesmo nome. A primeira variante de um tipo \'e a
+padr\~ao. O c\'odigo \'e c\'odigo Ti\emph{k}Z com a grade como sistema de coordenadas
+($y$ para baixo), de modo que comandos Ti\emph{k}Z simples tamb\'em funcionam.
+Escreva-o em termos de |\CanvasTop|, |\CanvasBottom| e par\^ametros, n\~ao de
+n\'umeros fixos, para que se adapte a toda geometria.
+
+\DescribeMacro{\DeclareCanvasVariant}
+\DescribeMacro{\DeclareCanvasVariantAlias}
+|\DeclareCanvasVariant|\marg{type}\marg{name}\marg{target type}
+\marg{layout}\marg{keys} declara uma variante que desenha um layout de um
+tipo-alvo com chaves extras. |\DeclareCanvasVariantAlias|\marg{type}
+\marg{aliases}\marg{variant} acrescenta outros nomes a uma variante.
+
+\DescribeMacro{\CanvasGeometry}
+\DescribeMacro{\CanvasParam}
+|\CanvasGeometry|\oarg{variant}\marg{type}\marg{paper}\marg{keys} ajusta um
+canvas para |a4| ou |letter|: |gw| e |gh| definem a grade (100 por 68.6
+gera unidades quadradas em A4 com margens de 10\,mm; 100 por 75.5 em Letter),
+|font| multiplica o tamanho base da fonte, e qualquer outra chave \'e um
+par\^ametro que o layout l\^e com |\CanvasParam|\marg{name}\marg{default}. A
+geometria da variante tem prefer\^encia, depois a de seu layout, a do tipo e a
+de seu pai.
+
+\DescribeMacro{\DeclareCanvasKey}
+\DescribeMacro{\DeclareCanvasSetup}
+|\DeclareCanvasKey|\marg{key}\marg{default} cria uma chave de inst\^ancia,
+lida com |\CanvasKeyValue|\marg{key} ou testada com |\CanvasIfKey|.
+|\DeclareCanvasSetup|\marg{type}\marg{code} executa c\'odigo quando uma
+inst\^ancia come\c{c}a, depois de suas chaves e antes de seus cart\~oes; pode
+declarar regi\~oes, como o mapa de jornada faz para suas c\'elulas.
+
+\DescribeMacro{\DeclareCanvasDecoration}
+\DescribeMacro{\CanvasDecoration}
+|\DeclareCanvasDecoration|\marg{type}\marg{name}\marg{code} declara uma forma
+que n\~ao \'e regi\~ao, desenhada por um layout com |\CanvasDecoration|\marg{name}:
+o telhado do HoPE Canvas \'e um deles.
+
+Dentro de um layout, estes comandos desenham:
+\begin{itemize}
+\item \DescribeMacro{\CanvasFrame}|\CanvasFrame|\marg{header}
+  \marg{footer} reserva as alturas de cabe\c{c}alho e rodap\'e em unidades de
+  grade e define |\CanvasTop| e |\CanvasBottom| (respeitando |header| e
+  |credit|); |\CanvasWidth| e |\CanvasHeight| informam o tamanho da grade;
+\item \DescribeMacro{\CanvasRegion}|\CanvasRegion|\oarg{keys}\marg{id}
+  \marg{x}\marg{y}\marg{w}\marg{h}\marg{slot} desenha uma regi\~ao. Chaves:
+  |title| (|top|, |left|, |right|, |side|, |none|), |align|, |label|
+  (outra chave de texto), |text| (um t\'{\i}tulo literal), |subtitle|, |hint|,
+  |fill|, |draw|, |path| (um contorno em coordenadas de grade; o ret\^angulo
+  ent\~ao apenas posiciona o texto), |dashed|, |rounded|, |title color|
+  (|band| usa a cor da faixa do slot), |title size|, |skip|, |side|,
+  |style| e |guides|;
+\item \DescribeMacro{\CanvasRegionStyle}|\CanvasRegionStyle|\marg{keys}
+  define chaves para todas as regi\~oes seguintes do layout;
+\item \DescribeMacro{\CanvasBand}\DescribeMacro{\CanvasHBand}|\CanvasBand|
+  e |\CanvasHBand|\oarg{align=...} desenham uma faixa vertical e uma
+  horizontal; ambas recebem \marg{x} \marg{y} \marg{w} \marg{h} \marg{slot}
+  \marg{text key};
+\item \DescribeMacro{\CanvasBar}|\CanvasBar|\oarg{keys}\marg{x}\marg{y}
+  \marg{w}\marg{h}\marg{text key}\marg{field} desenha uma barra de cabe\c{c}alho
+  com um r\'otulo e um campo; \DescribeMacro{\CanvasField}|\CanvasField|
+  desenha um pequeno r\'otulo acima do valor; \DescribeMacro{\CanvasName}%
+  |\CanvasName|\marg{x}\marg{y}\marg{w}\marg{h} imprime o nome do canvas;
+\item \DescribeMacro{\CanvasText}|\CanvasText|\oarg{keys}\marg{x}\marg{y}
+  \marg{w}\marg{h}\marg{text} imprime uma linha ajustada ao espa\c{c}o (chaves
+  |align|, |size|, |color|, |bold|, |italic|, |rotate|);
+\item \DescribeMacro{\CanvasFooter}|\CanvasFooter|\oarg{credit or name}
+  imprime a atribui\c{c}\~ao (axioma A7);
+\item \DescribeMacro{\CanvasIf}|\CanvasIf|\marg{flag}\marg{true}
+  \marg{false} testa |header|, |credit|, |roof|, |order|, |hints| ou
+  |border|; \DescribeMacro{\CanvasLabel}|\CanvasLabel|\marg{key} imprime um
+  texto, \DescribeMacro{\CanvasValue}|\CanvasValue|\marg{field} um campo,
+  \DescribeMacro{\CanvasFont}|\CanvasFont|\marg{factor} seleciona a fonte do
+  canvas em um m\'ultiplo do tamanho base e
+  \DescribeMacro{\CanvasPaper}|\CanvasPaper| expande para |a4| ou |letter|;
+\item \DescribeMacro{\CanvasUnit}|\CanvasUnit| \'e a menor unidade de grade
+  como comprimento (um c\'{\i}rculo de raio $r$|\CanvasUnit| permanece redondo),
+  |\CanvasXUnit| e |\CanvasYUnit| as duas unidades, e
+  \DescribeMacro{\CanvasPoint}|\CanvasPoint|\marg{x}\marg{y} um ponto em
+  comprimentos absolutos.
+\end{itemize}
+
+\DescribeMacro{\canvastypes}
+\DescribeMacro{\canvasbuiltins}
+\DescribeMacro{\canvasvariants}
+\DescribeMacro{\canvasregions}
+\DescribeMacro{\canvasregionrows}
+Cinco comandos ajudam a documentar canvas: |\canvastypes| lista os tipos
+declarados, |\canvasbuiltins| os embutidos (\canvasbuiltins),
+|\canvasvariants|\marg{type} e |\canvasregions|\marg{type} listam variantes
+e regi\~oes, e |\canvasregionrows|\marg{type} escreve as linhas das tabelas de
+regi\~oes deste manual (identificador, ingl\^es, portugu\^es, apelidos).
+
+\section{Definindo um canvas pr\'oprio}\label{sec:own}
+
+Todo canvas embutido \'e um arquivo escrito com os comandos da
+Tabela~\ref{tab:api}; nada no pacote os trata de forma especial. Um canvas
+pr\'oprio \'e o mesmo tipo de arquivo: salve-o como |canvaskit-|\meta{name}|.def|
+onde o \TeX\ o encontra (ao lado do seu documento j\'a basta) e carregue-o com
+|\usecanvas|\marg{name} ou simplesmente escreva |\begin{canvas}|\marg{name}:
+o pacote l\^e o arquivo na primeira vez que o tipo \'e usado. O ambiente
+declarado no arquivo (|environment=|\meta{env}) ent\~ao funciona como
+|\begin{bmc}|. O ambiente s\'o existe depois que o arquivo \'e lido; por isso, um
+canvas que n\~ao \'e embutido precisa de |\usecanvas|\marg{name} antes que seu
+ambiente seja usado; |\begin{canvas}|\marg{name} n\~ao precisa de nada.
+
+O arquivo abaixo, distribu\'{\i}do como |canvaskit-team.def|, define um Team Canvas
+simplificado (baseado em A.~Ivanov e D.~Voloshchuk, \emph{The Team Canvas},
+CC BY-SA 4.0; o layout \'e simplificado). Ele usa apenas comandos p\'ublicos.
+Suas partes, em ordem:
+\begin{enumerate}
+\item |\ProvidesFile| e o tipo, com seu ambiente |teamcanvas|.
+\item As regi\~oes, com apelidos em um segundo idioma e r\'otulos em linha,
+  e perguntas-guia em dois idiomas (um arquivo de idioma poderia cont\^e-las
+  no lugar).
+\item Textos do canvas (nome, cr\'edito) com |\DeclareCanvasLabels|.
+\item Uma paleta: as cores ficam aqui, nunca no layout.
+\item Um layout sobre uma grade de 100 unidades, escrito com
+  |\CanvasHeight|, |\CanvasTop|, |\CanvasBottom| e um par\^ametro, de modo que
+  se adapte a qualquer geometria.
+\item Uma geometria para A4 e uma para Letter. Sem elas, o layout \'e ajustado
+  a partir de sua grade de reserva (100${}\times{}$60), o que tamb\'em
+  funciona.
+\item Uma variante com chaves pr\'oprias.
+\end{enumerate}
+Macros auxiliares, se houver, devem ser definidas com |\gdef|, pois o
+arquivo pode ser lido dentro de um grupo.
+
+\begin{verbatim}
+\ProvidesFile{canvaskit-team.def}[2026/12/02 v2.0.0 canvaskit example: Team Canvas]
+\DeclareCanvasType{team}{environment=teamcanvas}
+\DeclareCanvasRegion[alias={pessoas,roles},label en=People \& Roles,
+  label pt=Pessoas e Pap\'eis,guide en={Who is on the team, and what does
+  each person do?},guide pt={Quem est\'a no time e o que cada um faz?}]
+  {team}{people}
+\DeclareCanvasRegion[alias={objetivoscomuns},label en=Common Goals,
+  label pt=Objetivos Comuns,guide en={What do we want to achieve
+  together?},guide pt={O que queremos alcan\c{c}ar juntos?}]{team}{goals}
+\DeclareCanvasRegion[alias={objetivospessoais},label en=Personal Goals,
+  label pt=Objetivos Pessoais,guide en={What does each of us want from
+  this?},guide pt={O que cada um quer com isto?}]{team}{personal}
+\DeclareCanvasRegion[alias={proposito,why},label en=Purpose,
+  label pt=Prop\'osito,guide en={Why are we doing this?},
+  guide pt={Por que fazemos isto?}]{team}{purpose}
+\DeclareCanvasRegion[alias={valores},label en=Values,label pt=Valores,
+  guide en={What do we stand for?},guide pt={O que defendemos?}]
+  {team}{values}
+\DeclareCanvasRegion[alias={necessidades,expectativas},
+  label en=Needs \& Expectations,label pt=Necessidades e Expectativas,
+  guide en={What does each of us need to succeed?},
+  guide pt={Do que cada um precisa para ter sucesso?}]{team}{needs}
+\DeclareCanvasRegion[alias={regras,atividades},label en=Rules \&
+  Activities,label pt=Regras e Atividades,guide en={How do we work and
+  communicate?},guide pt={Como trabalhamos e nos comunicamos?}]
+  {team}{rules}
+\DeclareCanvasRegion[alias={forcas,ativos},label en=Strengths \& Assets,
+  label pt=For\c{c}as e Ativos,guide en={What helps us?},
+  guide pt={O que nos ajuda?}]{team}{strengths}
+\DeclareCanvasRegion[alias={fraquezas,riscos},label en=Weaknesses \&
+  Risks,label pt=Fraquezas e Riscos,guide en={What could stop us?},
+  guide pt={O que pode nos impedir?}]{team}{weaknesses}
+\DeclareCanvasLabels{team}{en}{name=Team Canvas,
+  credit={After The Team Canvas by Alexey Ivanov and Dmitry Voloshchuk,
+    CC BY-SA 4.0 (simplified layout)}}
+\DeclareCanvasLabels{team}{pt}{name=Canvas do Time,
+  credit={Adaptado de The Team Canvas, de Alexey Ivanov e Dmitry
+    Voloshchuk, CC BY-SA 4.0 (leiaute simplificado)}}
+\DeclareCanvasPalette{team}{default}{%
+  \CanvasSlotHTML{1}{E3F2FD}{1565C0}\CanvasSlotHTML{2}{FFF8E1}{B26A00}%
+  \CanvasSlotHTML{3}{E8F5E9}{2E7D32}\CanvasColor{line}{white}}
+\DeclareCanvasLayout{team}{standard}{100}{60}{%
+  \CanvasFrame{5}{3}%
+  \CanvasName{0}{0}{50}{4.6}%
+  \CanvasField{50}{0}{50}{4.6}{designedfor}{title}%
+  \pgfmathsetmacro\TeamH{\CanvasBottom-\CanvasTop}%
+  \pgfmathsetmacro\TeamA{\CanvasParam{top}{.3}*\TeamH}%
+  \pgfmathsetmacro\TeamB{(\TeamH-\TeamA)/2}%
+  \pgfmathsetmacro\TeamY{\CanvasTop+\TeamA}%
+  \pgfmathsetmacro\TeamZ{\TeamY+\TeamB}%
+  \CanvasRegionStyle{title color=band}%
+  \CanvasRegion{people}{0}{\CanvasTop}{33.3}{\TeamA}{1}%
+  \CanvasRegion{goals}{33.3}{\CanvasTop}{33.4}{\TeamA}{2}%
+  \CanvasRegion{personal}{66.7}{\CanvasTop}{33.3}{\TeamA}{1}%
+  \CanvasRegion{strengths}{0}{\TeamY}{33.3}{\TeamB}{3}%
+  \CanvasRegion[align=center]{purpose}{33.3}{\TeamY}{33.4}{\TeamB}{2}%
+  \CanvasRegion{needs}{66.7}{\TeamY}{33.3}{\TeamB}{3}%
+  \CanvasRegion{weaknesses}{0}{\TeamZ}{33.3}{\TeamB}{3}%
+  \CanvasRegion[align=center]{values}{33.3}{\TeamZ}{33.4}{\TeamB}{2}%
+  \CanvasRegion{rules}{66.7}{\TeamZ}{33.3}{\TeamB}{3}%
+  \CanvasFooter}
+\DeclareCanvasVariant{team}{workshop}{team}{standard}{style=notes,
+  guides=always}
+\CanvasGeometry{team}{a4}{gw=100,gh=68.6,top=.3}
+\CanvasGeometry{team}{letter}{gw=100,gh=75.5,top=.32}
+\end{verbatim}
+
+Como usar:
+\begin{verbatim}
+\usecanvas{team}        % no preambulo ou antes do primeiro uso
+\begin{teamcanvas}[lang=pt,title=Equipe Sokrates]
+  \card{purpose}{Ensinar com IA de forma respons\'avel}
+  \card{pessoas}{Ana --- design; Rui --- dados}
+\end{teamcanvas}
+\end{verbatim}
+
+\paragraph{Canvas param\'etricos.}  Quando as regi\~oes dependem da inst\^ancia (as
+etapas de um mapa de jornada), declare uma chave de inst\^ancia com
+|\DeclareCanvasKey|\marg{key}\marg{default} e uma configura\c{c}\~ao com
+|\DeclareCanvasSetup|\marg{type}\marg{code}: a configura\c{c}\~ao \'e executada quando
+o ambiente come\c{c}a, depois das chaves, e pode declarar regi\~oes e apelidos com
+os comandos comuns. O Customer Journey Map (Se\c{c}\~ao~\ref{sec:cjm}) declara
+|actions/1|, |actions/2|, \dots\ desse modo, com os nomes das etapas como
+apelidos.
+
+\paragraph{Formas extras.}  Uma regi\~ao n\~ao retangular informa seu contorno
+com a chave de regi\~ao |path| e seu ret\^angulo de texto com os argumentos
+usuais (o c\'{\i}rculo do Value Proposition Canvas). Formas que n\~ao s\~ao regi\~oes s\~ao
+decora\c{c}\~oes: |\DeclareCanvasDecoration|\marg{type}
+\marg{name}\marg{TikZ code}, desenhadas pelo layout com
+|\CanvasDecoration|\marg{name} (o telhado do HoPE Canvas). Os usu\'arios
+acrescentam seu pr\'oprio c\'odigo TikZ a um canvas com as chaves |background| e
+|decoration|, em coordenadas de grade.
+
+\section{Cr\'editos e licen\c{c}as}\label{sec:credits}
+
+O c\'odigo do pacote \'e distribu\'{\i}do sob a licen\c{c}a MIT. Os canvas pertencem a seus
+autores; o pacote redesenha seus layouts e r\'otulos com cr\'edito e imprime a
+atribui\c{c}\~ao no rodap\'e de todo canvas, por padr\~ao (axioma A7). Mantenha o rodap\'e
+ao publicar um canvas. O pacote n\~ao reivindica a titularidade de nenhum canvas.
+
+\begin{longtable}{@{}L{38mm}L{52mm}L{53mm}@{}}
+\toprule Canvas & Autores & Licen\c{c}a do canvas\\
+\midrule\endhead
+Business Model Canvas & Alexander Osterwalder, Yves Pigneur;
+  Strategyzer AG & CC BY-SA 3.0\\
+Value Proposition Canvas & Alexander Osterwalder, Yves Pigneur, Greg
+  Bernarda, Alan Smith; Strategyzer AG & CC BY-SA 3.0\\
+Lean Canvas & Ash Maurya; LeanStack & CC BY-SA 3.0\\
+Empathy Map (|classic|) & Dave Gray, XPLANE (2010) & formato amplamente
+  publicado; o autor n\~ao declara licen\c{c}a\\
+Empathy Map Canvas (|xplane|) & Dave Gray (2017) & \textcopyright\ Dave
+  Gray; n\~ao encontramos licen\c{c}a expl\'{\i}cita: desenhado com cr\'edito, sem
+  reivindicar direitos\\
+Customer Journey Map & formato comum de service design, sem autor \'unico &
+  nenhuma (formato gen\'erico)\\
+SWOT and TOWS & SWOT: pr\'atica de planejamento dos anos 1960; TOWS: Heinz
+  Weihrich (1982) & t\'ecnica de dom\'{\i}nio p\'ublico; o desenho \'e do pacote\\
+Project Model Canvas & Jos\'e Finocchio J\'unior (2013) & distribu\'{\i}do
+  gratuitamente ``sob uma licen\c{c}a Creative Commons''; a vers\~ao e as condi\c{c}\~oes
+  n\~ao s\~ao informadas: desenhado com cr\'edito, sem reivindicar direitos\\
+Software Project Canvas & Geraldo Xex\'eo; design de Yasmin Lima &
+  CC BY-SA 4.0\\
+Data Warehouse Project Canvas & Geraldo Xex\'eo; design de Yasmin Lima &
+  CC BY-SA 4.0\\
+Data Science Canvas & Geraldo Xex\'eo; design de Yasmin Lima &
+  CC BY-SA 4.0\\
+HoPE Canvas & Claudio Dipolitto & licen\c{c}a n\~ao declarada; desenhado com
+  cr\'edito, sem reivindicar direitos\\
+SEMAT Canvas & Geraldo Xex\'eo; alphas do kernel OMG Essence &
+  \textcopyright\ 2016 Geraldo Xex\'eo\\
+ENDO-GDC & Bernardo B. Taucei, Geraldo Xex\'eo; LUDES, COPPE/UFRJ &
+  MIT\\
+Team Canvas (example) & Alexey Ivanov, Dmitry Voloshchuk & CC BY-SA 4.0
+  (layout simplificado)\\
+\bottomrule
+\end{longtable}
+
+As perguntas-guia e as dicas s\~ao par\'afrases escritas para este pacote e est\~ao
+cobertas pela sua licen\c{c}a. Canvas desenhados com o pacote que reproduzam um
+canvas CC BY-SA devem manter sua atribui\c{c}\~ao e licen\c{c}a. Quando a licen\c{c}a de um
+canvas n\~ao est\'a clara (Empathy Map Canvas 2017, Project Model Canvas, HoPE
+Canvas), o pacote apenas redesenha o layout com cr\'edito; quem publicar esse
+canvas deve verificar os termos com seu autor.
+
+\StopEventually{}
+
+\clearpage
+\part{Refer\^encias}\label{part:reference}
+\begin{thebibliography}{99}\small
+\bibitem{avdiji2020}
+H.~Avdiji, D.~Elikan, S.~Missonier and Y.~Pigneur.
+A design theory for visual inquiry tools.
+\emph{Journal of the Association for Information Systems} 21(3):695--734,
+2020. doi:10.17705/1jais.00617.
+\bibitem{benkeltoum2026}
+N.~Benkeltoum.
+Reconciling complexity and simplicity in the Business Model Canvas design
+through metamodelling and domain-specific modelling.
+arXiv:2602.12721, 2026.
+\bibitem{dipolitto2021}
+C.~Dipolitto.
+HoPE Canvas: uma ferramenta para expressar seu prop\'osito.
+Artigo no LinkedIn, 12 de fevereiro de 2021.
+\url{https://www.linkedin.com/pulse/hope-canvas-uma-ferramenta-para-expressar-seu-claudio-dipolitto/}.
+\bibitem{finocchio2013}
+J.~Finocchio~Jr.
+\emph{Project Model Canvas: gerenciamento de projetos sem burocracia}.
+Elsevier, Rio de Janeiro, 2013.
+\bibitem{fritscher2010}
+B.~Fritscher and Y.~Pigneur.
+Supporting business model modelling: a compromise between creativity and
+constraints.
+Em \emph{Task Models and Diagrams for User Interface Design (TAMODIA
+2009)}, LNCS 5963, pp.~28--43. Springer, 2010.
+\bibitem{gordijn2005}
+J.~Gordijn, A.~Osterwalder and Y.~Pigneur.
+Comparing two business model ontologies for designing e-business models
+and value constellations.
+Em \emph{Proceedings of the 18th Bled eConference}, 2005.
+\bibitem{hunicke2004}
+R.~Hunicke, M.~LeBlanc and R.~Zubek.
+MDA: a formal approach to game design and game research.
+Em \emph{Proceedings of the AAAI Workshop on Challenges in Game AI}, 2004.
+\bibitem{iacob2014}
+M.-E.~Iacob, L.\,O.~Meertens, H.~Jonkers et al.
+From enterprise architecture to business models and back.
+\emph{Software and Systems Modeling} 13(3), 2014.
+\bibitem{jacobson2012}
+I.~Jacobson, P.-W.~Ng, P.\,E.~McMahon, I.~Spence and S.~Lidman.
+The essence of software engineering: the SEMAT kernel.
+\emph{Communications of the ACM} 55(12):42--49, 2012.
+\bibitem{maurya2012}
+A.~Maurya.
+\emph{Running Lean: Iterate from Plan~A to a Plan That Works}.
+2.\textordfeminine{} edi\c{c}\~ao, O'Reilly, 2012.
+\bibitem{meertens2012}
+L.\,O.~Meertens, M.-E.~Iacob, L.\,J.\,M.~Nieuwenhuis et al.
+Mapping the business model canvas to ArchiMate.
+Em \emph{Proceedings of the ACM Symposium on Applied Computing (SAC
+2012)}, pp.~1694--1701, 2012. doi:10.1145/2245276.2232049.
+\bibitem{moller2022}
+F.~M\"oller and B.~Steffen.
+`License to VIT': a design taxonomy for visual inquiry tools.
+Em \emph{Proceedings of the 55th Hawaii International Conference on System
+Sciences}, 2022. doi:10.24251/HICSS.2022.058.
+\bibitem{moody2009}
+D.\,L.~Moody.
+The ``physics'' of notations: toward a scientific basis for constructing
+visual notations in software engineering.
+\emph{IEEE Transactions on Software Engineering} 35(6):756--779, 2009.
+\bibitem{omg2014}
+Object Management Group.
+\emph{Essence -- Kernel and Language for Software Engineering Methods},
+version 1.0, 2014.
+\bibitem{osterwalder2004}
+A.~Osterwalder.
+\emph{The Business Model Ontology: A Proposition in a Design Science
+Approach}.
+Tese de doutorado, Universit\'e de Lausanne, 2004.
+\bibitem{gray2010}
+D.~Gray, S.~Brown and J.~Macanufo.
+\emph{Gamestorming: A Playbook for Innovators, Rulebreakers, and
+Changemakers}.
+O'Reilly, 2010.
+\bibitem{kalbach2016}
+J.~Kalbach.
+\emph{Mapping Experiences: A Complete Guide to Creating Value through
+Journeys, Blueprints, and Diagrams}.
+O'Reilly, 2016.
+\bibitem{osterwalder2014}
+A.~Osterwalder, Y.~Pigneur, G.~Bernarda and A.~Smith.
+\emph{Value Proposition Design}.
+Wiley, 2014.
+\bibitem{weihrich1982}
+H.~Weihrich.
+The TOWS matrix: a tool for situational analysis.
+\emph{Long Range Planning} 15(2):54--66, 1982.
+\bibitem{osterwalder2010}
+A.~Osterwalder and Y.~Pigneur.
+\emph{Business Model Generation}.
+Wiley, 2010.
+\bibitem{taucei2019}
+B.\,B.~Taucei.
+\emph{ENDO-GDC: desenvolvimento de um game design canvas para concep\c{c}\~ao
+de jogos educativos end\'ogenos}.
+Disserta\c{c}\~ao de mestrado, COPPE/UFRJ, Rio de Janeiro, 2019.
+\bibitem{thoring2019}
+K.~Thoring, R.\,M.~Mueller and P.~Badke-Schaub.
+Exploring the design space of innovation canvases.
+2019. Reposit\'orio de pesquisa da TU Delft.
+\bibitem{veiga2024}
+E.\,F.~Veiga, T.\,N.~Kudo and R.\,F.~Bulc\~ao-Neto.
+A canvas metamodel to bridging agile project planning and requirements
+engineering.
+Em \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
+2024)}, 2024. doi:10.29327/1407529.27-18.
+\end{thebibliography}
+\end{document}
