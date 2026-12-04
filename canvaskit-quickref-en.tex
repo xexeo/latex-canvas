@@ -64,6 +64,14 @@ gives keys.  The region is an identifier or an alias (\verb|partners|,
 \verb|Key Partners|, \verb|parcerias|); case and spaces do not matter.
 Journey map cells: \verb|\card{actions/2}|, \verb|\card{actions/Buy}|.
 \verb|\canvascard| is a synonym.  Empty regions show their guide question.
+Look: \verb|\card[notes,red!20]|, \verb|\card[numbered]|, \verb|\card[done]|;
+keys \verb|shape|, \verb|color|, \verb|text color|, \verb|font|, \verb|align|,
+\verb|marker|, \verb|fill|, \verb|frame|, \verb|padding|, \verb|skip|, \verb|label|.
+Setups: \verb|\CanvasCardSetup[type/region]{keys}| in the preamble,
+\verb|\cardsetup[region]{keys}| in a canvas, \verb|cards={keys}| on the
+environment.  Styles: \verb|list|, \verb|plain|, \verb|notes|, \verb|box|,
+\verb|numbered|, \verb|checklist|, \verb|dashes|; new ones with
+\verb|\DeclareCardStyle{name}{keys}|.
 
 \sect{Page and inline}
 \begin{tabular}{@{}L{40mm}L{136mm}@{}}
@@ -93,7 +101,7 @@ Key & Values & Key & Values\\
   \verb|version| & text\\
 \verb|guides| & \verb|auto|, \verb|always|, \verb|never| & \verb|header|
   & \verb|true|, \verb|false|\\
-\verb|style| & \verb|list|, \verb|plain|, \verb|notes| & \verb|credit| &
+\verb|style| & a card style; \verb|cards| & \verb|credit| &
   \verb|true|, \verb|false|\\
 \verb|notecolor| & a colour & \verb|order| & \verb|true|, \verb|false|\\
 \verb|width|, \verb|height| & \verb|auto|, a dimension & \verb|roof| &
