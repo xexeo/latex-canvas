@@ -461,18 +461,119 @@ de um mapa da jornada (Se\c{c}\~ao~\ref{sec:cjm}).
 para documentos nos quais outro pacote define |\card|.  Os cart\~oes
 aparecem na ordem em que s\~ao escritos.
 
-\subsection{Estilos de cart\~ao}
+\subsection{Apar\^encia dos cart\~oes}\label{sec:cardlook}
 
-A chave |style| escolhe a apar\^encia dos cart\~oes: |list| (marcadores, o
-padr\~ao), |plain| (par\'agrafos) ou |notes| (notas adesivas, o padr\~ao do
-HoPE Canvas).  A chave |notecolor| define a cor das notas.
+A apar\^encia de um cart\~ao \'e definida pelas \emph{chaves de cart\~ao} (Tabela~\ref{tab:cardkeys}).
+Elas podem ser dadas em cinco n\'{\i}veis; um n\'{\i}vel posterior prevalece sobre um anterior:
+\begin{enumerate}
+\item todo o documento: |\CanvasCardSetup|\marg{chaves};
+\item um tipo de canvas: |\CanvasCardSetup[bmc]|\marg{chaves}; depois, o estilo de cart\~ao do canvas (chave |style| do ambiente, ou o estilo que uma regi\~ao declara);
+\item um canvas: a chave do ambiente |cards=|\marg{chaves};
+\item uma regi\~ao: no pre\^ambulo, |\CanvasCardSetup[bmc/partners]|\marg{chaves}; dentro do canvas, |\cardsetup[partners]|\marg{chaves};
+  |\cardsetup|\marg{chaves} sem regi\~ao se aplica a todas as regi\~oes;
+\item um cart\~ao: |\card|\oarg{chaves}\marg{regi\~ao}\marg{texto}.
+\end{enumerate}
+As configura\c{c}\~oes feitas com |\cardsetup| dentro de um canvas valem para os cart\~oes escritos depois delas e terminam com o canvas. As configura\c{c}\~oes do pre\^ambulo se acumulam: cada chamada acrescenta chaves \`as anteriores.
 
+\DescribeMacro{\CanvasCardSetup}
+\DescribeMacro{\cardsetup}
+|\CanvasCardSetup|\oarg{tipo}\marg{chaves},
+|\CanvasCardSetup|\oarg{tipo|/|regi\~ao}\marg{chaves} e, dentro de um canvas,
+|\cardsetup|\oarg{regi\~ao}\marg{chaves}. A regi\~ao pode ser um identificador ou um apelido, como em |\card|. |\CanvasCardSetup| tamb\'em funciona dentro de um canvas, onde equivale a |\cardsetup|.
+
+O argumento opcional de |\card| \'e uma lista cujos itens podem ser chaves com valor, chaves sem valor (|done|), estilos de cart\~ao (|notes|) ou cores (|red|), em qualquer combina\c{c}\~ao: |\card[notes,red!20]|\marg{regi\~ao}
+\marg{texto} \'e uma nota vermelha e |\card[red]| colore o marcador (bolinha), como antes.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Chaves de cart\~ao. As cores s\~ao express\~oes do \textsf{xcolor}; uma cor vazia \'e derivada da paleta do canvas.}\label{tab:cardkeys}
+\begin{tabular}{@{}lL{30mm}L{76mm}@{}}
+\toprule
+Chave & Padr\~ao & Significado\\
+\midrule
+|style| & --- & um estilo de cart\~ao (Tabela~\ref{tab:cardstyles})\\
+|shape| & |list| & |list| (marcador e texto), |plain| (texto), |note|
+  (caixa preenchida) ou |box| (caixa com moldura)\\
+|color| & derivada & a cor principal: do marcador (|list|), do texto (|plain|), do preenchimento (|note|) ou da moldura (|box|)\\
+|text color| & |cnv@text| & cor do texto\\
+|font| & vazio & comandos de fonte acrescentados \`a fonte do canvas, como |\itshape| ou |\bfseries|\\
+|align| & |left| & |left|, |center|, |right| ou |justify|\\
+|marker| & |\textbullet| & o que fica antes de um cart\~ao |list|; vazio para nenhum\\
+|marker color| & |cnv@bullet| & cor do marcador\\
+|marker width| & |.85em| & largura em que o marcador fica suspenso (apelido |indent|)\\
+|no marker| & --- & |marker=| e |marker width=0pt|\\
+|todo|, |done| & --- & uma caixa de sele\c{c}\~ao vazia ou preenchida como marcador\\
+|fill| & |cnv@note| & preenchimento dos cart\~oes |note| e |box|; |none| para nenhum preenchimento\\
+|frame| & derivada & cor da moldura dos cart\~oes |note| e |box|; |none| para nenhuma moldura\\
+|frame width| & |.35pt| & largura da moldura\\
+|padding| & |.3em| & espa\c{c}o entre a moldura e o texto\\
+|skip| & |.3| & espa\c{c}o antes de um cart\~ao, como fator da altura da linha\\
+|label| & vazio & texto impresso antes do texto do cart\~ao, como |Risco:|\\
+|label font| & |\bfseries| & fonte do r\'otulo\\
+|label color| & cor do texto & cor do r\'otulo\\
+|stage| & --- & a coluna de um mapa de jornada (Se\c{c}\~ao~\ref{sec:cjm})\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\DescribeMacro{\DeclareCardStyle}
+|\DeclareCardStyle|\marg{nome}\marg{chaves} d\'a um nome a uma lista de chaves de cart\~ao.
+Um estilo pode usar outro (|style=notes,...|) e \'e usado com a chave |style| ou apenas pelo seu nome na op\c{c}\~ao de |\card|. Os estilos predefinidos est\~ao listados na Tabela~\ref{tab:cardstyles}; |list|, |plain| e |notes| tamb\'em s\~ao os valores da chave de ambiente |style| de vers\~oes anteriores, que continua funcionando. A chave |notecolor| do ambiente ainda define a cor da paleta das notas.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Estilos de cart\~ao predefinidos.}\label{tab:cardstyles}
+\begin{tabular}{@{}lL{100mm}@{}}
+\toprule
+Estilo & Apar\^encia\\
+\midrule
+|list| & marcador e texto (o padr\~ao)\\
+|plain| & somente texto\\
+|notes| & notas adesivas (o padr\~ao do HoPE Canvas)\\
+|box| & texto em uma moldura fina, sem preenchimento\\
+|numbered| & 1., 2., \dots\ em cada regi\~ao\\
+|checklist| & caixas de sele\c{c}\~ao; |\card[done]| preenche uma\\
+|dashes| & meias-riscas em vez de marcadores\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\DescribeMacro{\CardNumber}
+\DescribeMacro{\CardCheckbox}
+\DescribeMacro{\CardCheckboxDone}
+Marcadores podem ser qualquer texto. |\CardNumber| \'e o n\'umero do cart\~ao em sua regi\~ao; assim, |marker=(\CardNumber)| numera os cart\~oes como (1), (2)\dots; |\CardCheckbox| e |\CardCheckboxDone| desenham as caixas de sele\c{c}\~ao do estilo |checklist|.
+
+Um exemplo com todos os n\'{\i}veis:
 \begin{verbatim}
-\begin{leancanvas}[style=notes,notecolor=yellow!30,header=false]
-  \card{problem}{A matricula leva uma semana}
-  \card[green!25]{solution}{Matricula online}
+\CanvasCardSetup{skip=.5}                 % todos os canvas
+\CanvasCardSetup[swot]{style=box}         % todas as SWOT
+\DeclareCardStyle{risk}{shape=note,fill=red!12,frame=red!60!black,
+  label=Risco:,label color=red!60!black}
+...
+\begin{leancanvas}[cards={align=justify}]
+  \cardsetup[metrics]{style=checklist}
+  \card[done]{metrics}{Matriculas por dia}
+  \card{metrics}{Evasoes no primeiro mes}
+  \card[risk]{problem}{A matricula leva uma semana}
+  \card[notes,green!25]{solution}{Matricula online}
+  \card[numbered]{channels}{Cartazes no campus}
 \end{leancanvas}
 \end{verbatim}
+
+\begin{center}
+\begin{minipage}{.8\linewidth}
+\begin{leancanvas}[cards={align=justify},header=false,credit=false]
+  \cardsetup[metrics]{style=checklist}
+  \card[done]{metrics}{Matr\'{\i}culas por dia}
+  \card{metrics}{Evas\~oes no primeiro m\^es}
+  \card[shape=note,fill=red!12,frame=red!60!black,label=Risco:,
+    label color=red!60!black]{problem}{A matr\'{\i}cula leva uma semana}
+  \card[notes,green!25]{solution}{Matr\'{\i}cula online}
+  \card[numbered]{channels}{Cartazes no campus}
+  \card[numbered]{channels}{Gr\^emio estudantil}
+\end{leancanvas}
+\end{minipage}
+\end{center}
 
 \subsection{Texto que n\~ao cabe}
 
@@ -608,7 +709,10 @@ Chave & Valores & Padr\~ao & Significado\\
   perguntas-guia (axioma A6).\\
 |hints| & |true|, |false| & |true| & Imprime as dicas no rodap\'e das
   regi\~oes dos canvas Xex\'eo.\\
-|style| & |list|, |plain|, |notes| & |list| & Estilo dos cart\~oes.\\
+|style| & um estilo de cart\~ao & |list| & Estilo dos cart\~oes
+  (Tabela~\ref{tab:cardstyles}).\\
+|cards| & chaves de cart\~ao & --- & Chaves de cart\~ao deste canvas
+  (Se\c{c}\~ao~\ref{sec:cardlook}).\\
 |notecolor| & uma cor & paleta & Cor das notas adesivas.\\
 |title|, |project| & texto & vazio & T\'{\i}tulo do plano (cabe\c{c}alho).\\
 |author| & texto & vazio & Autor (cabe\c{c}alho).\\
