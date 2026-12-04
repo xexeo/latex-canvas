@@ -30,6 +30,8 @@ required=(
   canvaskit-quickref-en.pdf
   canvaskit-quickref-pt.tex
   canvaskit-quickref-pt.pdf
+  canvaskit-manual-pt.tex
+  canvaskit-manual-pt.pdf
   canvaskit-examples-a4.tex
   canvaskit-examples-a4.pdf
   canvaskit-examples-letter.tex
