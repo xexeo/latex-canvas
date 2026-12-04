@@ -13,7 +13,7 @@
 %
 %\iffalse
 %<package>\NeedsTeXFormat{LaTeX2e}[2020/10/01]
-%<package>\ProvidesPackage{canvaskit}[2026/12/02 v2.0.0 Planning canvases drawn with TikZ]
+%<package>\ProvidesPackage{canvaskit}[2026/12/04 v2.1.0 Planning canvases drawn with TikZ]
 %<*driver>
 \documentclass[a4paper]{ltxdoc}
 \usepackage{iftex}
@@ -185,7 +185,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 %</driver>
 % \fi
 %
-% \CheckSum{5574}
+% \CheckSum{6074}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -211,6 +211,10 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 %   A4 and Letter; themes, decorations, instance keys and setups; Value
 %   Proposition Canvas, Empathy Map, Customer Journey Map, SWOT/TOWS and
 %   Project Model Canvas; Team Canvas as a worked example}
+% \changes{v2.1.0}{2026/12/04}{Card appearance: card keys, card styles
+%   (\cs{DeclareCardStyle}), setups per document, type, canvas and region
+%   (\cs{CanvasCardSetup}, \cs{cardsetup}, key \texttt{cards}); new styles
+%   box, numbered, checklist and dashes; Portuguese user manual}
 %
 % \maketitle
 %
@@ -724,18 +728,142 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % documents in which another package defines |\card|.  Cards appear in the
 % order in which they are written.
 %
-% \subsection{Card styles}
+% \subsection{Card appearance}\label{sec:cardlook}
 %
-% Key |style| chooses how cards look: |list| (bullets, the default),
-% |plain| (paragraphs) or |notes| (sticky notes, the default of the HoPE
-% Canvas).  Key |notecolor| sets the colour of the notes.
+% How a card looks is set by \emph{card keys} (Table~\ref{tab:cardkeys}).
+% They can be given at five levels; a later level wins over an earlier one:
+% \begin{enumerate}
+% \item the whole document: |\CanvasCardSetup|\marg{keys};
+% \item one canvas type: |\CanvasCardSetup[bmc]|\marg{keys}; then the card
+%   style of the canvas (key |style| of the environment, or the style that
+%   a region declares);
+% \item one canvas: the environment key |cards=|\marg{keys};
+% \item one region: in the preamble,
+%   |\CanvasCardSetup[bmc/partners]|\marg{keys}; inside the canvas,
+%   |\cardsetup[partners]|\marg{keys};
+%   |\cardsetup|\marg{keys} without a region applies to every region;
+% \item one card: |\card|\oarg{keys}\marg{region}\marg{text}.
+% \end{enumerate}
+% Setups made with |\cardsetup| inside a canvas apply to the cards written
+% after them, and end with the canvas.  The preamble setups accumulate:
+% each call adds keys to the ones before.
 %
+% \DescribeMacro{\CanvasCardSetup}
+% \DescribeMacro{\cardsetup}
+% |\CanvasCardSetup|\oarg{type}\marg{keys},
+% |\CanvasCardSetup|\oarg{type|/|region}\marg{keys} and, inside a canvas,
+% |\cardsetup|\oarg{region}\marg{keys}.  The region may be an identifier or
+% an alias, as in |\card|.  |\CanvasCardSetup| also works inside a canvas,
+% where it means |\cardsetup|.
+%
+% The optional argument of |\card| is a list whose items can be keys with
+% a value, keys without a value (|done|), card styles (|notes|) or
+% colours (|red|), in any mix: |\card[notes,red!20]|\marg{region}%
+% \marg{text} is a red note and |\card[red]| colours the bullet, as before.
+%
+% \begin{table}[htbp]
+% \centering\small
+% \caption{Card keys.  Colours are \textsf{xcolor} expressions; an empty
+% colour is derived from the canvas palette.}\label{tab:cardkeys}
+% \begin{tabular}{@{}lL{30mm}L{76mm}@{}}
+% \toprule
+% Key & Default & Meaning\\
+% \midrule
+% |style| & --- & a card style (Table~\ref{tab:cardstyles})\\
+% |shape| & |list| & |list| (marker and text), |plain| (text), |note|
+%   (filled box) or |box| (framed box)\\
+% |color| & derived & the main colour: of the marker (|list|), of the text
+%   (|plain|), of the fill (|note|) or of the frame (|box|)\\
+% |text color| & |cnv@text| & colour of the text\\
+% |font| & empty & font commands added to the canvas font, such as
+%   |\itshape| or |\bfseries|\\
+% |align| & |left| & |left|, |center|, |right| or |justify|\\
+% |marker| & |\textbullet| & what hangs before a |list| card; empty for
+%   none\\
+% |marker color| & |cnv@bullet| & colour of the marker\\
+% |marker width| & |.85em| & width the marker hangs in (alias |indent|)\\
+% |no marker| & --- & |marker=| and |marker width=0pt|\\
+% |todo|, |done| & --- & an empty or a filled checkbox as the marker\\
+% |fill| & |cnv@note| & fill of |note| and |box| cards; |none| for no fill\\
+% |frame| & derived & frame colour of |note| and |box| cards; |none| for no
+%   frame\\
+% |frame width| & |.35pt| & width of the frame\\
+% |padding| & |.3em| & space between the frame and the text\\
+% |skip| & |.3| & space before a card, as a factor of the line height\\
+% |label| & empty & text printed before the card text, such as |Risk:|\\
+% |label font| & |\bfseries| & font of the label\\
+% |label color| & text colour & colour of the label\\
+% |stage| & --- & the column of a journey map (Section~\ref{sec:cjm})\\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+%
+% \DescribeMacro{\DeclareCardStyle}
+% |\DeclareCardStyle|\marg{name}\marg{keys} names a list of card keys.
+% A style may use another (|style=notes,...|) and is used with the key
+% |style|, or by its name alone in the option of |\card|.  The built-in
+% styles are listed in Table~\ref{tab:cardstyles}; |list|, |plain| and
+% |notes| are also the values of the environment key |style| of earlier
+% versions, which keeps working.  The key |notecolor| of the environment
+% still sets the palette colour of notes.
+%
+% \begin{table}[htbp]
+% \centering\small
+% \caption{Built-in card styles.}\label{tab:cardstyles}
+% \begin{tabular}{@{}lL{100mm}@{}}
+% \toprule
+% Style & Look\\
+% \midrule
+% |list| & bullet and text (the default)\\
+% |plain| & text only\\
+% |notes| & sticky notes (the default of the HoPE Canvas)\\
+% |box| & text in a thin frame, without fill\\
+% |numbered| & 1., 2., \dots\ in each region\\
+% |checklist| & checkboxes; |\card[done]| fills one\\
+% |dashes| & en dashes instead of bullets\\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+%
+% \DescribeMacro{\CardNumber}
+% \DescribeMacro{\CardCheckbox}
+% \DescribeMacro{\CardCheckboxDone}
+% Markers are any text.  |\CardNumber| is the number of the card in its
+% region, so |marker=(\CardNumber)| numbers cards as (1), (2)\dots;
+% |\CardCheckbox| and |\CardCheckboxDone| draw the checkboxes of the
+% |checklist| style.
+%
+% An example with all levels:
 % \begin{verbatim}
-% \begin{leancanvas}[style=notes,notecolor=yellow!30,header=false]
-%   \card{problem}{Enrolment takes a week}
-%   \card[green!25]{solution}{Online enrolment}
+% \CanvasCardSetup{skip=.5}                 % every canvas
+% \CanvasCardSetup[swot]{style=box}         % every SWOT
+% \DeclareCardStyle{risk}{shape=note,fill=red!12,frame=red!60!black,
+%   label=Risk:,label color=red!60!black}
+% ...
+% \begin{leancanvas}[cards={align=justify}]
+%   \cardsetup[metrics]{style=checklist}
+%   \card[done]{metrics}{Enrolments per day}
+%   \card{metrics}{Drop-outs in the first month}
+%   \card[risk]{problem}{Enrolment takes a week}
+%   \card[notes,green!25]{solution}{Online enrolment}
+%   \card[numbered]{channels}{Campus posters}
 % \end{leancanvas}
 % \end{verbatim}
+%
+% \begin{center}
+% \begin{minipage}{.8\linewidth}
+% \begin{leancanvas}[cards={align=justify},header=false,credit=false]
+%   \cardsetup[metrics]{style=checklist}
+%   \card[done]{metrics}{Enrolments per day}
+%   \card{metrics}{Drop-outs in the first month}
+%   \card[shape=note,fill=red!12,frame=red!60!black,label=Risk:,
+%     label color=red!60!black]{problem}{Enrolment takes a week}
+%   \card[notes,green!25]{solution}{Online enrolment}
+%   \card[numbered]{channels}{Campus posters}
+%   \card[numbered]{channels}{Student union}
+% \end{leancanvas}
+% \end{minipage}
+% \end{center}
 %
 % \subsection{Text that does not fit}
 %
@@ -862,7 +990,10 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 %   questions (axiom A6).\\
 % |hints| & |true|, |false| & |true| & Print the hints at the foot of the
 %   regions of the Xex\'eo canvases.\\
-% |style| & |list|, |plain|, |notes| & |list| & Card style.\\
+% |style| & a card style & |list| & Card style
+%   (Table~\ref{tab:cardstyles}).\\
+% |cards| & card keys & --- & Card keys for this canvas
+%   (Section~\ref{sec:cardlook}).\\
 % |notecolor| & a colour & palette & Colour of sticky notes.\\
 % |title|, |project| & text & empty & Title of the plan (header).\\
 % |author| & text & empty & Author (header).\\
@@ -1897,6 +2028,8 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   author/.store in=\cnv@f@author,
   version/.store in=\cnv@f@version,
   notecolor/.store in=\cnv@notecolor,
+  cards/.store in=\cnv@cardsinst,
+  card/.style={cards={#1}},
   header/.is if=cnv@header,  header/.default=true,
   credit/.is if=cnv@credit,  credit/.default=true,
   roof/.is if=cnv@roof,      roof/.default=true,
@@ -1917,10 +2050,10 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
     {\csname#1\endcsname}}%
   \expandafter\cnv@setkeys\expandafter{\cnv@tmp}}
 \gdef\cnv@defaults{lang=auto,variant=,color=default,theme=default,
-  guides=auto,style=list,width=auto,height=auto,fontsize=auto,
+  guides=auto,style=,width=auto,height=auto,fontsize=auto,
   minfontsize=4pt,font=\sffamily,gap=auto,paper=auto,mode=auto,
   margin=10mm,decoration=,background=,title=,date=,author=,version=,
-  notecolor=,header=true,credit=true,roof=true,order=false,border=false,
+  notecolor=,cards=,header=true,credit=true,roof=true,order=false,border=false,
   hints=true}
 \def\cnv@userkeys{}
 %    \end{macrocode}
@@ -2522,15 +2655,14 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   \ifx\cnv@type\cnv@basetype\else\cnv@applykeys{\cnv@type}{}\fi
   \cnv@setkeyscs{cnv@V@\cnv@basetype @\cnv@thevariant @keys}%
   \cnv@setkeys{#2}%
-  \cnv@ifcs{cnv@card@\cnv@style}{}{%
-    \PackageError{canvaskit}{Unknown card style `\cnv@style'}%
-      {Use list, plain or notes.}%
-    \def\cnv@style{list}}%
+  \cnv@checkcardstyle
   \cnv@resolvelang
   \cnv@ifcs{cnv@SETUP@\cnv@type}{\csname cnv@SETUP@\cnv@type\endcsname}{}%
   \cnv@clearcards
+  \cnv@seedcardsetup
   \cnv@insidetrue
   \def\card{\cnv@card}%
+  \def\cardsetup{\cnv@bodycardsetup}%
   \setbox\cnv@junkbox\vbox\bgroup}
 \def\cnv@end{%
   \egroup
@@ -2575,7 +2707,9 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   \edef\cnv@tmp{\csname cnv@T@\cnv@type @regions\endcsname}%
   \@for\cnv@i:=\cnv@tmp\do{%
     \expandafter\global\expandafter\let\csname cnv@c@\cnv@i\endcsname\@empty
-    \expandafter\global\expandafter\let\csname cnv@d@\cnv@i\endcsname\relax}}
+    \expandafter\global\expandafter\let\csname cnv@rs@\cnv@i\endcsname\@empty
+    \expandafter\global\expandafter\let\csname cnv@d@\cnv@i\endcsname\relax}%
+  \global\let\cnv@bodysetup\@empty}
 \def\cnv@checkdrawn{%
   \edef\cnv@tmp{\csname cnv@T@\cnv@type @regions\endcsname}%
   \@for\cnv@i:=\cnv@tmp\do{%
@@ -2588,23 +2722,190 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 %    \end{macrocode}
 % \end{macro}\end{macro}
 %
+% \subsection{Card appearance}
+%
+% A card is drawn from a set of card keys (family |/canvaskit/card|).
+% Every card starts from the built-in values of |\cnv@cardreset| and then
+% applies, in this order: the global setup, the setup of its canvas type,
+% the card style of the canvas or region (key |style|), the instance key
+% |cards|, the setups given inside the canvas body (for all cards, then for
+% the card's region) and finally the card's own keys.  Later keys win.
+% Each card stores its body, region and own keys when it is written, so a
+% |\cardsetup| affects only the cards that follow it.
+%
+% \begin{macro}{\cnv@cardreset}
+% Built-in values.  An empty colour means ``derived'': the marker takes
+% |color|, then |cnv@bullet|; the text takes |color| in the |plain| shape,
+% else |cnv@text|; a note is filled with |color|, then |cnv@note|; a box
+% is framed with |color|, then |cnv@bullet|.
+%    \begin{macrocode}
+\def\cnv@cardreset{%
+  \def\cnv@ck@shape{list}\def\cnv@ck@color{}\def\cnv@ck@text{}%
+  \def\cnv@ck@font{}\def\cnv@ck@align{left}%
+  \def\cnv@ck@marker{\textbullet}\def\cnv@ck@mcolor{}%
+  \def\cnv@ck@mwidth{.85em}%
+  \def\cnv@ck@fill{}\def\cnv@ck@frame{}\def\cnv@ck@rule{.35pt}%
+  \def\cnv@ck@sep{.3em}\def\cnv@ck@skip{.3}%
+  \def\cnv@ck@label{}\def\cnv@ck@labelfont{\bfseries}%
+  \def\cnv@ck@labelcolor{}}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\cnv@cardkeys}
+% The card keys.  |stage| is read when the card is written; the others
+% when it is drawn.
+%    \begin{macrocode}
+\def\cnv@cardkeys#1{\pgfkeys{/canvaskit/card/.cd,#1}}
+\def\cnv@cardkeyscs#1{%
+  \expandafter\expandafter\expandafter\cnv@cardkeys
+  \expandafter\expandafter\expandafter{\csname#1\endcsname}}
+\pgfkeys{/canvaskit/card/.is family,/canvaskit/card/.cd,
+  color/.store in=\cnv@ck@color,colour/.style={color=#1},
+  stage/.store in=\cnv@cd@stage,
+  style/.code={\cnv@applycardstyle{#1}},
+  shape/.store in=\cnv@ck@shape,
+  text color/.store in=\cnv@ck@text,
+  text colour/.style={text color=#1},
+  font/.store in=\cnv@ck@font,
+  align/.store in=\cnv@ck@align,
+  marker/.store in=\cnv@ck@marker,
+  marker color/.store in=\cnv@ck@mcolor,
+  marker colour/.style={marker color=#1},
+  marker width/.store in=\cnv@ck@mwidth,
+  indent/.style={marker width=#1},
+  no marker/.style={marker=,marker width=0pt},
+  fill/.store in=\cnv@ck@fill,
+  frame/.store in=\cnv@ck@frame,
+  frame width/.store in=\cnv@ck@rule,
+  padding/.store in=\cnv@ck@sep,
+  skip/.store in=\cnv@ck@skip,
+  label/.store in=\cnv@ck@label,
+  label font/.store in=\cnv@ck@labelfont,
+  label color/.store in=\cnv@ck@labelcolor,
+  label colour/.style={label color=#1},
+  todo/.style={marker=\CardCheckbox},
+  done/.style={marker=\CardCheckboxDone},
+  .unknown/.code={\PackageError{canvaskit}%
+    {Unknown card key `\pgfkeyscurrentname'}%
+    {Card keys: style, shape, color, text color, font, align, marker,
+     marker color, marker width, indent, no marker, fill, frame,
+     frame width, padding, skip, label, label font, label color, todo,
+     done, stage.}}}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\DeclareCardStyle}
+% A card style is a named list of card keys.  The built-in styles reset
+% the marker, so that a style chosen later replaces one chosen earlier.
+%    \begin{macrocode}
+\NewDocumentCommand\DeclareCardStyle{m+m}{%
+  \cnv@csgdef{cnv@CS@#1}{#2}%
+  \cnv@listaddnew{cnv@cardstyles}{#1}}
+\def\cnv@applycardstyle#1{%
+  \cnv@ifcs{cnv@CS@#1}{\cnv@cardkeyscs{cnv@CS@#1}}%
+    {\PackageError{canvaskit}{Unknown card style `#1'}%
+       {Declared card styles: \cnv@cardstyles.}}}
+\def\cnv@checkcardstyle{%
+  \ifx\cnv@style\@empty\else
+    \cnv@ifcs{cnv@CS@\cnv@style}{}{%
+      \PackageError{canvaskit}{Unknown card style `\cnv@style'}%
+        {Declared card styles: \cnv@cardstyles.}%
+      \let\cnv@style\@empty}%
+  \fi}
+\newcommand*\CardCheckbox{{\fboxsep\z@\fboxrule.06em
+  \fbox{\rule{\z@}{.62em}\rule{.62em}{\z@}}}}
+\newcommand*\CardCheckboxDone{\rule{.74em}{.74em}}
+\newcount\cnv@cardno
+\newcommand*\CardNumber{\number\cnv@cardno}
+\DeclareCardStyle{list}{shape=list,marker=\textbullet,marker width=.85em}
+\DeclareCardStyle{plain}{shape=plain}
+\DeclareCardStyle{notes}{shape=note}
+\DeclareCardStyle{box}{shape=box}
+\DeclareCardStyle{numbered}{shape=list,marker=\CardNumber.,
+  marker width=1.35em}
+\DeclareCardStyle{checklist}{shape=list,marker=\CardCheckbox,
+  marker width=1.15em}
+\DeclareCardStyle{dashes}{shape=list,marker=--,marker width=.85em}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\CanvasCardSetup}
+% \begin{macro}{\cardsetup}
+% Outside a canvas, |\CanvasCardSetup|\oarg{target}\marg{keys} adds keys
+% to the global setup (no target), to a canvas type (|[bmc]|) or to one
+% region of a type (|[bmc/partners]|, resolved when a canvas of that type
+% begins).  Inside a canvas, it is |\cardsetup|\oarg{region}\marg{keys}:
+% keys for the cards that follow, in every region or in one region.  All
+% setups are global, because canvases and their bodies are groups.
+%    \begin{macrocode}
+\def\cnv@gappendkeys#1#2{%
+  \cnv@ifcs{#1}{}{\cnv@csgdef{#1}{}}%
+  \expandafter\g@addto@macro\csname#1\endcsname{#2,}}
+\NewDocumentCommand\CanvasCardSetup{o+m}{%
+  \ifcnv@inside
+    \IfValueTF{#1}{\cnv@bodycardsetup[#1]{#2}}{\cnv@bodycardsetup{#2}}%
+  \else
+    \IfValueTF{#1}{%
+      \in@{/}{#1}%
+      \ifin@
+        \cnv@splitslash#1\@nil
+        \cnv@ifcs{cnv@pcsl@\cnv@sa}{}{\cnv@csgdef{cnv@pcsl@\cnv@sa}{}}%
+        \edef\cnv@tmp{\noexpand\g@addto@macro
+          \expandafter\noexpand\csname cnv@pcsl@\cnv@sa\endcsname
+          {\noexpand\cnv@seedone{\cnv@sb}{\unexpanded{#2}}}}%
+        \cnv@tmp
+      \else
+        \cnv@gappendkeys{cnv@cs@#1}{#2}%
+      \fi}%
+      {\cnv@gappendkeys{cnv@cs@*}{#2}}%
+  \fi}
+\NewDocumentCommand\cnv@bodycardsetup{o+m}{%
+  \IfValueTF{#1}%
+    {\cnv@resolveregion{#1}%
+     \ifx\cnv@rid\@empty\else\cnv@gappendkeys{cnv@rs@\cnv@rid}{#2}\fi}%
+    {\g@addto@macro\cnv@bodysetup{#2,}}}
+\def\cnv@seedone#1#2{%
+  \cnv@resolveregion{#1}%
+  \ifx\cnv@rid\@empty\else\cnv@gappendkeys{cnv@rs@\cnv@rid}{#2}\fi}
+\def\cnv@seedcardsetup{%
+  \cnv@ifcs{cnv@pcsl@\cnv@basetype}%
+    {\csname cnv@pcsl@\cnv@basetype\endcsname}{}}
+\let\cnv@bodysetup\@empty
+%    \end{macrocode}
+% \end{macro}\end{macro}
+%
 % \begin{macro}{\card}
 % \begin{macro}{\canvascard}
-% The optional argument of |\card| is a colour, or a key list with |color|
-% and |stage| (the column of a parametric canvas: |\card[stage=2]{actions}|
-% is |\card{actions/2}|).
+% The optional argument of |\card| is a list whose items are keys with a
+% value (|fill=red!10|), keys without one (|done|), card styles (|notes|)
+% or colours (|red|): |\card[notes,red!20]{...}| is a red note.  |stage|
+% names the column of a parametric canvas (|\card[stage=2]{actions}| is
+% |\card{actions/2}|).  The keys are tried once here, so that errors point
+% at the card, and stored with the setups in force.
 %    \begin{macrocode}
-\pgfkeys{/canvaskit/card/.is family,/canvaskit/card/.cd,
-  color/.store in=\cnv@cd@color,colour/.style={color=#1},
-  stage/.store in=\cnv@cd@stage,
-  .unknown/.code={\PackageError{canvaskit}%
-    {Unknown card key `\pgfkeyscurrentname'}{Use color or stage.}}}
+\def\cnv@cardopt#1{%
+  \def\cnv@cd@own{}%
+  \pgfkeys{/canvaskit/cardopt/.cd,#1}}
+\pgfkeys{/canvaskit/cardopt/.cd,
+  .unknown/.code={%
+    \def\cnv@tmpa{#1}%
+    \ifx\cnv@tmpa\pgfkeysnovalue@text
+      \pgfkeysifdefined{/canvaskit/card/\pgfkeyscurrentname/.@cmd}%
+        {\edef\cnv@tmpa{\pgfkeyscurrentname}}%
+        {\cnv@ifcs{cnv@CS@\pgfkeyscurrentname}%
+           {\edef\cnv@tmpa{style=\pgfkeyscurrentname}}%
+           {\edef\cnv@tmpa{color={\pgfkeyscurrentname}}}}%
+    \else
+      \edef\cnv@tmpa{\pgfkeyscurrentname={\unexpanded{#1}}}%
+    \fi
+    \edef\cnv@cd@own{\unexpanded\expandafter{\cnv@cd@own}%
+      \unexpanded\expandafter{\cnv@tmpa},}}}
 \NewDocumentCommand\cnv@card{O{}m+m}{%
   \ifcnv@inside
     \begingroup
-    \def\cnv@cd@color{}\def\cnv@cd@stage{}%
-    \in@{=}{#1}%
-    \ifin@\pgfkeys{/canvaskit/card/.cd,#1}\else\def\cnv@cd@color{#1}\fi
+    \cnv@cardreset\def\cnv@cd@stage{}%
+    \cnv@cardopt{#1}%
+    \expandafter\cnv@cardkeys\expandafter{\cnv@cd@own}%
     \ifx\cnv@cd@stage\@empty
       \cnv@resolveregion{#2}%
     \else
@@ -2614,7 +2915,11 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
     \ifx\cnv@rid\@empty\else
       \edef\cnv@tmp{\noexpand\g@addto@macro
         \expandafter\noexpand\csname cnv@c@\cnv@rid\endcsname
-        {\noexpand\cnv@onecard{\cnv@cd@color}}}%
+        {\noexpand\cnv@onecard{%
+          \unexpanded\expandafter{\cnv@bodysetup}%
+          \cnv@ifcs{cnv@rs@\cnv@rid}{\unexpanded\expandafter\expandafter
+            \expandafter{\csname cnv@rs@\cnv@rid\endcsname}}{}%
+          \unexpanded\expandafter{\cnv@cd@own}}}}%
       \cnv@tmp
       \expandafter\g@addto@macro\csname cnv@c@\cnv@rid\endcsname{{#3}}%
     \fi
@@ -3217,6 +3522,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
     \hsize#2\relax\linewidth\hsize
     \cnv@setfont{#1}\cnv@parsetup
     \cnv@bw=.85em
+    \cnv@cardno\z@
     \cnv@firsttrue
     \ifcnv@showguide
       \noindent{\cnv@guidestyle\cnv@guidetext}\par
@@ -3230,33 +3536,130 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % \end{macro}
 %
 % \begin{macro}{\cnv@onecard}
-% Card styles: |list| (bullets), |plain| and |notes| (sticky notes).  The
-% optional colour of |\card| colours the bullet, the text or the note.
-% Bullets hang in a |\leftskip|, so that every line can be measured.
+% Draws one card: applies the key chain (see ``Card appearance''), the
+% space before the card, the derived colours, then the shape.  The number
+% of the card in its region is |\CardNumber|.
 %    \begin{macrocode}
 \def\cnv@onecard#1#2{%
-  \ifcnv@first\cnv@firstfalse\else\par\vskip.3\baselineskip\fi
-  \csname cnv@card@\cnv@style\endcsname{#1}{#2}}
-\def\cnv@card@list#1#2{%
-  \begingroup\leftskip\cnv@bw
-  \noindent\llap{\hb@xt@\cnv@bw{\begingroup
-    \ifx\relax#1\relax\color{cnv@bullet}\else\color{#1}\fi
-    \textbullet\endgroup\hss}}%
-  {\color{cnv@text}\ignorespaces#2}\par\endgroup}
-\def\cnv@card@plain#1#2{%
-  \noindent{\ifx\relax#1\relax\color{cnv@text}\else\color{#1}\fi
-  \ignorespaces#2}\par}
-\def\cnv@card@notes#1#2{%
-  \noindent\begingroup
-  \ifx\relax#1\relax\colorlet{cnv@thisnote}{cnv@note}%
-  \else\colorlet{cnv@thisnote}{#1}\fi
-  \fboxsep.3em\fboxrule.35pt
-  \fcolorbox{cnv@thisnote!55!black}{cnv@thisnote}{%
-    \parbox{\dimexpr\hsize-2\fboxsep-2\fboxrule\relax}%
-      {\cnv@parsetup\noindent{\color{cnv@text}\ignorespaces#2}\par}}%
-  \endgroup\par}
+  \advance\cnv@cardno\@ne
+  \begingroup
+  \cnv@cardreset
+  \cnv@ifcs{cnv@cs@*}{\cnv@cardkeyscs{cnv@cs@*}}{}%
+  \cnv@ifcs{cnv@cs@\cnv@basetype}{\cnv@cardkeyscs{cnv@cs@\cnv@basetype}}{}%
+  \ifx\cnv@style\@empty\else\cnv@applycardstyle{\cnv@style}\fi
+  \expandafter\cnv@cardkeys\expandafter{\cnv@cardsinst}%
+  \cnv@cardkeys{#1}%
+  \ifcnv@first\else\par\vskip\cnv@ck@skip\baselineskip\fi
+  \cnv@cardcolors
+  \cnv@ifcs{cnv@shape@\cnv@ck@shape}{}{%
+    \PackageError{canvaskit}{Unknown card shape `\cnv@ck@shape'}%
+      {Use list, plain, note or box.}%
+    \def\cnv@ck@shape{list}}%
+  \csname cnv@shape@\cnv@ck@shape\endcsname{#2}%
+  \endgroup
+  \cnv@firstfalse}
+\def\cnv@cardcolors{%
+  \ifx\cnv@ck@mcolor\@empty
+    \ifx\cnv@ck@color\@empty\def\cnv@ck@mcolor{cnv@bullet}%
+    \else\let\cnv@ck@mcolor\cnv@ck@color\fi
+  \fi
+  \ifx\cnv@ck@text\@empty
+    \def\cnv@ck@text{cnv@text}%
+    \def\cnv@tmp{plain}%
+    \ifx\cnv@ck@shape\cnv@tmp
+      \ifx\cnv@ck@color\@empty\else\let\cnv@ck@text\cnv@ck@color\fi
+    \fi
+  \fi
+  \ifx\cnv@ck@labelcolor\@empty\let\cnv@ck@labelcolor\cnv@ck@text\fi}
 %    \end{macrocode}
 % \end{macro}
+%
+% \begin{macro}{\cnv@cardalign}
+% Alignment of the card text.  The fil glue that centres or right-aligns
+% a line is added to the |\leftskip| that each shape sets.
+%    \begin{macrocode}
+\def\cnv@cardalign{%
+  \cnv@ifcs{cnv@calign@\cnv@ck@align}%
+    {\csname cnv@calign@\cnv@ck@align\endcsname}%
+    {\PackageError{canvaskit}{Unknown card alignment `\cnv@ck@align'}%
+       {Use left, center, right or justify.}%
+     \cnv@calign@left}}
+\def\cnv@calign@left{\def\cnv@lfil{}}
+\def\cnv@calign@right{%
+  \def\cnv@lfil{plus 1fil}\rightskip\z@\parfillskip\z@}
+\def\cnv@calign@center{%
+  \def\cnv@lfil{plus 1fil}\rightskip\z@ plus 1fil\relax\parfillskip\z@}
+\def\cnv@calign@justify{%
+  \def\cnv@lfil{}\rightskip\z@\parfillskip\z@ plus 1fil\relax}
+\let\cnv@calign@centre\cnv@calign@center
+\def\cnv@cardtext#1{{\color{\cnv@ck@text}\cnv@ck@font
+  \ifx\cnv@ck@label\@empty\else
+    {\color{\cnv@ck@labelcolor}\cnv@ck@labelfont\cnv@ck@label}\space
+  \fi
+  \ignorespaces#1}}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\cnv@shape@list}
+% \begin{macro}{\cnv@shape@plain}
+% \begin{macro}{\cnv@shape@note}
+% \begin{macro}{\cnv@shape@box}
+% The four shapes.  Markers hang in a |\leftskip|, so that every line can
+% be measured by the fit engine; framed shapes are one box per card.
+%    \begin{macrocode}
+\def\cnv@shape@list#1{%
+  \cnv@cardalign
+  \cnv@bw=\dimexpr\cnv@ck@mwidth\relax
+  \leftskip\cnv@bw\cnv@lfil\relax
+  \noindent
+  \ifx\cnv@ck@marker\@empty\else
+    \llap{\hb@xt@\cnv@bw{{\color{\cnv@ck@mcolor}\cnv@ck@marker}\hss}}%
+  \fi
+  \cnv@cardtext{#1}\par}
+\def\cnv@shape@plain#1{%
+  \cnv@cardalign
+  \leftskip\z@\cnv@lfil\relax
+  \noindent\cnv@cardtext{#1}\par}
+\def\cnv@shape@note#1{%
+  \ifx\cnv@ck@fill\@empty
+    \ifx\cnv@ck@color\@empty\def\cnv@ck@fill{cnv@note}%
+    \else\let\cnv@ck@fill\cnv@ck@color\fi
+  \fi
+  \ifx\cnv@ck@fill\cnv@none
+    \ifx\cnv@ck@frame\@empty\def\cnv@ck@frame{cnv@bullet}\fi
+  \else
+    \colorlet{cnv@thisnote}{\cnv@ck@fill}\def\cnv@ck@fill{cnv@thisnote}%
+    \ifx\cnv@ck@frame\@empty\def\cnv@ck@frame{cnv@thisnote!55!black}\fi
+  \fi
+  \cnv@framed{#1}}
+\def\cnv@shape@box#1{%
+  \ifx\cnv@ck@frame\@empty
+    \ifx\cnv@ck@color\@empty\def\cnv@ck@frame{cnv@bullet}%
+    \else\let\cnv@ck@frame\cnv@ck@color\fi
+  \fi
+  \ifx\cnv@ck@fill\@empty\def\cnv@ck@fill{none}\fi
+  \cnv@framed{#1}}
+\let\cnv@shape@notes\cnv@shape@note
+\def\cnv@none{none}
+\def\cnv@framed#1{%
+  \noindent\begingroup
+  \fboxsep=\dimexpr\cnv@ck@sep\relax
+  \ifx\cnv@ck@frame\cnv@none\fboxrule\z@
+  \else\fboxrule=\dimexpr\cnv@ck@rule\relax\fi
+  \def\cnv@cardbody{%
+    \parbox{\dimexpr\hsize-2\fboxsep-2\fboxrule\relax}{%
+      \cnv@parsetup\cnv@cardalign\leftskip\z@\cnv@lfil\relax
+      \noindent\cnv@cardtext{#1}\par}}%
+  \ifx\cnv@ck@fill\cnv@none
+    \ifx\cnv@ck@frame\cnv@none\fbox{\cnv@cardbody}%
+    \else{\color{\cnv@ck@frame}\fbox{\cnv@cardbody}}\fi
+  \else
+    \ifx\cnv@ck@frame\cnv@none\colorbox{\cnv@ck@fill}{\cnv@cardbody}%
+    \else\fcolorbox{\cnv@ck@frame}{\cnv@ck@fill}{\cnv@cardbody}\fi
+  \fi
+  \endgroup\par}
+%    \end{macrocode}
+% \end{macro}\end{macro}\end{macro}\end{macro}
 %
 % \subsection{Bands, header, labels and footer}
 %
@@ -5339,6 +5742,14 @@ gives keys.  The region is an identifier or an alias (\verb|partners|,
 \verb|Key Partners|, \verb|parcerias|); case and spaces do not matter.
 Journey map cells: \verb|\card{actions/2}|, \verb|\card{actions/Buy}|.
 \verb|\canvascard| is a synonym.  Empty regions show their guide question.
+Look: \verb|\card[notes,red!20]|, \verb|\card[numbered]|, \verb|\card[done]|;
+keys \verb|shape|, \verb|color|, \verb|text color|, \verb|font|, \verb|align|,
+\verb|marker|, \verb|fill|, \verb|frame|, \verb|padding|, \verb|skip|, \verb|label|.
+Setups: \verb|\CanvasCardSetup[type/region]{keys}| in the preamble,
+\verb|\cardsetup[region]{keys}| in a canvas, \verb|cards={keys}| on the
+environment.  Styles: \verb|list|, \verb|plain|, \verb|notes|, \verb|box|,
+\verb|numbered|, \verb|checklist|, \verb|dashes|; new ones with
+\verb|\DeclareCardStyle{name}{keys}|.
 
 \sect{Page and inline}
 \begin{tabular}{@{}L{40mm}L{136mm}@{}}
@@ -5368,7 +5779,7 @@ Key & Values & Key & Values\\
   \verb|version| & text\\
 \verb|guides| & \verb|auto|, \verb|always|, \verb|never| & \verb|header|
   & \verb|true|, \verb|false|\\
-\verb|style| & \verb|list|, \verb|plain|, \verb|notes| & \verb|credit| &
+\verb|style| & a card style; \verb|cards| & \verb|credit| &
   \verb|true|, \verb|false|\\
 \verb|notecolor| & a colour & \verb|order| & \verb|true|, \verb|false|\\
 \verb|width|, \verb|height| & \verb|auto|, a dimension & \verb|roof| &
@@ -5504,6 +5915,14 @@ um identificador ou um apelido (\verb|parcerias|, \verb|partners|,
 \verb|Key Partners|); mai\'usculas e espa\c{c}os n\~ao importam.  C\'elulas
 do mapa da jornada: \verb|\card{acoes/2}|, \verb|\card{acoes/Compra}|.
 \verb|\canvascard| \'e sin\^onimo.  Regi\~oes vazias mostram a pergunta
+Apar\^encia: \verb|\card[notes,red!20]|, \verb|\card[numbered]|, \verb|\card[done]|;
+chaves \verb|shape|, \verb|color|, \verb|text color|, \verb|font|, \verb|align|,
+\verb|marker|, \verb|fill|, \verb|frame|, \verb|padding|, \verb|skip|, \verb|label|.
+Configura\c{c}\~oes: \verb|\CanvasCardSetup[tipo/regiao]{chaves}| no pre\^ambulo,
+\verb|\cardsetup[regiao]{chaves}| dentro do canvas, \verb|cards={chaves}| no
+ambiente.  Estilos: \verb|list|, \verb|plain|, \verb|notes|, \verb|box|,
+\verb|numbered|, \verb|checklist|, \verb|dashes|; novos com
+\verb|\DeclareCardStyle{nome}{chaves}|.
 guia.
 
 \sect{P\'agina e no texto}
@@ -5536,7 +5955,7 @@ Chave & Valores & Chave & Valores\\
   \verb|version| & texto\\
 \verb|guides| & \verb|auto|, \verb|always|, \verb|never| & \verb|header|
   & \verb|true|, \verb|false|\\
-\verb|style| & \verb|list|, \verb|plain|, \verb|notes| & \verb|credit| &
+\verb|style| & estilo de cart\~ao; \verb|cards| & \verb|credit| &
   \verb|true|, \verb|false|\\
 \verb|notecolor| & uma cor & \verb|order| & \verb|true|, \verb|false|\\
 \verb|width|, \verb|height| & \verb|auto|, uma dimens\~ao & \verb|roof| &
@@ -6068,18 +6487,119 @@ de um mapa da jornada (Se\c{c}\~ao~\ref{sec:cjm}).
 para documentos nos quais outro pacote define |\card|.  Os cart\~oes
 aparecem na ordem em que s\~ao escritos.
 
-\subsection{Estilos de cart\~ao}
+\subsection{Apar\^encia dos cart\~oes}\label{sec:cardlook}
 
-A chave |style| escolhe a apar\^encia dos cart\~oes: |list| (marcadores, o
-padr\~ao), |plain| (par\'agrafos) ou |notes| (notas adesivas, o padr\~ao do
-HoPE Canvas).  A chave |notecolor| define a cor das notas.
+A apar\^encia de um cart\~ao \'e definida pelas \emph{chaves de cart\~ao} (Tabela~\ref{tab:cardkeys}).
+Elas podem ser dadas em cinco n\'{\i}veis; um n\'{\i}vel posterior prevalece sobre um anterior:
+\begin{enumerate}
+\item todo o documento: |\CanvasCardSetup|\marg{chaves};
+\item um tipo de canvas: |\CanvasCardSetup[bmc]|\marg{chaves}; depois, o estilo de cart\~ao do canvas (chave |style| do ambiente, ou o estilo que uma regi\~ao declara);
+\item um canvas: a chave do ambiente |cards=|\marg{chaves};
+\item uma regi\~ao: no pre\^ambulo, |\CanvasCardSetup[bmc/partners]|\marg{chaves}; dentro do canvas, |\cardsetup[partners]|\marg{chaves};
+  |\cardsetup|\marg{chaves} sem regi\~ao se aplica a todas as regi\~oes;
+\item um cart\~ao: |\card|\oarg{chaves}\marg{regi\~ao}\marg{texto}.
+\end{enumerate}
+As configura\c{c}\~oes feitas com |\cardsetup| dentro de um canvas valem para os cart\~oes escritos depois delas e terminam com o canvas. As configura\c{c}\~oes do pre\^ambulo se acumulam: cada chamada acrescenta chaves \`as anteriores.
 
+\DescribeMacro{\CanvasCardSetup}
+\DescribeMacro{\cardsetup}
+|\CanvasCardSetup|\oarg{tipo}\marg{chaves},
+|\CanvasCardSetup|\oarg{tipo|/|regi\~ao}\marg{chaves} e, dentro de um canvas,
+|\cardsetup|\oarg{regi\~ao}\marg{chaves}. A regi\~ao pode ser um identificador ou um apelido, como em |\card|. |\CanvasCardSetup| tamb\'em funciona dentro de um canvas, onde equivale a |\cardsetup|.
+
+O argumento opcional de |\card| \'e uma lista cujos itens podem ser chaves com valor, chaves sem valor (|done|), estilos de cart\~ao (|notes|) ou cores (|red|), em qualquer combina\c{c}\~ao: |\card[notes,red!20]|\marg{regi\~ao}
+\marg{texto} \'e uma nota vermelha e |\card[red]| colore o marcador (bolinha), como antes.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Chaves de cart\~ao. As cores s\~ao express\~oes do \textsf{xcolor}; uma cor vazia \'e derivada da paleta do canvas.}\label{tab:cardkeys}
+\begin{tabular}{@{}lL{30mm}L{76mm}@{}}
+\toprule
+Chave & Padr\~ao & Significado\\
+\midrule
+|style| & --- & um estilo de cart\~ao (Tabela~\ref{tab:cardstyles})\\
+|shape| & |list| & |list| (marcador e texto), |plain| (texto), |note|
+  (caixa preenchida) ou |box| (caixa com moldura)\\
+|color| & derivada & a cor principal: do marcador (|list|), do texto (|plain|), do preenchimento (|note|) ou da moldura (|box|)\\
+|text color| & |cnv@text| & cor do texto\\
+|font| & vazio & comandos de fonte acrescentados \`a fonte do canvas, como |\itshape| ou |\bfseries|\\
+|align| & |left| & |left|, |center|, |right| ou |justify|\\
+|marker| & |\textbullet| & o que fica antes de um cart\~ao |list|; vazio para nenhum\\
+|marker color| & |cnv@bullet| & cor do marcador\\
+|marker width| & |.85em| & largura em que o marcador fica suspenso (apelido |indent|)\\
+|no marker| & --- & |marker=| e |marker width=0pt|\\
+|todo|, |done| & --- & uma caixa de sele\c{c}\~ao vazia ou preenchida como marcador\\
+|fill| & |cnv@note| & preenchimento dos cart\~oes |note| e |box|; |none| para nenhum preenchimento\\
+|frame| & derivada & cor da moldura dos cart\~oes |note| e |box|; |none| para nenhuma moldura\\
+|frame width| & |.35pt| & largura da moldura\\
+|padding| & |.3em| & espa\c{c}o entre a moldura e o texto\\
+|skip| & |.3| & espa\c{c}o antes de um cart\~ao, como fator da altura da linha\\
+|label| & vazio & texto impresso antes do texto do cart\~ao, como |Risco:|\\
+|label font| & |\bfseries| & fonte do r\'otulo\\
+|label color| & cor do texto & cor do r\'otulo\\
+|stage| & --- & a coluna de um mapa de jornada (Se\c{c}\~ao~\ref{sec:cjm})\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\DescribeMacro{\DeclareCardStyle}
+|\DeclareCardStyle|\marg{nome}\marg{chaves} d\'a um nome a uma lista de chaves de cart\~ao.
+Um estilo pode usar outro (|style=notes,...|) e \'e usado com a chave |style| ou apenas pelo seu nome na op\c{c}\~ao de |\card|. Os estilos predefinidos est\~ao listados na Tabela~\ref{tab:cardstyles}; |list|, |plain| e |notes| tamb\'em s\~ao os valores da chave de ambiente |style| de vers\~oes anteriores, que continua funcionando. A chave |notecolor| do ambiente ainda define a cor da paleta das notas.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Estilos de cart\~ao predefinidos.}\label{tab:cardstyles}
+\begin{tabular}{@{}lL{100mm}@{}}
+\toprule
+Estilo & Apar\^encia\\
+\midrule
+|list| & marcador e texto (o padr\~ao)\\
+|plain| & somente texto\\
+|notes| & notas adesivas (o padr\~ao do HoPE Canvas)\\
+|box| & texto em uma moldura fina, sem preenchimento\\
+|numbered| & 1., 2., \dots\ em cada regi\~ao\\
+|checklist| & caixas de sele\c{c}\~ao; |\card[done]| preenche uma\\
+|dashes| & meias-riscas em vez de marcadores\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\DescribeMacro{\CardNumber}
+\DescribeMacro{\CardCheckbox}
+\DescribeMacro{\CardCheckboxDone}
+Marcadores podem ser qualquer texto. |\CardNumber| \'e o n\'umero do cart\~ao em sua regi\~ao; assim, |marker=(\CardNumber)| numera os cart\~oes como (1), (2)\dots; |\CardCheckbox| e |\CardCheckboxDone| desenham as caixas de sele\c{c}\~ao do estilo |checklist|.
+
+Um exemplo com todos os n\'{\i}veis:
 \begin{verbatim}
-\begin{leancanvas}[style=notes,notecolor=yellow!30,header=false]
-  \card{problem}{A matricula leva uma semana}
-  \card[green!25]{solution}{Matricula online}
+\CanvasCardSetup{skip=.5}                 % todos os canvas
+\CanvasCardSetup[swot]{style=box}         % todas as SWOT
+\DeclareCardStyle{risk}{shape=note,fill=red!12,frame=red!60!black,
+  label=Risco:,label color=red!60!black}
+...
+\begin{leancanvas}[cards={align=justify}]
+  \cardsetup[metrics]{style=checklist}
+  \card[done]{metrics}{Matriculas por dia}
+  \card{metrics}{Evasoes no primeiro mes}
+  \card[risk]{problem}{A matricula leva uma semana}
+  \card[notes,green!25]{solution}{Matricula online}
+  \card[numbered]{channels}{Cartazes no campus}
 \end{leancanvas}
 \end{verbatim}
+
+\begin{center}
+\begin{minipage}{.8\linewidth}
+\begin{leancanvas}[cards={align=justify},header=false,credit=false]
+  \cardsetup[metrics]{style=checklist}
+  \card[done]{metrics}{Matr\'{\i}culas por dia}
+  \card{metrics}{Evas\~oes no primeiro m\^es}
+  \card[shape=note,fill=red!12,frame=red!60!black,label=Risco:,
+    label color=red!60!black]{problem}{A matr\'{\i}cula leva uma semana}
+  \card[notes,green!25]{solution}{Matr\'{\i}cula online}
+  \card[numbered]{channels}{Cartazes no campus}
+  \card[numbered]{channels}{Gr\^emio estudantil}
+\end{leancanvas}
+\end{minipage}
+\end{center}
 
 \subsection{Texto que n\~ao cabe}
 
@@ -6215,7 +6735,10 @@ Chave & Valores & Padr\~ao & Significado\\
   perguntas-guia (axioma A6).\\
 |hints| & |true|, |false| & |true| & Imprime as dicas no rodap\'e das
   regi\~oes dos canvas Xex\'eo.\\
-|style| & |list|, |plain|, |notes| & |list| & Estilo dos cart\~oes.\\
+|style| & um estilo de cart\~ao & |list| & Estilo dos cart\~oes
+  (Tabela~\ref{tab:cardstyles}).\\
+|cards| & chaves de cart\~ao & --- & Chaves de cart\~ao deste canvas
+  (Se\c{c}\~ao~\ref{sec:cardlook}).\\
 |notecolor| & uma cor & paleta & Cor das notas adesivas.\\
 |title|, |project| & texto & vazio & T\'{\i}tulo do plano (cabe\c{c}alho).\\
 |author| & texto & vazio & Autor (cabe\c{c}alho).\\
