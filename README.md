@@ -92,6 +92,7 @@ Copy `canvaskit.sty`, the `canvaskit-*.def` files and the
 ## Documentation
 
 - `canvaskit.pdf`: user manual, canvas theory and documented implementation.
+- `canvaskit-manual-pt.pdf`: the theory and the user guide in Portuguese.
 - `canvaskit-quickref-en.pdf`, `canvaskit-quickref-pt.pdf`: quick references.
 - `canvaskit-examples-a4.pdf`, `canvaskit-examples-letter.pdf`: every
   canvas and variant on A4 and on US Letter, page and inline modes.
@@ -106,6 +107,8 @@ makeindex -s gglo.ist -o canvaskit.gls canvaskit.glo
 pdflatex canvaskit.dtx
 pdflatex canvaskit-quickref-en.tex
 pdflatex canvaskit-quickref-pt.tex
+pdflatex canvaskit-manual-pt.tex
+pdflatex canvaskit-manual-pt.tex
 pdflatex canvaskit-examples-a4.tex
 pdflatex canvaskit-examples-letter.tex
 ```
@@ -119,7 +122,7 @@ pdflatex canvaskit-examples-letter.tex
 | `canvaskit.sty` | The package (extracted) |
 | `canvaskit-<name>.def` | One canvas each (extracted) |
 | `canvaskit-en.ldf`, `canvaskit-pt.ldf` | Texts in English and Portuguese (extracted) |
-| `README.md`, `canvaskit-quickref-*.tex`, `canvaskit-examples-*.tex` | Extracted from `canvaskit.dtx` |
+| `README.md`, `canvaskit-quickref-*.tex`, `canvaskit-manual-pt.tex`, `canvaskit-examples-*.tex` | Extracted from `canvaskit.dtx` |
 
 ## Licence
 
