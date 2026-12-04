@@ -1,4 +1,4 @@
-# CTAN submission metadata: canvaskit 2.0.0
+# CTAN submission metadata: canvaskit 2.1.0
 
 This file is **not** part of the upload archive. It records the fields of
 the CTAN upload form for a first submission. Nothing has been submitted.
@@ -10,8 +10,8 @@ the CTAN upload form for a first submission. Nothing has been submitted.
   (canvas coordinates, canvas transformations). CTAN may question
   `canvaskit` for the same reason; be ready to explain it, or rename it
   before upload.
-- **Version:** `2.0.0` (1.0.0 was never released).
-- **Release date:** `2026-12-02`
+- **Version:** `2.1.0` (1.0.0 and 2.0.0 were never released).
+- **Release date:** `2026-12-04`
 - **Author / maintainer:** Geraldo Xexéo
 - **Licence:** MIT (code and documentation). The upload form takes the
   licence of the package. The canvases it draws keep their own licences
@@ -88,4 +88,4 @@ directory, `canvaskit/`.
 
 ## Upload file
 
-`ctan-submission/canvaskit-2.0.0.zip`, built by `make ctan`.
+`ctan-submission/canvaskit-2.1.0.zip`, built by `make ctan`.
