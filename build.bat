@@ -1,6 +1,6 @@
 @echo off
 rem Build the canvaskit package on Windows (MiKTeX or TeX Live).
-rem Usage: build.bat [pdflatex|lualatex]
+rem Usage: build.bat [pdflatex|lualatex|xelatex]
 setlocal
 set ENGINE=%1
 if "%ENGINE%"=="" set ENGINE=pdflatex
@@ -14,9 +14,11 @@ makeindex -s gglo.ist -o canvaskit.gls canvaskit.glo
 %ENGINE% %FLAGS% canvaskit.dtx || goto :error
 %ENGINE% %FLAGS% canvaskit-quickref-en.tex || goto :error
 %ENGINE% %FLAGS% canvaskit-quickref-pt.tex || goto :error
+%ENGINE% %FLAGS% canvaskit-manual-pt.tex || goto :error
+%ENGINE% %FLAGS% canvaskit-manual-pt.tex || goto :error
 %ENGINE% %FLAGS% canvaskit-examples-a4.tex || goto :error
 %ENGINE% %FLAGS% canvaskit-examples-letter.tex || goto :error
-echo Built canvaskit.pdf, canvaskit-quickref-en.pdf, canvaskit-quickref-pt.pdf and the A4 and Letter examples with %ENGINE%.
+echo Built canvaskit.pdf, canvaskit-quickref-en.pdf, canvaskit-quickref-pt.pdf, canvaskit-manual-pt.pdf and the A4 and Letter examples with %ENGINE%.
 exit /b 0
 
 :error
