@@ -43,9 +43,10 @@ A canvas fills a landscape page of its own, with geometries tuned for A4
 and US Letter; in portrait documents the page is turned with `/Rotate`. A
 canvas can also sit inline in a minipage, a figure or a table cell.
 
-Labels and guide questions exist in English and Portuguese. Text that does
-not fit its region shrinks. Palettes, themes, variants and languages are
-options.
+Labels and guide questions exist in English and Portuguese, and the user
+manual exists in both languages. Text that does not fit its region shrinks.
+Palettes, themes, variants and languages are options. The package builds
+with pdfLaTeX, LuaLaTeX and XeLaTeX.
 
 Each canvas is a file written with a public declaration API. That API
 rests on a small theory of canvases, so users can define new canvases the
@@ -76,7 +77,9 @@ files that docstrip generates from them: `canvaskit.sty`, the
 `canvaskit-*.def` canvas files and the `canvaskit-*.ldf` language files.
 It does contain:
 
-- the PDF documentation;
+- the PDF documentation: the English manual with the documented
+  implementation, and the Portuguese user manual (`canvaskit-manual-pt`,
+  with its source);
 - the two quick references;
 - the A4 and Letter example files.
 
