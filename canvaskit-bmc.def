@@ -46,15 +46,15 @@
   \pgfmathsetmacro\ckF{\CanvasBottom-\ckB}}
 \DeclareCanvasLayout{bmc}{standard}{100}{60}{%
   \ckBMCheader
-  \CanvasRegion{partners}{0}{\ckA}{20}{\ckH}{1}%
-  \CanvasRegion{activities}{20}{\ckA}{20}{\ckHH}{1}%
-  \CanvasRegion{resources}{20}{\ckM}{20}{\ckHH}{1}%
-  \CanvasRegion{value}{40}{\ckA}{20}{\ckH}{2}%
-  \CanvasRegion{relationships}{60}{\ckA}{20}{\ckHH}{3}%
-  \CanvasRegion{channels}{60}{\ckM}{20}{\ckHH}{3}%
-  \CanvasRegion{segments}{80}{\ckA}{20}{\ckH}{3}%
-  \CanvasRegion{costs}{0}{\ckB}{50}{\ckF}{4}%
-  \CanvasRegion{revenue}{50}{\ckB}{50}{\ckF}{5}%
+  \CanvasRegion[icon=handshake]{partners}{0}{\ckA}{20}{\ckH}{1}%
+  \CanvasRegion[icon=gears]{activities}{20}{\ckA}{20}{\ckHH}{1}%
+  \CanvasRegion[icon=wrench]{resources}{20}{\ckM}{20}{\ckHH}{1}%
+  \CanvasRegion[icon=gift]{value}{40}{\ckA}{20}{\ckH}{2}%
+  \CanvasRegion[icon=heart]{relationships}{60}{\ckA}{20}{\ckHH}{3}%
+  \CanvasRegion[icon=truck]{channels}{60}{\ckM}{20}{\ckHH}{3}%
+  \CanvasRegion[icon=users]{segments}{80}{\ckA}{20}{\ckH}{3}%
+  \CanvasRegion[icon=tag]{costs}{0}{\ckB}{50}{\ckF}{4}%
+  \CanvasRegion[icon=piggybank]{revenue}{50}{\ckB}{50}{\ckF}{5}%
   \CanvasFooter}
 \DeclareCanvasVariant{bmc}{questions}{bmc}{standard}{guides=always}
 \DeclareCanvasVariantAlias{bmc}{default,original}{standard}

@@ -10,18 +10,22 @@
 %% Distributed under the MIT License.
 %% The canvases drawn by this package belong to their authors and keep
 %% their own licences; see the manual, canvaskit.pdf.
-\ProvidesFile{canvaskit-endogdc.def}[2026/12/02 v2.0.0 canvaskit: ENDO-GDC]
+\ProvidesFile{canvaskit-endogdc.def}[2026/12/18 v2.2.0 canvaskit: ENDO-GDC]
 \DeclareCanvasType{endogdc}{environment=endogdc}
 \DeclareCanvasRegion[alias={problema}]{endogdc}{problem}
+\DeclareCanvasRegion[alias={situacao,context,contexto}]{endogdc}{situation}
 \DeclareCanvasRegion[alias={jogador,aluno,learner}]{endogdc}{player}
 \DeclareCanvasRegion[alias={conteudo,conteudopedagogico}]{endogdc}{content}
 \DeclareCanvasRegion[alias={historia,narrative,narrativa}]{endogdc}{story}
 \DeclareCanvasRegion[alias={aprendizado,objetivosdeaprendizado}]
   {endogdc}{learning}
 \DeclareCanvasRegion[alias={feedbacks,feedbackseducativos}]{endogdc}{feedback}
+\DeclareCanvasRegion[alias={processoludico,processodeaprendizado,learningprocess,
+  playlearning}]{endogdc}{process}
 \DeclareCanvasRegion[alias={estetica}]{endogdc}{aesthetics}
 \DeclareCanvasRegion[alias={dinamicas}]{endogdc}{dynamics}
 \DeclareCanvasRegion[alias={mecanicas}]{endogdc}{mechanics}
+\DeclareCanvasRegion[alias={assets,interfaceassets,game,jogo}]{endogdc}{interface}
 \DeclareCanvasRegion[alias={objetivos,objetivosdojogo,gamegoals}]
   {endogdc}{goals}
 \DeclareCanvasRegion[alias={inspiracoes}]{endogdc}{inspirations}
@@ -31,8 +35,14 @@
   \CanvasSlotHTML{3}{F9C4DC}{B0426F}\CanvasSlotHTML{4}{C9E7C4}{3F7F37}%
   \CanvasSlotHTML{5}{FFFAB3}{9A8A00}\CanvasSlotHTML{6}{BBD3EA}{2F5E8F}%
   \CanvasColor{line}{white}\CanvasColor{title}{black!80}}
+\DeclareCanvasPalette{endogdc}{v2}{%
+  \CanvasSlotHTML{1}{FBE5D6}{C55A11}\CanvasSlotHTML{2}{E2EFDA}{548235}%
+  \CanvasSlotHTML{3}{DDEBF7}{2E75B6}\CanvasSlotHTML{4}{FFF2CC}{BF9000}%
+  \CanvasSlotHTML{5}{FFD1D1}{C00000}\CanvasSlotHTML{6}{F2F2F2}{44546A}%
+  \CanvasColor{line}{white}\CanvasColor{title}{black!85}}
 \DeclareCanvasLayout{endogdc}{standard}{100}{60}{%
   \CanvasFrame{0}{3}%
+  \CanvasRegionStyle{icon pos=left,icon size=1.35}%
   \pgfmathsetmacro\ckH{\CanvasBottom}%
   \pgfmathsetmacro\ckRA{\CanvasParam{row}{.164}*\ckH}%
   \pgfmathsetmacro\ckRC{\CanvasParam{middle}{.582}*\ckH}%
@@ -43,22 +53,61 @@
   \pgfmathsetmacro\ckT{\ckRC/3}%
   \pgfmathsetmacro\ckTA{\ckYC+\ckT}%
   \pgfmathsetmacro\ckTB{\ckYC+2*\ckT}%
-  \CanvasRegion{problem}{0}{0}{50}{\ckRA}{1}%
-  \CanvasRegion{player}{50}{0}{50}{\ckRA}{1}%
-  \CanvasRegion{content}{0}{\ckYB}{50}{\ckRA}{2}%
-  \CanvasRegion{story}{50}{\ckYB}{50}{\ckRA}{3}%
-  \CanvasRegion[rounded]{learning}{0}{\ckYC}{16.3}{\ckRC}{2}%
-  \CanvasRegion[rounded]{feedback}{16.3}{\ckYC}{16.3}{\ckRC}{4}%
-  \CanvasRegion[rounded]{aesthetics}{32.6}{\ckYC}{51.1}{\ckT}{5}%
-  \CanvasRegion{dynamics}{32.6}{\ckTA}{51.1}{\ckT}{5}%
-  \CanvasRegion[rounded]{mechanics}{32.6}{\ckTB}{51.1}{\ckT}{5}%
-  \CanvasRegion[rounded]{goals}{83.7}{\ckYC}{16.3}{\ckRC}{3}%
-  \CanvasRegion{inspirations}{0}{\ckYD}{50}{\ckRD}{5}%
-  \CanvasRegion{constraints}{50}{\ckYD}{50}{\ckRD}{6}%
+  \CanvasRegion[rounded,icon=radiation]{problem}{0}{0}{50}{\ckRA}{1}%
+  \CanvasRegion[rounded,icon=gradcap]{player}{50}{0}{50}{\ckRA}{1}%
+  \CanvasRegion[rounded,icon=checklist]{content}{0}{\ckYB}{50}{\ckRA}{2}%
+  \CanvasRegion[rounded,icon=book]{story}{50}{\ckYB}{50}{\ckRA}{3}%
+  \CanvasRegion[rounded,icon=layers]{learning}{0}{\ckYC}{16.3}{\ckRC}{2}%
+  \CanvasRegion[rounded,icon=chart]{feedback}{16.3}{\ckYC}{16.3}{\ckRC}{4}%
+  \CanvasRegion[rounded,icon=heart]{aesthetics}{32.6}{\ckYC}{51.1}{\ckT}{5}%
+  \CanvasRegion[rounded,icon=dice]{dynamics}{32.6}{\ckTA}{51.1}{\ckT}{5}%
+  \CanvasRegion[rounded,icon=gears]{mechanics}{32.6}{\ckTB}{51.1}{\ckT}{5}%
+  \CanvasRegion[rounded,icon=trophy]{goals}{83.7}{\ckYC}{16.3}{\ckRC}{3}%
+  \CanvasRegion[rounded,icon=lightbulb]{inspirations}{0}{\ckYD}{50}{\ckRD}{5}%
+  \CanvasRegion[rounded,icon=warning]{constraints}{50}{\ckYD}{50}{\ckRD}{6}%
   \CanvasFooter}
-\DeclareCanvasVariantAlias{endogdc}{default,original}{standard}
+\DeclareCanvasLayout{endogdc}{v2}{100}{60}{%
+  \CanvasFrame{4.4}{3}%
+  \CanvasField{0}{0}{34}{4}{game-field}{title}%
+  \CanvasField{34}{0}{16}{4}{version-field}{version}%
+  \CanvasField{50}{0}{34}{4}{authors-field}{author}%
+  \CanvasField{84}{0}{16}{4}{date-field}{date}%
+  \CanvasRegionStyle{icon pos=left,icon size=1.3}%
+  \pgfmathsetmacro\ckH{\CanvasBottom-\CanvasTop}%
+  \pgfmathsetmacro\ckRA{\CanvasParam{row}{.16}*\ckH}%
+  \pgfmathsetmacro\ckRC{\CanvasParam{middle}{.52}*\ckH}%
+  \pgfmathsetmacro\ckRD{\ckH-2*\ckRA-\ckRC}%
+  \pgfmathsetmacro\ckYA{\CanvasTop}%
+  \pgfmathsetmacro\ckYB{\ckYA+\ckRA}%
+  \pgfmathsetmacro\ckYC{\ckYB+\ckRA}%
+  \pgfmathsetmacro\ckYD{\ckYC+\ckRC}%
+  \pgfmathsetmacro\ckGH{2.8}%
+  \pgfmathsetmacro\ckYG{\ckYC+\ckGH}%
+  \pgfmathsetmacro\ckGM{\ckRC-\ckGH}%
+  \pgfmathsetmacro\ckT{\ckGM/3}%
+  \pgfmathsetmacro\ckTA{\ckYG+\ckT}%
+  \pgfmathsetmacro\ckTB{\ckYG+2*\ckT}%
+  \CanvasRegion[rounded,icon=home]{situation}{0}{\ckYA}{50}{\ckRA}{1}%
+  \CanvasRegion[rounded,icon=gradcap]{player}{50}{\ckYA}{50}{\ckRA}{1}%
+  \CanvasRegion[rounded,icon=layers]{learning}{0}{\ckYB}{50}{\ckRA}{2}%
+  \CanvasRegion[rounded,label=narrative,icon=book]{story}{50}{\ckYB}{50}{\ckRA}{3}%
+  \CanvasRegion[rounded,icon=process]{process}{0}{\ckYC}{18.5}{\ckRC}{2}%
+  \CanvasHBand[align=center]{18.5}{\ckYC}{63}{\ckGH}{4}{game-band}%
+  \CanvasRegion[rounded,icon=heart]{aesthetics}{18.5}{\ckYG}{29}{\ckT}{4}%
+  \CanvasRegion[rounded,icon=dice]{dynamics}{18.5}{\ckTA}{29}{\ckT}{4}%
+  \CanvasRegion[rounded,icon=gears]{mechanics}{18.5}{\ckTB}{29}{\ckT}{4}%
+  \CanvasRegion[rounded,icon=gamepad]{interface}{47.5}{\ckYG}{34}{\ckGM}{4}%
+  \CanvasRegion[rounded,icon=trophy]{goals}{81.5}{\ckYC}{18.5}{\ckRC}{3}%
+  \CanvasRegion[rounded,icon=lightbulb]{inspirations}{0}{\ckYD}{50}{\ckRD}{4}%
+  \CanvasRegion[rounded,icon=warning]{constraints}{50}{\ckYD}{50}{\ckRD}{5}%
+  \CanvasFooter}
+\DeclareCanvasVariant{endogdc}{v2}{endogdc}{v2}{color=v2}
+\DeclareCanvasVariantAlias{endogdc}{default,original,1.0,v1}{standard}
+\DeclareCanvasVariantAlias{endogdc}{2.0,proposal,proposta}{v2}
 \CanvasGeometry{endogdc}{a4}{gw=100,gh=68.6,row=.164,middle=.582}
 \CanvasGeometry{endogdc}{letter}{gw=100,gh=75.5,row=.16,middle=.6,font=1.05}
+\CanvasGeometry[v2]{endogdc}{a4}{gw=100,gh=68.6,row=.16,middle=.52}
+\CanvasGeometry[v2]{endogdc}{letter}{gw=100,gh=75.5,row=.155,middle=.53,font=1.05}
 
 \endinput
 %%

@@ -53,30 +53,30 @@
   \pgfmathsetmacro\ckJb{\ckH*\CanvasParam{c1b}{.22}}%
   \pgfmathsetmacro\ckJc{\ckH-\ckJa-\ckJb}%
   \pgfmathsetmacro\ckYb{\ckA+\ckJa}\pgfmathsetmacro\ckYc{\ckYb+\ckJb}%
-  \CanvasRegion[subtitle=justifications-sub]{justifications}%
+  \CanvasRegion[subtitle=justifications-sub,icon=clipboard-search]{justifications}%
     {0}{\ckA}{20}{\ckJa}{1}%
-  \CanvasRegion{objective}{0}{\ckYb}{20}{\ckJb}{1}%
-  \CanvasRegion[subtitle=benefits-sub]{benefits}{0}{\ckYc}{20}{\ckJc}{1}%
+  \CanvasRegion[icon=target]{objective}{0}{\ckYb}{20}{\ckJb}{1}%
+  \CanvasRegion[subtitle=benefits-sub,icon=trophy]{benefits}{0}{\ckYc}{20}{\ckJc}{1}%
   \pgfmathsetmacro\ckRb{\ckH-\ckJa}%
-  \CanvasRegion{product}{20}{\ckA}{20}{\ckJa}{2}%
-  \CanvasRegion{requirements}{20}{\ckYb}{20}{\ckRb}{2}%
+  \CanvasRegion[icon=gift]{product}{20}{\ckA}{20}{\ckJa}{2}%
+  \CanvasRegion[icon=checklist]{requirements}{20}{\ckYb}{20}{\ckRb}{2}%
   \pgfmathsetmacro\ckSa{\ckH*\CanvasParam{c3a}{.40}}%
   \pgfmathsetmacro\ckSc{\ckH*\CanvasParam{c34c}{.24}}%
   \pgfmathsetmacro\ckSb{\ckH-\ckSa-\ckSc}%
   \pgfmathsetmacro\ckYs{\ckA+\ckSa}\pgfmathsetmacro\ckYr{\ckYs+\ckSb}%
-  \CanvasRegion[subtitle=stakeholders-sub]{stakeholders}%
+  \CanvasRegion[subtitle=stakeholders-sub,icon=person-search]{stakeholders}%
     {40}{\ckA}{20}{\ckSa}{3}%
-  \CanvasRegion{team}{40}{\ckYs}{20}{\ckSb}{3}%
-  \CanvasRegion{assumptions}{60}{\ckA}{20}{\ckSa}{4}%
-  \CanvasRegion{deliverables}{60}{\ckYs}{20}{\ckSb}{4}%
-  \CanvasRegion{constraints}{40}{\ckYr}{40}{\ckSc}{4}%
+  \CanvasRegion[icon=team]{team}{40}{\ckYs}{20}{\ckSb}{3}%
+  \CanvasRegion[icon=handshake]{assumptions}{60}{\ckA}{20}{\ckSa}{4}%
+  \CanvasRegion[icon=layers]{deliverables}{60}{\ckYs}{20}{\ckSb}{4}%
+  \CanvasRegion[icon=warning]{constraints}{40}{\ckYr}{40}{\ckSc}{4}%
   \pgfmathsetmacro\ckTa{\ckH*\CanvasParam{c5a}{.35}}%
   \pgfmathsetmacro\ckTc{\ckH*\CanvasParam{c5c}{.24}}%
   \pgfmathsetmacro\ckTb{\ckH-\ckTa-\ckTc}%
   \pgfmathsetmacro\ckYt{\ckA+\ckTa}\pgfmathsetmacro\ckYu{\ckYt+\ckTb}%
-  \CanvasRegion{risks}{80}{\ckA}{20}{\ckTa}{5}%
-  \CanvasRegion{timeline}{80}{\ckYt}{20}{\ckTb}{5}%
-  \CanvasRegion{costs}{80}{\ckYu}{20}{\ckTc}{5}%
+  \CanvasRegion[icon=dice]{risks}{80}{\ckA}{20}{\ckTa}{5}%
+  \CanvasRegion[icon=stopwatch]{timeline}{80}{\ckYt}{20}{\ckTb}{5}%
+  \CanvasRegion[icon=piggybank]{costs}{80}{\ckYu}{20}{\ckTc}{5}%
   \CanvasFooter[name]}
 \DeclareCanvasLayout{pmc}{original}{100}{60}{\ckPMC{0}}
 \DeclareCanvasLayout{pmc}{questions}{100}{60}{\ckPMC{2.8}}

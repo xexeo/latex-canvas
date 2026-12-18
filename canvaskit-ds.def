@@ -29,17 +29,17 @@
   \pgfmathsetmacro\ckYB{\CanvasTop+\ckRA}%
   \pgfmathsetmacro\ckYC{\ckYB+\ckRB}%
   \CanvasBand{0}{\CanvasTop}{2.3}{\ckRA}{6}{who}%
-  \CanvasRegion{stakeholders}{2.3}{\CanvasTop}{97.7}{\ckRA}{6}%
+  \CanvasRegion[icon=person-search,icon size=1.8]{stakeholders}{2.3}{\CanvasTop}{97.7}{\ckRA}{6}%
   \CanvasBand{0}{\ckYB}{2.3}{\ckRB}{1}{why}%
-  \CanvasRegion{problems}{2.3}{\ckYB}{22.7}{\ckRB}{1}%
+  \CanvasRegion[icon=clipboard-search,icon size=1.8]{problems}{2.3}{\ckYB}{22.7}{\ckRB}{1}%
   \CanvasBand{25}{\ckYB}{2.3}{\ckRB}{3}{what}%
-  \CanvasRegion{data}{27.3}{\ckYB}{22.7}{\ckRB}{3}%
+  \CanvasRegion[icon=layers,icon size=1.8]{data}{27.3}{\ckYB}{22.7}{\ckRB}{3}%
   \CanvasBand{50}{\ckYB}{2.3}{\ckRB}{5}{where}%
-  \CanvasRegion{sources}{52.3}{\ckYB}{22.7}{\ckRB}{5}%
+  \CanvasRegion[icon=database,icon size=1.8]{sources}{52.3}{\ckYB}{22.7}{\ckRB}{5}%
   \CanvasBand{75}{\ckYB}{2.3}{\ckRB}{2}{how}%
-  \CanvasRegion{visualizations}{77.3}{\ckYB}{22.7}{\ckRB}{2}%
+  \CanvasRegion[icon=chart,icon size=1.8]{visualizations}{77.3}{\ckYB}{22.7}{\ckRB}{2}%
   \CanvasBand{0}{\ckYC}{2.3}{\ckRC}{4}{when}%
-  \CanvasRegion{steps}{2.3}{\ckYC}{97.7}{\ckRC}{4}%
+  \CanvasRegion[icon=stopwatch,icon size=1.8]{steps}{2.3}{\ckYC}{97.7}{\ckRC}{4}%
   \CanvasFooter}
 \CanvasGeometry{ds}{a4}{gw=100,gh=68.6,top=.25,middle=.49}
 \CanvasGeometry{ds}{letter}{gw=100,gh=75.5,top=.24,middle=.52,font=1.05}

@@ -13,7 +13,7 @@
 %
 %\iffalse
 %<package>\NeedsTeXFormat{LaTeX2e}[2020/10/01]
-%<package>\ProvidesPackage{canvaskit}[2026/12/04 v2.1.0 Planning canvases drawn with TikZ]
+%<package>\ProvidesPackage{canvaskit}[2026/12/18 v2.2.0 Planning canvases drawn with TikZ]
 %<*driver>
 \documentclass[a4paper]{ltxdoc}
 \usepackage{iftex}
@@ -185,7 +185,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 %</driver>
 % \fi
 %
-% \CheckSum{6074}
+% \CheckSum{6618}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -1150,9 +1150,11 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % licensed under the Creative Commons Attribution-ShareAlike 4.0 licence;
 % the original design is by Yasmin Lima.  Coloured bands group the regions
 % under the questions \emph{Why? What? Who? How? When? How much?}; small
-% hints at the foot of each region say what to write.  The variants permute
-% the columns: |original| starts with the reasons, |stakeholders| with the
-% people, |problems| with the problems.  Variant |datawarehouse| draws the
+% hints at the foot of each region say what to write.  Six variants permute
+% the three starting columns: |original| (Why--What--Who), |stakeholders|
+% (Who--Why--What), |problems| (Why--Who--What), |userstory|
+% (Who--What--Why), |rationale| (What--Why--Who) and |solution|
+% (What--Who--Why).  Variant |datawarehouse| draws the
 % Data Warehouse Project Canvas.  Its relation to the Project Model Canvas
 % is described in Section~\ref{sec:pmc}.
 %
@@ -1294,7 +1296,10 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % \cite{taucei2019}, and is distributed under the MIT licence.  Its middle
 % rows hold the aesthetics, dynamics and mechanics of the MDA framework
 % \cite{hunicke2004}, between the learning side (learning objectives,
-% educational feedback) and the game objectives.
+% educational feedback) and the game objectives.  Variant |v2| (aliases
+% |2.0|, |proposal|, |proposta|) draws the ENDO-GDC 2.0 proposal, with a
+% header bar, Situation, Play-Based Learning Process, Narrative, and a
+% central Game block combining MDA with Interface \& Assets.
 %
 % \begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
 % \toprule Identifier & English & Portuguese & Aliases\\
@@ -1895,7 +1900,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 %<*package>
 \RequirePackage{tikz}
 \RequirePackage{graphicx}
-\def\cnv@version{2.0.0}
+\def\cnv@version{2.2.0}
 \newcommand*\canvaskitversion{\cnv@version}
 %    \end{macrocode}
 %
@@ -1971,6 +1976,8 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 \newdimen\cnv@cx  \newdimen\cnv@cy  \newdimen\cnv@cw  \newdimen\cnv@ch
 \newdimen\cnv@tw  \newdimen\cnv@th  \newdimen\cnv@px  \newdimen\cnv@py
 \newdimen\cnv@badgew \newdimen\cnv@bw \newdimen\cnv@hinth \newdimen\cnv@fith
+\newdimen\cnv@iconw \newdimen\cnv@iconsz \newdimen\cnv@iconu
+\newif\ifcnv@icons \newif\ifcnv@hasicon
 \newdimen\cnv@natw \newdimen\cnv@unit \newdimen\cnv@margin
 \newdimen\cnv@minfs
 \newcount\cnv@cnt \newcount\cnv@cntb
@@ -2036,6 +2043,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   order/.is if=cnv@order,    order/.default=true,
   border/.is if=cnv@border,  border/.default=true,
   hints/.is if=cnv@hints,    hints/.default=true,
+  icons/.is if=cnv@icons,    icons/.default=true,
   .unknown/.code={%
     \cnv@ifcs{cnv@k@\pgfkeyscurrentname @decl}%
       {\cnv@csdef{cnv@k@\pgfkeyscurrentname}{#1}}%
@@ -2054,7 +2062,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   minfontsize=4pt,font=\sffamily,gap=auto,paper=auto,mode=auto,
   margin=10mm,decoration=,background=,title=,date=,author=,version=,
   notecolor=,cards=,header=true,credit=true,roof=true,order=false,border=false,
-  hints=true}
+  hints=true,icons=true}
 \def\cnv@userkeys{}
 %    \end{macrocode}
 %
@@ -3301,12 +3309,19 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   side/.store in=\cnv@r@side,
   style/.store in=\cnv@r@style,
   guides/.store in=\cnv@r@guides,
+  icon/.store in=\cnv@r@icon,
+  icon pos/.store in=\cnv@r@iconpos,
+  icon size/.store in=\cnv@r@iconsize,
+  icon color/.store in=\cnv@r@iconcolor,
   every region/.style={},
   .unknown/.code={\PackageError{canvaskit}%
     {Unknown region style key `\pgfkeyscurrentname'}{}}}
 \def\cnv@r@defaults{title=top,align=left,label=,text=,subtitle=,hint=,
   fill=,draw=cnv@line,path=,rounded=0,title color=cnv@title,
-  title size=1.08,skip=0,side=12,style=,guides=}
+  title size=1.08,skip=0,side=12,style=,guides=,
+  icon=,icon pos=right,icon size=1.65,icon color=}
+\NewDocumentCommand\DeclareCanvasIcon{m+m}{\cnv@csgdef{cnv@I@#1}{#2}}
+\def\cnv@leftname{left}
 \NewDocumentCommand\CanvasRegion{O{}mmmmmm}{%
   \begingroup
   \def\cnv@r@dash{solid}%
@@ -3334,11 +3349,27 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   \ifcnv@order
     \cnv@ifcs{cnv@O@\cnv@type @\cnv@rid}{\cnv@badgew=1.75\cnv@fs}{}%
   \fi
+  \cnv@hasiconfalse\cnv@iconw=\z@\cnv@iconsz=\z@
+  \edef\cnv@r@icon{\cnv@r@icon}%
+  \ifcnv@icons\ifx\cnv@r@icon\@empty\else
+    \cnv@ifcs{cnv@I@\cnv@r@icon}{%
+      \cnv@hasicontrue
+      \cnv@iconsz=\cnv@r@iconsize\cnv@fs
+      \cnv@iconw=\dimexpr\cnv@iconsz+.55\cnv@pad\relax}{}%
+  \fi\fi
   \cnv@cx=\dimexpr\cnv@rx+\cnv@pad\relax
   \cnv@cy=\dimexpr\cnv@ry+\cnv@pad\relax
   \cnv@cw=\dimexpr\cnv@rw-2\cnv@pad\relax
   \cnv@ch=\dimexpr\cnv@rh-2\cnv@pad\relax
   \csname cnv@title@\cnv@r@title\endcsname
+  \ifcnv@hasicon
+    \cnv@drawicon
+    \cnv@lim=\dimexpr\cnv@ry+\cnv@pad+\cnv@iconsz+.45\cnv@pad\relax
+    \ifdim\cnv@cy<\cnv@lim
+      \advance\cnv@ch-\dimexpr\cnv@lim-\cnv@cy\relax
+      \cnv@cy=\cnv@lim
+    \fi
+  \fi
   \ifdim\cnv@badgew>\z@
     \cnv@drawbadge
     \cnv@lim=\dimexpr\cnv@ry+\cnv@pad+1.6\cnv@fs\relax
@@ -3385,10 +3416,16 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % to the left) and |none|.  Each one shrinks the content area.
 %    \begin{macrocode}
 \def\cnv@title@top{%
-  \cnv@tw=\dimexpr\cnv@cw-\cnv@badgew\relax
+  \cnv@tw=\dimexpr\cnv@cw-\cnv@badgew-\cnv@iconw\relax
   \cnv@titlebox{\cnv@tw}%
   \cnv@th=\dimexpr\ht\cnv@tbox+\dp\cnv@tbox+.5\cnv@pad\relax
-  \node[anchor=north west] at (\cnv@cx,-\cnv@cy) {\box\cnv@tbox};
+  \cnv@px=\cnv@cx
+  \ifcnv@hasicon
+    \ifx\cnv@r@iconpos\cnv@leftname
+      \advance\cnv@px\cnv@iconw
+    \fi
+  \fi
+  \node[anchor=north west] at (\cnv@px,-\cnv@cy) {\box\cnv@tbox};
   \advance\cnv@cy\cnv@th
   \advance\cnv@ch-\cnv@th}
 \def\cnv@title@left{%
@@ -3427,6 +3464,206 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
     minimum size=\cnv@lim,
     font=\cnv@setfont{.8}\bfseries] at (\cnv@px,\cnv@py)
     {\csname cnv@O@\cnv@type @\cnv@rid\endcsname};}
+\def\cnv@drawicon{%
+  \cnv@iconu=.1\cnv@iconsz
+  \ifx\cnv@r@iconcolor\@empty
+    \let\cnv@ic\cnv@r@tcolor
+  \else
+    \let\cnv@ic\cnv@r@iconcolor
+  \fi
+  \ifx\cnv@r@iconpos\cnv@leftname
+    \cnv@px=\dimexpr\cnv@rx+\cnv@pad\relax
+  \else
+    \cnv@px=\dimexpr\cnv@rx+\cnv@rw-\cnv@pad-\cnv@badgew-\cnv@iconsz\relax
+  \fi
+  \cnv@py=\dimexpr-\cnv@ry-\cnv@pad-\cnv@iconsz\relax
+  \begin{scope}[shift={(\cnv@px,\cnv@py)},x=\cnv@iconu,y=\cnv@iconu,
+      color=\cnv@ic,draw=\cnv@ic,line width=.72\cnv@iconu,
+      line cap=round,line join=round]
+    \csname cnv@I@\cnv@r@icon\endcsname
+  \end{scope}}
+%    \end{macrocode}
+%
+% \subsection{Built-in vector icons}
+% Reusable pure-TikZ icons on a $10\times 10$ coordinate box ($(0,0)$ bottom
+% left to $(10,10)$ top right), scaled automatically with the canvas font
+% size.  They require no external icon fonts and work across pdfLaTeX,
+% LuaLaTeX and XeLaTeX.
+%    \begin{macrocode}
+\DeclareCanvasIcon{clipboard-search}{%
+  \draw[rounded corners=.7\cnv@iconu] (1.6,1.2) rectangle (8.4,8.6);
+  \draw[rounded corners=.4\cnv@iconu] (3.4,7.9) rectangle (6.6,9.4);
+  \draw (3.1,6.5) -- (6.9,6.5) (3.1,5.0) -- (5.2,5.0) (3.1,3.5) -- (4.7,3.5);
+  \draw[fill=white,fill opacity=.7] (6.1,3.7) circle[radius=1.7];
+  \draw (6.1,3.7) circle[radius=1.7];
+  \draw[line width=1.05\cnv@iconu] (7.35,2.45) -- (9.1,0.7);}
+\DeclareCanvasIcon{target}{%
+  \draw (5,5) circle[radius=3.8];
+  \draw (5,5) circle[radius=2.3];
+  \draw (5,5) circle[radius=0.95];
+  \fill (5,5) circle[radius=0.4];
+  \draw (5,9.6) -- (5,8.0) (5,2.0) -- (5,0.4)
+        (0.4,5) -- (2.0,5) (8.0,5) -- (9.6,5);}
+\DeclareCanvasIcon{checklist}{%
+  \draw[rounded corners=.7\cnv@iconu] (1.6,0.9) rectangle (8.4,8.6);
+  \draw[rounded corners=.4\cnv@iconu] (3.4,7.9) rectangle (6.6,9.4);
+  \draw (2.7,6.3) -- (3.3,5.7) -- (4.3,6.8) (5.1,6.2) -- (7.3,6.2);
+  \draw (2.7,4.4) -- (3.3,3.8) -- (4.3,4.9) (5.1,4.3) -- (7.3,4.3);
+  \draw (2.7,2.5) -- (3.3,1.9) -- (4.3,3.0) (5.1,2.4) -- (7.3,2.4);}
+\DeclareCanvasIcon{blueprint-gear}{%
+  \draw[rounded corners=.5\cnv@iconu] (1.0,1.0) -- (1.0,8.2) -- (4.6,8.2);
+  \draw (1.0,1.0) -- (7.6,1.0) -- (7.6,3.4);
+  \draw (1.0,1.0) -- (5.0,5.0);
+  \draw (2.2,2.2) -- (2.2,3.4) -- (3.4,2.2) -- cycle;
+  \draw (6.6,6.4) circle[radius=1.45];
+  \draw (6.6,6.4) circle[radius=0.55];
+  \foreach \a in {0,45,...,315}{%
+    \draw ([shift={(\a:1.45)}]6.6,6.4) -- ([shift={(\a:2.15)}]6.6,6.4);}}
+\DeclareCanvasIcon{person-search}{%
+  \draw (5.8,5.8) circle[radius=3.1];
+  \draw[line width=1.15\cnv@iconu] (3.5,3.5) -- (1.1,1.1);
+  \draw (5.8,6.8) circle[radius=1.0];
+  \draw (4.0,3.8) .. controls (4.3,5.1) and (7.3,5.1) .. (7.6,3.8);}
+\DeclareCanvasIcon{team}{%
+  \draw (5.0,7.2) circle[radius=1.25];
+  \draw (2.9,2.1) .. controls (3.0,4.7) and (7.0,4.7) .. (7.1,2.1) -- cycle;
+  \draw (2.2,6.2) circle[radius=0.95];
+  \draw (0.7,2.5) .. controls (0.8,4.3) and (2.6,4.5) .. (3.3,4.0);
+  \draw (7.8,6.2) circle[radius=0.95];
+  \draw (9.3,2.5) .. controls (9.2,4.3) and (7.4,4.5) .. (6.7,4.0);}
+\DeclareCanvasIcon{users}{%
+  \draw (3.8,6.8) circle[radius=1.45];
+  \draw (1.2,1.9) .. controls (1.3,4.6) and (6.3,4.6) .. (6.4,1.9) -- cycle;
+  \draw (7.1,6.3) circle[radius=1.15];
+  \draw (5.8,4.1) .. controls (7.1,4.4) and (8.8,3.9) .. (8.9,1.9) -- (6.4,1.9);}
+\DeclareCanvasIcon{handshake}{%
+  \draw (0.7,5.8) -- (2.5,7.3) -- (4.5,6.0) -- (6.2,6.8) -- (7.8,5.2) -- (9.3,6.0);
+  \draw (0.7,3.8) -- (2.4,2.8) -- (4.4,1.8) -- (7.5,3.6) -- (9.3,4.0);
+  \draw (4.5,6.0) -- (3.6,5.0) -- (4.8,4.0);
+  \draw (5.4,4.3) -- (6.8,3.2) (6.2,5.0) -- (7.4,4.0);
+  \draw (5.0,8.1) -- (5.0,9.3) (3.4,7.9) -- (2.7,8.9) (6.6,7.9) -- (7.3,8.9);}
+\DeclareCanvasIcon{stopwatch}{%
+  \draw (5.0,4.5) circle[radius=3.5];
+  \draw (3.9,9.2) -- (6.1,9.2) (5.0,8.0) -- (5.0,9.2);
+  \draw (7.5,7.1) -- (8.3,7.9);
+  \draw (5.0,4.5) -- (5.0,6.7) (5.0,4.5) -- (6.6,4.5);
+  \fill (5.0,4.5) circle[radius=0.35];}
+\DeclareCanvasIcon{dice}{%
+  \draw (5.0,9.1) -- (8.8,7.1) -- (8.8,2.9) -- (5.0,0.9) -- (1.2,2.9) -- (1.2,7.1) -- cycle;
+  \draw (1.2,7.1) -- (5.0,5.1) -- (8.8,7.1) (5.0,5.1) -- (5.0,0.9);
+  \fill (5.0,7.1) circle[radius=0.42];
+  \fill (2.6,5.1) circle[radius=0.38] (3.7,3.3) circle[radius=0.38];
+  \fill (6.3,4.7) circle[radius=0.38] (7.1,3.7) circle[radius=0.38]
+        (7.9,2.7) circle[radius=0.38];}
+\DeclareCanvasIcon{piggybank}{%
+  \draw (4.9,5.0) ellipse[x radius=3.3,y radius=2.5];
+  \draw (8.1,5.3) -- (9.2,5.3) -- (9.2,4.1) -- (8.0,4.1);
+  \draw (6.6,7.1) -- (7.5,8.3) -- (7.7,6.7);
+  \draw (3.0,2.8) -- (3.0,1.4) -- (4.0,1.4) -- (4.0,2.5);
+  \draw (6.0,2.5) -- (6.0,1.4) -- (7.0,1.4) -- (7.0,2.8);
+  \draw (1.6,5.2) .. controls (0.7,5.6) and (0.7,4.2) .. (1.4,4.5);
+  \draw (3.9,6.6) -- (5.7,6.6);
+  \draw (4.8,8.5) circle[radius=0.75];
+  \fill (7.1,5.6) circle[radius=0.32];}
+\DeclareCanvasIcon{radiation}{%
+  \fill (5,5) circle[radius=0.85];
+  \foreach \a in {30,150,270}{%
+    \fill ([shift={(\a-26:1.55)}]5,5)
+      arc[start angle=\a-26,end angle=\a+26,radius=1.55]
+      -- ([shift={(\a+26:4.25)}]5,5)
+      arc[start angle=\a+26,end angle=\a-26,radius=4.25] -- cycle;}}
+\DeclareCanvasIcon{home}{%
+  \draw (1.0,5.2) -- (5.0,8.9) -- (9.0,5.2);
+  \draw (2.1,5.2) -- (2.1,1.3) -- (7.9,1.3) -- (7.9,5.2);
+  \draw (4.0,1.3) -- (4.0,4.3) -- (6.0,4.3) -- (6.0,1.3);}
+\DeclareCanvasIcon{gradcap}{%
+  \draw (0.8,6.2) -- (5.0,8.4) -- (9.2,6.2) -- (5.0,4.0) -- cycle;
+  \draw (2.4,5.2) -- (2.4,2.8) .. controls (3.6,1.8) and (6.4,1.8) .. (7.6,2.8) -- (7.6,5.2);
+  \draw (8.7,5.9) -- (8.7,2.6);
+  \fill (8.7,2.5) circle[radius=0.45];}
+\DeclareCanvasIcon{book}{%
+  \draw (5.0,2.0) -- (5.0,7.8);
+  \draw (5.0,7.8) .. controls (3.6,8.5) and (1.8,8.4) .. (1.0,7.8)
+        -- (1.0,2.2) .. controls (1.8,2.8) and (3.6,2.7) .. (5.0,2.0);
+  \draw (5.0,7.8) .. controls (6.4,8.5) and (8.2,8.4) .. (9.0,7.8)
+        -- (9.0,2.2) .. controls (8.2,2.8) and (6.4,2.7) .. (5.0,2.0);}
+\DeclareCanvasIcon{layers}{%
+  \draw (5.0,9.0) -- (9.0,7.0) -- (5.0,5.0) -- (1.0,7.0) -- cycle;
+  \draw (1.0,5.0) -- (5.0,3.0) -- (9.0,5.0);
+  \draw (1.0,3.0) -- (5.0,1.0) -- (9.0,3.0);}
+\DeclareCanvasIcon{chart}{%
+  \draw (1.2,8.8) -- (1.2,1.5) -- (9.0,1.5);
+  \fill (2.4,1.5) rectangle (3.9,4.3);
+  \fill (4.7,1.5) rectangle (6.2,6.4);
+  \fill (7.0,1.5) rectangle (8.5,8.3);}
+\DeclareCanvasIcon{heart}{%
+  \fill (5.0,1.5) .. controls (2.2,3.6) and (0.9,5.5) .. (1.1,7.1)
+        .. controls (1.3,8.5) and (2.9,9.1) .. (4.2,8.2)
+        .. controls (4.6,7.9) and (4.85,7.5) .. (5.0,7.1)
+        .. controls (5.15,7.5) and (5.4,7.9) .. (5.8,8.2)
+        .. controls (7.1,9.1) and (8.7,8.5) .. (8.9,7.1)
+        .. controls (9.1,5.5) and (7.8,3.6) .. (5.0,1.5) -- cycle;}
+\DeclareCanvasIcon{gears}{%
+  \draw (3.7,4.2) circle[radius=1.75];
+  \draw (3.7,4.2) circle[radius=0.65];
+  \foreach \a in {0,45,...,315}{%
+    \draw ([shift={(\a:1.75)}]3.7,4.2) -- ([shift={(\a:2.45)}]3.7,4.2);}
+  \draw (7.4,7.1) circle[radius=1.15];
+  \draw (7.4,7.1) circle[radius=0.4];
+  \foreach \a in {22,82,...,322}{%
+    \draw ([shift={(\a:1.15)}]7.4,7.1) -- ([shift={(\a:1.68)}]7.4,7.1);}}
+\DeclareCanvasIcon{trophy}{%
+  \draw (2.6,8.6) -- (7.4,8.6) -- (6.9,5.2)
+        .. controls (6.7,3.8) and (3.3,3.8) .. (3.1,5.2) -- cycle;
+  \draw (2.8,7.9) .. controls (1.1,7.8) and (1.1,5.5) .. (3.0,5.5);
+  \draw (7.2,7.9) .. controls (8.9,7.8) and (8.9,5.5) .. (7.0,5.5);
+  \draw (5.0,4.1) -- (5.0,1.9) (3.0,1.9) -- (7.0,1.9) (2.5,1.2) -- (7.5,1.2);}
+\DeclareCanvasIcon{lightbulb}{%
+  \draw (3.7,3.7) .. controls (2.2,4.6) and (2.2,7.6) .. (5.0,7.6)
+        .. controls (7.8,7.6) and (7.8,4.6) .. (6.3,3.7)
+        -- (6.0,2.5) -- (4.0,2.5) -- cycle;
+  \draw (4.1,1.7) -- (5.9,1.7) (4.4,1.0) -- (5.6,1.0);
+  \draw (5.0,8.5) -- (5.0,9.5) (2.2,8.1) -- (1.4,8.9) (7.8,8.1) -- (8.6,8.9);}
+\DeclareCanvasIcon{warning}{%
+  \draw[rounded corners=.8\cnv@iconu] (5.0,8.9) -- (9.1,1.5) -- (0.9,1.5) -- cycle;
+  \draw[line width=1.0\cnv@iconu] (5.0,6.4) -- (5.0,4.0);
+  \fill (5.0,2.7) circle[radius=0.45];}
+\DeclareCanvasIcon{gamepad}{%
+  \draw[rounded corners=1.4\cnv@iconu] (1.1,3.0) -- (2.1,7.3) -- (7.9,7.3)
+        -- (8.9,3.0) -- (7.1,2.2) -- (6.0,3.8) -- (4.0,3.8) -- (2.9,2.2) -- cycle;
+  \draw (2.7,5.4) -- (4.1,5.4) (3.4,4.7) -- (3.4,6.1);
+  \fill (6.3,5.1) circle[radius=0.4] (7.2,5.8) circle[radius=0.4];}
+\DeclareCanvasIcon{process}{%
+  \draw[rounded corners=.5\cnv@iconu] (1.3,6.7) rectangle (6.2,8.9);
+  \draw[rounded corners=.5\cnv@iconu] (2.6,3.9) rectangle (7.5,6.1);
+  \draw[rounded corners=.5\cnv@iconu] (3.9,1.1) rectangle (8.8,3.3);
+  \draw (2.2,7.8) -- (5.3,7.8) (3.5,5.0) -- (6.6,5.0) (4.8,2.2) -- (7.9,2.2);}
+\DeclareCanvasIcon{database}{%
+  \draw (5.0,7.8) ellipse[x radius=3.4,y radius=1.2];
+  \draw (1.6,7.8) -- (1.6,2.2) .. controls (1.6,1.0) and (8.4,1.0) .. (8.4,2.2)
+        -- (8.4,7.8);
+  \draw (1.6,5.0) .. controls (1.6,3.8) and (8.4,3.8) .. (8.4,5.0);}
+\DeclareCanvasIcon{gift}{%
+  \draw[rounded corners=.4\cnv@iconu] (1.5,1.3) rectangle (8.5,6.5);
+  \draw[rounded corners=.3\cnv@iconu] (1.0,5.6) rectangle (9.0,7.3);
+  \draw (5.0,1.3) -- (5.0,7.3);
+  \draw (5.0,7.3) .. controls (3.0,9.4) and (2.2,7.5) .. (5.0,7.3);
+  \draw (5.0,7.3) .. controls (7.0,9.4) and (7.8,7.5) .. (5.0,7.3);}
+\DeclareCanvasIcon{truck}{%
+  \draw[rounded corners=.4\cnv@iconu] (0.9,3.1) rectangle (6.1,7.5);
+  \draw (6.1,3.1) -- (9.1,3.1) -- (9.1,5.2) -- (7.7,6.6) -- (6.1,6.6);
+  \draw[fill=white] (2.8,2.6) circle[radius=1.05];
+  \draw[fill=white] (7.4,2.6) circle[radius=1.05];}
+\DeclareCanvasIcon{wrench}{%
+  \draw (2.1,1.6) -- (6.1,5.6)
+        .. controls (6.0,7.2) and (7.6,8.4) .. (8.8,7.4)
+        -- (7.4,6.3) -- (6.9,6.8) -- (6.2,6.1) -- (7.3,4.7)
+        .. controls (8.3,5.9) and (7.1,7.5) .. (5.5,7.4);
+  \draw (2.1,1.6) .. controls (1.3,1.2) and (1.1,2.2) .. (1.6,2.7) -- (5.4,6.5);}
+\DeclareCanvasIcon{tag}{%
+  \draw[rounded corners=.5\cnv@iconu] (5.3,8.8) -- (8.8,8.8) -- (8.8,5.3)
+        -- (4.5,1.0) -- (1.0,4.5) -- cycle;
+  \draw (7.1,7.1) circle[radius=0.65];}
 %    \end{macrocode}
 %
 % \begin{macro}{\cnv@regionhint}
@@ -3931,15 +4168,15 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   \pgfmathsetmacro\ckF{\CanvasBottom-\ckB}}
 \DeclareCanvasLayout{bmc}{standard}{100}{60}{%
   \ckBMCheader
-  \CanvasRegion{partners}{0}{\ckA}{20}{\ckH}{1}%
-  \CanvasRegion{activities}{20}{\ckA}{20}{\ckHH}{1}%
-  \CanvasRegion{resources}{20}{\ckM}{20}{\ckHH}{1}%
-  \CanvasRegion{value}{40}{\ckA}{20}{\ckH}{2}%
-  \CanvasRegion{relationships}{60}{\ckA}{20}{\ckHH}{3}%
-  \CanvasRegion{channels}{60}{\ckM}{20}{\ckHH}{3}%
-  \CanvasRegion{segments}{80}{\ckA}{20}{\ckH}{3}%
-  \CanvasRegion{costs}{0}{\ckB}{50}{\ckF}{4}%
-  \CanvasRegion{revenue}{50}{\ckB}{50}{\ckF}{5}%
+  \CanvasRegion[icon=handshake]{partners}{0}{\ckA}{20}{\ckH}{1}%
+  \CanvasRegion[icon=gears]{activities}{20}{\ckA}{20}{\ckHH}{1}%
+  \CanvasRegion[icon=wrench]{resources}{20}{\ckM}{20}{\ckHH}{1}%
+  \CanvasRegion[icon=gift]{value}{40}{\ckA}{20}{\ckH}{2}%
+  \CanvasRegion[icon=heart]{relationships}{60}{\ckA}{20}{\ckHH}{3}%
+  \CanvasRegion[icon=truck]{channels}{60}{\ckM}{20}{\ckHH}{3}%
+  \CanvasRegion[icon=users]{segments}{80}{\ckA}{20}{\ckH}{3}%
+  \CanvasRegion[icon=tag]{costs}{0}{\ckB}{50}{\ckF}{4}%
+  \CanvasRegion[icon=piggybank]{revenue}{50}{\ckB}{50}{\ckF}{5}%
   \CanvasFooter}
 \DeclareCanvasVariant{bmc}{questions}{bmc}{standard}{guides=always}
 \DeclareCanvasVariantAlias{bmc}{default,original}{standard}
@@ -3981,33 +4218,33 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   \CanvasSlotHTML{5}{FCE4D6}{B4530F}\CanvasSlotHTML{6}{F6D8E6}{9E2A62}%
   \CanvasSlotHTML{7}{E6E0F0}{6A3D9A}\CanvasColor{line}{black!25}}
 \gdef\ckLeanBottom{%
-  \CanvasRegion{costs}{0}{\ckB}{50}{\ckF}{6}%
-  \CanvasRegion{revenue}{50}{\ckB}{50}{\ckF}{7}%
+  \CanvasRegion[icon=tag]{costs}{0}{\ckB}{50}{\ckF}{6}%
+  \CanvasRegion[icon=piggybank]{revenue}{50}{\ckB}{50}{\ckF}{7}%
   \CanvasFooter}
 \DeclareCanvasLayout{lean}{classic}{100}{60}{%
   \ckBMCheader
-  \CanvasRegion{problem}{0}{\ckA}{20}{\ckH}{1}%
-  \CanvasRegion{solution}{20}{\ckA}{20}{\ckHH}{2}%
-  \CanvasRegion{metrics}{20}{\ckM}{20}{\ckHH}{2}%
-  \CanvasRegion{uvp}{40}{\ckA}{20}{\ckH}{3}%
-  \CanvasRegion{advantage}{60}{\ckA}{20}{\ckHH}{4}%
-  \CanvasRegion{channels}{60}{\ckM}{20}{\ckHH}{4}%
-  \CanvasRegion{segments}{80}{\ckA}{20}{\ckH}{5}%
+  \CanvasRegion[icon=warning]{problem}{0}{\ckA}{20}{\ckH}{1}%
+  \CanvasRegion[icon=lightbulb]{solution}{20}{\ckA}{20}{\ckHH}{2}%
+  \CanvasRegion[icon=chart]{metrics}{20}{\ckM}{20}{\ckHH}{2}%
+  \CanvasRegion[icon=gift]{uvp}{40}{\ckA}{20}{\ckH}{3}%
+  \CanvasRegion[icon=trophy]{advantage}{60}{\ckA}{20}{\ckHH}{4}%
+  \CanvasRegion[icon=truck]{channels}{60}{\ckM}{20}{\ckHH}{4}%
+  \CanvasRegion[icon=users]{segments}{80}{\ckA}{20}{\ckH}{5}%
   \ckLeanBottom}
 \DeclareCanvasLayout{lean}{current}{100}{60}{%
   \ckBMCheader
   \pgfmathsetmacro\ckP{\CanvasParam{subsplit}{.64}*\ckH}%
   \pgfmathsetmacro\ckQ{\ckH-\ckP}%
   \pgfmathsetmacro\ckS{\ckA+\ckP}%
-  \CanvasRegion{problem}{0}{\ckA}{20}{\ckP}{1}%
+  \CanvasRegion[icon=warning]{problem}{0}{\ckA}{20}{\ckP}{1}%
   \CanvasRegion[dashed]{alternatives}{0}{\ckS}{20}{\ckQ}{1}%
-  \CanvasRegion{solution}{20}{\ckA}{20}{\ckHH}{2}%
-  \CanvasRegion{metrics}{20}{\ckM}{20}{\ckHH}{2}%
-  \CanvasRegion{uvp}{40}{\ckA}{20}{\ckP}{3}%
+  \CanvasRegion[icon=lightbulb]{solution}{20}{\ckA}{20}{\ckHH}{2}%
+  \CanvasRegion[icon=chart]{metrics}{20}{\ckM}{20}{\ckHH}{2}%
+  \CanvasRegion[icon=gift]{uvp}{40}{\ckA}{20}{\ckP}{3}%
   \CanvasRegion[dashed]{concept}{40}{\ckS}{20}{\ckQ}{3}%
-  \CanvasRegion{advantage}{60}{\ckA}{20}{\ckHH}{4}%
-  \CanvasRegion{channels}{60}{\ckM}{20}{\ckHH}{4}%
-  \CanvasRegion{segments}{80}{\ckA}{20}{\ckP}{5}%
+  \CanvasRegion[icon=trophy]{advantage}{60}{\ckA}{20}{\ckHH}{4}%
+  \CanvasRegion[icon=truck]{channels}{60}{\ckM}{20}{\ckHH}{4}%
+  \CanvasRegion[icon=users]{segments}{80}{\ckA}{20}{\ckP}{5}%
   \CanvasRegion[dashed]{earlyadopters}{80}{\ckS}{20}{\ckQ}{5}%
   \ckLeanBottom}
 \DeclareCanvasVariantAlias{lean}{default,original,2010}{classic}
@@ -4048,19 +4285,35 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % draws one column of five; |\ckXcolsplit| draws a column whose two regions
 % answer different questions.
 %    \begin{macrocode}
+\gdef\ckXicon#1{\ifcsname ckXic@#1\endcsname\csname ckXic@#1\endcsname\fi}
+\expandafter\gdef\csname ckXic@problems\endcsname{clipboard-search}
+\expandafter\gdef\csname ckXic@goals\endcsname{target}
+\expandafter\gdef\csname ckXic@nfr\endcsname{checklist}
+\expandafter\gdef\csname ckXic@fr\endcsname{blueprint-gear}
+\expandafter\gdef\csname ckXic@stakeholders\endcsname{person-search}
+\expandafter\gdef\csname ckXic@team\endcsname{team}
+\expandafter\gdef\csname ckXic@assumptions\endcsname{handshake}
+\expandafter\gdef\csname ckXic@deliverables\endcsname{stopwatch}
+\expandafter\gdef\csname ckXic@risks\endcsname{dice}
+\expandafter\gdef\csname ckXic@effort\endcsname{piggybank}
+\expandafter\gdef\csname ckXic@benefits\endcsname{trophy}
+\expandafter\gdef\csname ckXic@sources\endcsname{database}
+\expandafter\gdef\csname ckXic@bi\endcsname{chart}
+\expandafter\gdef\csname ckXic@commitments\endcsname{handshake}
+\expandafter\gdef\csname ckXic@investment\endcsname{piggybank}
 \gdef\ckXcol#1#2#3#4#5{%
   \pgfmathsetmacro\ckX{20*#1}%
   \pgfmathsetmacro\ckXB{20*#1+2.3}%
   \CanvasBand{\ckX}{\CanvasTop}{2.3}{\ckH}{#2}{#3}%
-  \CanvasRegion[hint=#4-hint]{#4}{\ckXB}{\CanvasTop}{17.7}{\ckHH}{#2}%
-  \CanvasRegion[hint=#5-hint]{#5}{\ckXB}{\ckM}{17.7}{\ckHL}{#2}}
+  \CanvasRegion[hint=#4-hint,icon=\ckXicon{#4},icon size=1.85]{#4}{\ckXB}{\CanvasTop}{17.7}{\ckHH}{#2}%
+  \CanvasRegion[hint=#5-hint,icon=\ckXicon{#5},icon size=1.85]{#5}{\ckXB}{\ckM}{17.7}{\ckHL}{#2}}
 \gdef\ckXcolsplit#1#2#3#4#5#6#7{%
   \pgfmathsetmacro\ckX{20*#1}%
   \pgfmathsetmacro\ckXB{20*#1+2.3}%
   \CanvasBand{\ckX}{\CanvasTop}{2.3}{\ckHH}{#2}{#3}%
-  \CanvasRegion[hint=#4-hint]{#4}{\ckXB}{\CanvasTop}{17.7}{\ckHH}{#2}%
+  \CanvasRegion[hint=#4-hint,icon=\ckXicon{#4},icon size=1.85]{#4}{\ckXB}{\CanvasTop}{17.7}{\ckHH}{#2}%
   \CanvasBand{\ckX}{\ckM}{2.3}{\ckHL}{#5}{#6}%
-  \CanvasRegion[hint=#7-hint]{#7}{\ckXB}{\ckM}{17.7}{\ckHL}{#5}}
+  \CanvasRegion[hint=#7-hint,icon=\ckXicon{#7},icon size=1.85]{#7}{\ckXB}{\ckM}{17.7}{\ckHL}{#5}}
 \DeclareCanvasType{spc}{environment=spc}
 \DeclareCanvasRegion[alias={problemas,oportunidades,opportunities}]
   {spc}{problems}
@@ -4098,8 +4351,37 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   \ckXcolsplit{3}{4}{how}{assumptions}{5}{when}{deliverables}%
   \ckXcol{4}{6}{howmuch}{risks}{effort}%
   \CanvasFooter}
+\DeclareCanvasLayout{spc}{userstory}{100}{60}{%
+  \ckXframe
+  \ckXcol{0}{3}{who}{stakeholders}{team}%
+  \ckXcol{1}{2}{what}{nfr}{fr}%
+  \ckXcol{2}{1}{why}{problems}{goals}%
+  \ckXcolsplit{3}{4}{how}{assumptions}{5}{when}{deliverables}%
+  \ckXcol{4}{6}{howmuch}{risks}{effort}%
+  \CanvasFooter}
+\DeclareCanvasLayout{spc}{rationale}{100}{60}{%
+  \ckXframe
+  \ckXcol{0}{2}{what}{nfr}{fr}%
+  \ckXcol{1}{1}{why}{problems}{goals}%
+  \ckXcol{2}{3}{who}{stakeholders}{team}%
+  \ckXcolsplit{3}{4}{how}{assumptions}{5}{when}{deliverables}%
+  \ckXcol{4}{6}{howmuch}{risks}{effort}%
+  \CanvasFooter}
+\DeclareCanvasLayout{spc}{solution}{100}{60}{%
+  \ckXframe
+  \ckXcol{0}{2}{what}{nfr}{fr}%
+  \ckXcol{1}{3}{who}{stakeholders}{team}%
+  \ckXcol{2}{1}{why}{problems}{goals}%
+  \ckXcolsplit{3}{4}{how}{assumptions}{5}{when}{deliverables}%
+  \ckXcol{4}{6}{howmuch}{risks}{effort}%
+  \CanvasFooter}
 \DeclareCanvasVariant{spc}{datawarehouse}{dw}{original}{}
-\DeclareCanvasVariantAlias{spc}{default,standard}{original}
+\DeclareCanvasVariantAlias{spc}{default,standard,why-what-who}{original}
+\DeclareCanvasVariantAlias{spc}{people,people-first,who-why-what,pessoas}{stakeholders}
+\DeclareCanvasVariantAlias{spc}{problem-people,why-who-what,problemas-pessoas}{problems}
+\DeclareCanvasVariantAlias{spc}{user-story,who-what-why,historia,historia-usuario}{userstory}
+\DeclareCanvasVariantAlias{spc}{solution-rationale,what-why-who,justificativa}{rationale}
+\DeclareCanvasVariantAlias{spc}{solution-users,what-who-why,usuarios,solucao}{solution}
 \DeclareCanvasVariantAlias{spc}{dw,warehouse}{datawarehouse}
 \CanvasGeometry{spc}{a4}{gw=100,gh=68.6}
 \CanvasGeometry{spc}{letter}{gw=100,gh=75.5,font=1.05}
@@ -4158,17 +4440,17 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   \pgfmathsetmacro\ckYB{\CanvasTop+\ckRA}%
   \pgfmathsetmacro\ckYC{\ckYB+\ckRB}%
   \CanvasBand{0}{\CanvasTop}{2.3}{\ckRA}{6}{who}%
-  \CanvasRegion{stakeholders}{2.3}{\CanvasTop}{97.7}{\ckRA}{6}%
+  \CanvasRegion[icon=person-search,icon size=1.8]{stakeholders}{2.3}{\CanvasTop}{97.7}{\ckRA}{6}%
   \CanvasBand{0}{\ckYB}{2.3}{\ckRB}{1}{why}%
-  \CanvasRegion{problems}{2.3}{\ckYB}{22.7}{\ckRB}{1}%
+  \CanvasRegion[icon=clipboard-search,icon size=1.8]{problems}{2.3}{\ckYB}{22.7}{\ckRB}{1}%
   \CanvasBand{25}{\ckYB}{2.3}{\ckRB}{3}{what}%
-  \CanvasRegion{data}{27.3}{\ckYB}{22.7}{\ckRB}{3}%
+  \CanvasRegion[icon=layers,icon size=1.8]{data}{27.3}{\ckYB}{22.7}{\ckRB}{3}%
   \CanvasBand{50}{\ckYB}{2.3}{\ckRB}{5}{where}%
-  \CanvasRegion{sources}{52.3}{\ckYB}{22.7}{\ckRB}{5}%
+  \CanvasRegion[icon=database,icon size=1.8]{sources}{52.3}{\ckYB}{22.7}{\ckRB}{5}%
   \CanvasBand{75}{\ckYB}{2.3}{\ckRB}{2}{how}%
-  \CanvasRegion{visualizations}{77.3}{\ckYB}{22.7}{\ckRB}{2}%
+  \CanvasRegion[icon=chart,icon size=1.8]{visualizations}{77.3}{\ckYB}{22.7}{\ckRB}{2}%
   \CanvasBand{0}{\ckYC}{2.3}{\ckRC}{4}{when}%
-  \CanvasRegion{steps}{2.3}{\ckYC}{97.7}{\ckRC}{4}%
+  \CanvasRegion[icon=stopwatch,icon size=1.8]{steps}{2.3}{\ckYC}{97.7}{\ckRC}{4}%
   \CanvasFooter}
 \CanvasGeometry{ds}{a4}{gw=100,gh=68.6,top=.25,middle=.49}
 \CanvasGeometry{ds}{letter}{gw=100,gh=75.5,top=.24,middle=.52,font=1.05}
@@ -4355,18 +4637,22 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % \subsection{ENDO-GDC}
 %    \begin{macrocode}
 %<*endogdc>
-\ProvidesFile{canvaskit-endogdc.def}[2026/12/02 v2.0.0 canvaskit: ENDO-GDC]
+\ProvidesFile{canvaskit-endogdc.def}[2026/12/18 v2.2.0 canvaskit: ENDO-GDC]
 \DeclareCanvasType{endogdc}{environment=endogdc}
 \DeclareCanvasRegion[alias={problema}]{endogdc}{problem}
+\DeclareCanvasRegion[alias={situacao,context,contexto}]{endogdc}{situation}
 \DeclareCanvasRegion[alias={jogador,aluno,learner}]{endogdc}{player}
 \DeclareCanvasRegion[alias={conteudo,conteudopedagogico}]{endogdc}{content}
 \DeclareCanvasRegion[alias={historia,narrative,narrativa}]{endogdc}{story}
 \DeclareCanvasRegion[alias={aprendizado,objetivosdeaprendizado}]
   {endogdc}{learning}
 \DeclareCanvasRegion[alias={feedbacks,feedbackseducativos}]{endogdc}{feedback}
+\DeclareCanvasRegion[alias={processoludico,processodeaprendizado,learningprocess,
+  playlearning}]{endogdc}{process}
 \DeclareCanvasRegion[alias={estetica}]{endogdc}{aesthetics}
 \DeclareCanvasRegion[alias={dinamicas}]{endogdc}{dynamics}
 \DeclareCanvasRegion[alias={mecanicas}]{endogdc}{mechanics}
+\DeclareCanvasRegion[alias={assets,interfaceassets,game,jogo}]{endogdc}{interface}
 \DeclareCanvasRegion[alias={objetivos,objetivosdojogo,gamegoals}]
   {endogdc}{goals}
 \DeclareCanvasRegion[alias={inspiracoes}]{endogdc}{inspirations}
@@ -4376,8 +4662,14 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   \CanvasSlotHTML{3}{F9C4DC}{B0426F}\CanvasSlotHTML{4}{C9E7C4}{3F7F37}%
   \CanvasSlotHTML{5}{FFFAB3}{9A8A00}\CanvasSlotHTML{6}{BBD3EA}{2F5E8F}%
   \CanvasColor{line}{white}\CanvasColor{title}{black!80}}
+\DeclareCanvasPalette{endogdc}{v2}{%
+  \CanvasSlotHTML{1}{FBE5D6}{C55A11}\CanvasSlotHTML{2}{E2EFDA}{548235}%
+  \CanvasSlotHTML{3}{DDEBF7}{2E75B6}\CanvasSlotHTML{4}{FFF2CC}{BF9000}%
+  \CanvasSlotHTML{5}{FFD1D1}{C00000}\CanvasSlotHTML{6}{F2F2F2}{44546A}%
+  \CanvasColor{line}{white}\CanvasColor{title}{black!85}}
 \DeclareCanvasLayout{endogdc}{standard}{100}{60}{%
   \CanvasFrame{0}{3}%
+  \CanvasRegionStyle{icon pos=left,icon size=1.35}%
   \pgfmathsetmacro\ckH{\CanvasBottom}%
   \pgfmathsetmacro\ckRA{\CanvasParam{row}{.164}*\ckH}%
   \pgfmathsetmacro\ckRC{\CanvasParam{middle}{.582}*\ckH}%
@@ -4388,22 +4680,61 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   \pgfmathsetmacro\ckT{\ckRC/3}%
   \pgfmathsetmacro\ckTA{\ckYC+\ckT}%
   \pgfmathsetmacro\ckTB{\ckYC+2*\ckT}%
-  \CanvasRegion{problem}{0}{0}{50}{\ckRA}{1}%
-  \CanvasRegion{player}{50}{0}{50}{\ckRA}{1}%
-  \CanvasRegion{content}{0}{\ckYB}{50}{\ckRA}{2}%
-  \CanvasRegion{story}{50}{\ckYB}{50}{\ckRA}{3}%
-  \CanvasRegion[rounded]{learning}{0}{\ckYC}{16.3}{\ckRC}{2}%
-  \CanvasRegion[rounded]{feedback}{16.3}{\ckYC}{16.3}{\ckRC}{4}%
-  \CanvasRegion[rounded]{aesthetics}{32.6}{\ckYC}{51.1}{\ckT}{5}%
-  \CanvasRegion{dynamics}{32.6}{\ckTA}{51.1}{\ckT}{5}%
-  \CanvasRegion[rounded]{mechanics}{32.6}{\ckTB}{51.1}{\ckT}{5}%
-  \CanvasRegion[rounded]{goals}{83.7}{\ckYC}{16.3}{\ckRC}{3}%
-  \CanvasRegion{inspirations}{0}{\ckYD}{50}{\ckRD}{5}%
-  \CanvasRegion{constraints}{50}{\ckYD}{50}{\ckRD}{6}%
+  \CanvasRegion[rounded,icon=radiation]{problem}{0}{0}{50}{\ckRA}{1}%
+  \CanvasRegion[rounded,icon=gradcap]{player}{50}{0}{50}{\ckRA}{1}%
+  \CanvasRegion[rounded,icon=checklist]{content}{0}{\ckYB}{50}{\ckRA}{2}%
+  \CanvasRegion[rounded,icon=book]{story}{50}{\ckYB}{50}{\ckRA}{3}%
+  \CanvasRegion[rounded,icon=layers]{learning}{0}{\ckYC}{16.3}{\ckRC}{2}%
+  \CanvasRegion[rounded,icon=chart]{feedback}{16.3}{\ckYC}{16.3}{\ckRC}{4}%
+  \CanvasRegion[rounded,icon=heart]{aesthetics}{32.6}{\ckYC}{51.1}{\ckT}{5}%
+  \CanvasRegion[rounded,icon=dice]{dynamics}{32.6}{\ckTA}{51.1}{\ckT}{5}%
+  \CanvasRegion[rounded,icon=gears]{mechanics}{32.6}{\ckTB}{51.1}{\ckT}{5}%
+  \CanvasRegion[rounded,icon=trophy]{goals}{83.7}{\ckYC}{16.3}{\ckRC}{3}%
+  \CanvasRegion[rounded,icon=lightbulb]{inspirations}{0}{\ckYD}{50}{\ckRD}{5}%
+  \CanvasRegion[rounded,icon=warning]{constraints}{50}{\ckYD}{50}{\ckRD}{6}%
   \CanvasFooter}
-\DeclareCanvasVariantAlias{endogdc}{default,original}{standard}
+\DeclareCanvasLayout{endogdc}{v2}{100}{60}{%
+  \CanvasFrame{4.4}{3}%
+  \CanvasField{0}{0}{34}{4}{game-field}{title}%
+  \CanvasField{34}{0}{16}{4}{version-field}{version}%
+  \CanvasField{50}{0}{34}{4}{authors-field}{author}%
+  \CanvasField{84}{0}{16}{4}{date-field}{date}%
+  \CanvasRegionStyle{icon pos=left,icon size=1.3}%
+  \pgfmathsetmacro\ckH{\CanvasBottom-\CanvasTop}%
+  \pgfmathsetmacro\ckRA{\CanvasParam{row}{.16}*\ckH}%
+  \pgfmathsetmacro\ckRC{\CanvasParam{middle}{.52}*\ckH}%
+  \pgfmathsetmacro\ckRD{\ckH-2*\ckRA-\ckRC}%
+  \pgfmathsetmacro\ckYA{\CanvasTop}%
+  \pgfmathsetmacro\ckYB{\ckYA+\ckRA}%
+  \pgfmathsetmacro\ckYC{\ckYB+\ckRA}%
+  \pgfmathsetmacro\ckYD{\ckYC+\ckRC}%
+  \pgfmathsetmacro\ckGH{2.8}%
+  \pgfmathsetmacro\ckYG{\ckYC+\ckGH}%
+  \pgfmathsetmacro\ckGM{\ckRC-\ckGH}%
+  \pgfmathsetmacro\ckT{\ckGM/3}%
+  \pgfmathsetmacro\ckTA{\ckYG+\ckT}%
+  \pgfmathsetmacro\ckTB{\ckYG+2*\ckT}%
+  \CanvasRegion[rounded,icon=home]{situation}{0}{\ckYA}{50}{\ckRA}{1}%
+  \CanvasRegion[rounded,icon=gradcap]{player}{50}{\ckYA}{50}{\ckRA}{1}%
+  \CanvasRegion[rounded,icon=layers]{learning}{0}{\ckYB}{50}{\ckRA}{2}%
+  \CanvasRegion[rounded,label=narrative,icon=book]{story}{50}{\ckYB}{50}{\ckRA}{3}%
+  \CanvasRegion[rounded,icon=process]{process}{0}{\ckYC}{18.5}{\ckRC}{2}%
+  \CanvasHBand[align=center]{18.5}{\ckYC}{63}{\ckGH}{4}{game-band}%
+  \CanvasRegion[rounded,icon=heart]{aesthetics}{18.5}{\ckYG}{29}{\ckT}{4}%
+  \CanvasRegion[rounded,icon=dice]{dynamics}{18.5}{\ckTA}{29}{\ckT}{4}%
+  \CanvasRegion[rounded,icon=gears]{mechanics}{18.5}{\ckTB}{29}{\ckT}{4}%
+  \CanvasRegion[rounded,icon=gamepad]{interface}{47.5}{\ckYG}{34}{\ckGM}{4}%
+  \CanvasRegion[rounded,icon=trophy]{goals}{81.5}{\ckYC}{18.5}{\ckRC}{3}%
+  \CanvasRegion[rounded,icon=lightbulb]{inspirations}{0}{\ckYD}{50}{\ckRD}{4}%
+  \CanvasRegion[rounded,icon=warning]{constraints}{50}{\ckYD}{50}{\ckRD}{5}%
+  \CanvasFooter}
+\DeclareCanvasVariant{endogdc}{v2}{endogdc}{v2}{color=v2}
+\DeclareCanvasVariantAlias{endogdc}{default,original,1.0,v1}{standard}
+\DeclareCanvasVariantAlias{endogdc}{2.0,proposal,proposta}{v2}
 \CanvasGeometry{endogdc}{a4}{gw=100,gh=68.6,row=.164,middle=.582}
 \CanvasGeometry{endogdc}{letter}{gw=100,gh=75.5,row=.16,middle=.6,font=1.05}
+\CanvasGeometry[v2]{endogdc}{a4}{gw=100,gh=68.6,row=.16,middle=.52}
+\CanvasGeometry[v2]{endogdc}{letter}{gw=100,gh=75.5,row=.155,middle=.53,font=1.05}
 %</endogdc>
 %    \end{macrocode}
 %
@@ -4767,10 +5098,10 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   \pgfmathsetmacro\ckW{(100-\ckAx)/2}\pgfmathsetmacro\ckHH{\ckH/2}%
   \pgfmathsetmacro\ckXb{\ckAx+\ckW}\pgfmathsetmacro\ckYb{\ckY+\ckHH}%
   \ckSWOTaxes{\ckAx}{\ckY}{\ckW}{\ckHH}%
-  \CanvasRegion{strengths}{\ckAx}{\ckY}{\ckW}{\ckHH}{1}%
-  \CanvasRegion{weaknesses}{\ckXb}{\ckY}{\ckW}{\ckHH}{2}%
-  \CanvasRegion{opportunities}{\ckAx}{\ckYb}{\ckW}{\ckHH}{3}%
-  \CanvasRegion{threats}{\ckXb}{\ckYb}{\ckW}{\ckHH}{4}%
+  \CanvasRegion[icon=trophy]{strengths}{\ckAx}{\ckY}{\ckW}{\ckHH}{1}%
+  \CanvasRegion[icon=warning]{weaknesses}{\ckXb}{\ckY}{\ckW}{\ckHH}{2}%
+  \CanvasRegion[icon=lightbulb]{opportunities}{\ckAx}{\ckYb}{\ckW}{\ckHH}{3}%
+  \CanvasRegion[icon=dice]{threats}{\ckXb}{\ckYb}{\ckW}{\ckHH}{4}%
   \CanvasFooter}
 \DeclareCanvasLayout{swot}{tows}{100}{60}{%
   \ckSWOTframe
@@ -4860,30 +5191,30 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   \pgfmathsetmacro\ckJb{\ckH*\CanvasParam{c1b}{.22}}%
   \pgfmathsetmacro\ckJc{\ckH-\ckJa-\ckJb}%
   \pgfmathsetmacro\ckYb{\ckA+\ckJa}\pgfmathsetmacro\ckYc{\ckYb+\ckJb}%
-  \CanvasRegion[subtitle=justifications-sub]{justifications}%
+  \CanvasRegion[subtitle=justifications-sub,icon=clipboard-search]{justifications}%
     {0}{\ckA}{20}{\ckJa}{1}%
-  \CanvasRegion{objective}{0}{\ckYb}{20}{\ckJb}{1}%
-  \CanvasRegion[subtitle=benefits-sub]{benefits}{0}{\ckYc}{20}{\ckJc}{1}%
+  \CanvasRegion[icon=target]{objective}{0}{\ckYb}{20}{\ckJb}{1}%
+  \CanvasRegion[subtitle=benefits-sub,icon=trophy]{benefits}{0}{\ckYc}{20}{\ckJc}{1}%
   \pgfmathsetmacro\ckRb{\ckH-\ckJa}%
-  \CanvasRegion{product}{20}{\ckA}{20}{\ckJa}{2}%
-  \CanvasRegion{requirements}{20}{\ckYb}{20}{\ckRb}{2}%
+  \CanvasRegion[icon=gift]{product}{20}{\ckA}{20}{\ckJa}{2}%
+  \CanvasRegion[icon=checklist]{requirements}{20}{\ckYb}{20}{\ckRb}{2}%
   \pgfmathsetmacro\ckSa{\ckH*\CanvasParam{c3a}{.40}}%
   \pgfmathsetmacro\ckSc{\ckH*\CanvasParam{c34c}{.24}}%
   \pgfmathsetmacro\ckSb{\ckH-\ckSa-\ckSc}%
   \pgfmathsetmacro\ckYs{\ckA+\ckSa}\pgfmathsetmacro\ckYr{\ckYs+\ckSb}%
-  \CanvasRegion[subtitle=stakeholders-sub]{stakeholders}%
+  \CanvasRegion[subtitle=stakeholders-sub,icon=person-search]{stakeholders}%
     {40}{\ckA}{20}{\ckSa}{3}%
-  \CanvasRegion{team}{40}{\ckYs}{20}{\ckSb}{3}%
-  \CanvasRegion{assumptions}{60}{\ckA}{20}{\ckSa}{4}%
-  \CanvasRegion{deliverables}{60}{\ckYs}{20}{\ckSb}{4}%
-  \CanvasRegion{constraints}{40}{\ckYr}{40}{\ckSc}{4}%
+  \CanvasRegion[icon=team]{team}{40}{\ckYs}{20}{\ckSb}{3}%
+  \CanvasRegion[icon=handshake]{assumptions}{60}{\ckA}{20}{\ckSa}{4}%
+  \CanvasRegion[icon=layers]{deliverables}{60}{\ckYs}{20}{\ckSb}{4}%
+  \CanvasRegion[icon=warning]{constraints}{40}{\ckYr}{40}{\ckSc}{4}%
   \pgfmathsetmacro\ckTa{\ckH*\CanvasParam{c5a}{.35}}%
   \pgfmathsetmacro\ckTc{\ckH*\CanvasParam{c5c}{.24}}%
   \pgfmathsetmacro\ckTb{\ckH-\ckTa-\ckTc}%
   \pgfmathsetmacro\ckYt{\ckA+\ckTa}\pgfmathsetmacro\ckYu{\ckYt+\ckTb}%
-  \CanvasRegion{risks}{80}{\ckA}{20}{\ckTa}{5}%
-  \CanvasRegion{timeline}{80}{\ckYt}{20}{\ckTb}{5}%
-  \CanvasRegion{costs}{80}{\ckYu}{20}{\ckTc}{5}%
+  \CanvasRegion[icon=dice]{risks}{80}{\ckA}{20}{\ckTa}{5}%
+  \CanvasRegion[icon=stopwatch]{timeline}{80}{\ckYt}{20}{\ckTb}{5}%
+  \CanvasRegion[icon=piggybank]{costs}{80}{\ckYu}{20}{\ckTc}{5}%
   \CanvasFooter[name]}
 \DeclareCanvasLayout{pmc}{original}{100}{60}{\ckPMC{0}}
 \DeclareCanvasLayout{pmc}{questions}{100}{60}{\ckPMC{2.8}}
@@ -4965,12 +5296,12 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % Canvas.  The header of the Software Project Canvas names the system.
 %    \begin{macrocode}
 \DeclareCanvasLabels{spc}{en}{name=Software Project Canvas,
-  project=SYSTEM:,
+  project=SYSTEM:,launch=RELEASE DATE:,
   credit={Software Project Canvas \textcopyright{} 2021 by Geraldo
     Xex\'eo is licensed under CC BY-SA 4.0},
   design={Original design by Yasmin Lima},
-  problems=Problems \& Opportunities,goals=Goals \& Targets,
-  nfr=Non-Functional Requirements \& Constraints,
+  problems=Problems \& Opportunities,goals=Objectives \& Targets,
+  nfr=Nonfunctional Requirements \& Constraints,
   fr=Functional Requirements,stakeholders=Stakeholders,team=Team,
   assumptions=Inputs \& Assumptions,deliverables=Deliverables,
   risks=Risks,effort=Effort,
@@ -5085,20 +5416,30 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 \DeclareCanvasLabels{endogdc}{en}{name=ENDO-GDC,
   credit={ENDO-GDC \textcopyright{} 2019--2021 LUDES/COPPE/UFRJ
     (B.\,B. Taucei and G. Xex\'eo), MIT License},
-  problem=Problem,player=Player/Learner,content=Pedagogical Content,
-  story=Story,learning=Learning Goals,feedback=Educational Feedback,
+  credit-v2={ENDO-GDC 2.0 (Proposal) \textcopyright{} 2023 Geraldo
+    Xex\'eo (LUDES/COPPE/UFRJ), MIT License},
+  game-field=Game:,version-field=Version:,authors-field=Authors:,
+  date-field=Date:,game-band={Game (MDA, interface, examples)},
+  problem=Problem,situation=Situation,player=Player/Learner,
+  content=Instructional Content,story=Story,narrative=Narrative,
+  learning=Learning Objectives,feedback=Educational Feedback,
+  process=Play-Based Learning Process,
   aesthetics=Aesthetics,dynamics=Dynamics,mechanics=Mechanics,
-  goals=Game Goals,inspirations=Inspirations,constraints=Constraints}
+  interface=Interface \& Assets,
+  goals=Game Objectives,inspirations=Inspirations,constraints=Constraints}
 \DeclareCanvasGuides{endogdc}{en}{
   problem={Which real problem should the players learn to face?},
+  situation={Context, problem or opportunity addressed by the game.},
   player={Who plays, what they know and what motivates them.},
   content={Which knowledge must the game carry?},
   story={Setting, characters and plot that frame the play.},
   learning={What should the players be able to do after playing?},
   feedback={How does the game show progress and mistakes?},
+  process={How play, choices and feedback build the intended learning.},
   aesthetics={Which emotions should the play evoke?},
   dynamics={Which behaviours emerge during play?},
   mechanics={Rules, actions and components.},
+  interface={Screens, board, cards, audio and visual assets.},
   goals={How does a player win or finish?},
   inspirations={Games and works that inspire this one.},
   constraints={Limits of time, budget, platform and audience.}}
@@ -5401,21 +5742,31 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 \DeclareCanvasLabels{endogdc}{pt}{name=ENDO-GDC,
   credit={ENDO-GDC \textcopyright{} 2019--2021 LUDES/COPPE/UFRJ
     (B.\,B. Taucei e G. Xex\'eo), Licen\c{c}a MIT},
-  problem=Problema,player=Jogador/Aluno,content=Conte\'udo Pedag\'ogico,
-  story=Hist\'oria,learning=Objetivos de Aprendizado,
-  feedback=Feedbacks Educativos,aesthetics=Est\'etica,
-  dynamics=Din\^amicas,mechanics=Mec\^anicas,goals=Objetivos do Jogo,
-  inspirations=Inspira\c{c}\~oes,constraints=Restri\c{c}\~oes}
+  credit-v2={ENDO-GDC 2.0 (Proposta) \textcopyright{} 2023 Geraldo
+    Xex\'eo (LUDES/COPPE/UFRJ), Licen\c{c}a MIT},
+  game-field=Jogo:,version-field=Vers\~ao:,authors-field=Autoria:,
+  date-field=Data:,game-band={Jogo (MDA, interface, exemplos)},
+  problem=Problema,situation=Situa\c{c}\~ao,player=Jogador/Aluno,
+  content=Conte\'udo Pedag\'ogico,story=Hist\'oria,narrative=Narrativa,
+  learning=Objetivos de Aprendizado,feedback=Feedbacks Educativos,
+  process=Processo L\'udico de Aprendizado,
+  aesthetics=Est\'etica,dynamics=Din\^amicas,mechanics=Mec\^anicas,
+  interface=Interface e Assets,
+  goals=Objetivos do Jogo,inspirations=Inspira\c{c}\~oes,
+  constraints=Restri\c{c}\~oes}
 \DeclareCanvasGuides{endogdc}{pt}{
   problem={Que problema real os jogadores devem aprender a enfrentar?},
+  situation={Contexto, problema ou oportunidade tratado pelo jogo.},
   player={Quem joga, o que j\'a sabe e o que o motiva.},
   content={Que conhecimento o jogo deve transmitir?},
   story={Cen\'ario, personagens e enredo que d\~ao sentido ao jogo.},
   learning={O que os jogadores devem saber fazer depois de jogar?},
   feedback={Como o jogo mostra progresso e erros?},
+  process={Como o jogo, as escolhas e o retorno promovem a aprendizagem.},
   aesthetics={Que emo\c{c}\~oes o jogo deve despertar?},
   dynamics={Que comportamentos surgem durante o jogo?},
   mechanics={Regras, a\c{c}\~oes e componentes.},
+  interface={Telas, tabuleiro, cartas, \'audio e recursos visuais.},
   goals={Como o jogador vence ou termina?},
   inspirations={Jogos e obras que inspiram este.},
   constraints={Limites de tempo, or\c{c}amento, plataforma e
@@ -6900,9 +7251,11 @@ O Software Project Canvas \textcopyright\ 2021 por Geraldo Xex\'eo \'e
 licenciado sob a licen\c{c}a Creative Commons Attribution-ShareAlike 4.0; o
 desenho original \'e de Yasmin Lima.  Faixas coloridas agrupam as regi\~oes
 sob as perguntas \emph{Por qu\^e? O qu\^e? Quem? Como? Quando? Quanto?}; pequenas
-dicas no rodap\'e de cada regi\~ao dizem o que escrever.  As variantes
-permutam as colunas: |original| come\c{c}a com as raz\~oes, |stakeholders|
-com as pessoas, |problems| com os problemas.  A variante |datawarehouse|
+dicas no rodap\'e de cada regi\~ao dizem o que escrever.  Seis variantes
+permutam as tr\^es colunas iniciais: |original| (Por qu\^e--O qu\^e--Quem),
+|stakeholders| (Quem--Por qu\^e--O qu\^e), |problems| (Por qu\^e--Quem--O qu\^e),
+|userstory| (Quem--O qu\^e--Por qu\^e), |rationale| (O qu\^e--Por qu\^e--Quem) e
+|solution| (O qu\^e--Quem--Por qu\^e).  A variante |datawarehouse|
 desenha o Data Warehouse Project Canvas.  Sua rela\c{c}\~ao com o Project Model
 Canvas \'e descrita na Se\c{c}\~ao~\ref{sec:pmc}.
 
@@ -7045,7 +7398,10 @@ end\'ogenos, foi criado por Bernardo B. Taucei e Geraldo Xex\'eo no LUDES,
 COPPE/UFRJ \cite{taucei2019}, e \'e distribu\'{\i}do sob a licen\c{c}a MIT.  Suas
 linhas centrais re\'unem a est\'etica, a din\^amica e as mec\^anicas do framework
 MDA \cite{hunicke2004}, entre o lado da aprendizagem (objetivos de
-aprendizagem, retorno educacional) e os objetivos do jogo.
+aprendizagem, retorno educacional) e os objetivos do jogo.  A variante |v2|
+(apelidos |2.0|, |proposal|, |proposta|) desenha a proposta ENDO-GDC 2.0,
+com barra de cabe\c{c}alho, Situa\c{c}\~ao, Processo L\'udico de Aprendizado,
+Narrativa e bloco central de Jogo reunindo MDA e Interface e Assets.
 
 \begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
 \toprule Identificador & Ingl\^es & Portugu\^es & Apelidos\\
@@ -8008,6 +8364,24 @@ colour, theme and language options.
   \card{problems}{Filas na secretaria}
 \end{spc}
 
+\begin{spc}[variant=userstory,title=Online enrolment (User story order)]
+  \card{stakeholders}{Students, secretary}
+  \card{fr}{Submit enrolment online}
+  \card{goals}{Enrolment in one day}
+\end{spc}
+
+\begin{spc}[variant=rationale,title=Online enrolment (Solution rationale)]
+  \card{fr}{Mobile enrolment app}
+  \card{problems}{Queues at the secretary's office}
+  \card{stakeholders}{Students, secretary}
+\end{spc}
+
+\begin{spc}[variant=solution,title=Online enrolment (Solution users)]
+  \card{fr}{Self-service enrolment kiosk}
+  \card{stakeholders}{First-year students}
+  \card{problems}{Difficulty navigating legacy portal}
+\end{spc}
+
 \begin{dwcanvas}[title=Student success]
   \card{bi}{Dropout by course and term}
   \card{sources}{Academic records}
@@ -8040,6 +8414,23 @@ colour, theme and language options.
 \begin{endogdc}[lang=pt]
   \card{problema}{Ciclo da \'agua}
   \card{mecanicas}{Cartas de evapora\c{c}\~ao e chuva}
+\end{endogdc}
+
+\begin{endogdc}[variant=2.0,title=Water Cycle Quest,version=2.0,
+    author=LUDES/COPPE/UFRJ,date=2026]
+  \card{situation}{Students struggle to connect evaporation, condensation
+    and precipitation}
+  \card{player}{Middle-school students (11--14)}
+  \card{learning}{Explain phase transitions in the water cycle}
+  \card{narrative}{Guide a water droplet from ocean to mountain and back}
+  \card{process}{Each turn links weather choices to visible state changes}
+  \card{aesthetics}{Discovery and mastery}
+  \card{dynamics}{Resource management across seasons}
+  \card{mechanics}{Energy tokens and state-change cards}
+  \card{interface}{Illustrated board, droplet tokens, weather cards}
+  \card{goals}{Complete three full watershed cycles}
+  \card{inspirations}{Pandemic, Photosynthesis}
+  \card{constraints}{40-minute classroom period, no screens}
 \end{endogdc}
 
 \begin{teamcanvas}[title=Sokrates team]

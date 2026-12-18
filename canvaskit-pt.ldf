@@ -185,21 +185,31 @@
 \DeclareCanvasLabels{endogdc}{pt}{name=ENDO-GDC,
   credit={ENDO-GDC \textcopyright{} 2019--2021 LUDES/COPPE/UFRJ
     (B.\,B. Taucei e G. Xex\'eo), Licen\c{c}a MIT},
-  problem=Problema,player=Jogador/Aluno,content=Conte\'udo Pedag\'ogico,
-  story=Hist\'oria,learning=Objetivos de Aprendizado,
-  feedback=Feedbacks Educativos,aesthetics=Est\'etica,
-  dynamics=Din\^amicas,mechanics=Mec\^anicas,goals=Objetivos do Jogo,
-  inspirations=Inspira\c{c}\~oes,constraints=Restri\c{c}\~oes}
+  credit-v2={ENDO-GDC 2.0 (Proposta) \textcopyright{} 2023 Geraldo
+    Xex\'eo (LUDES/COPPE/UFRJ), Licen\c{c}a MIT},
+  game-field=Jogo:,version-field=Vers\~ao:,authors-field=Autoria:,
+  date-field=Data:,game-band={Jogo (MDA, interface, exemplos)},
+  problem=Problema,situation=Situa\c{c}\~ao,player=Jogador/Aluno,
+  content=Conte\'udo Pedag\'ogico,story=Hist\'oria,narrative=Narrativa,
+  learning=Objetivos de Aprendizado,feedback=Feedbacks Educativos,
+  process=Processo L\'udico de Aprendizado,
+  aesthetics=Est\'etica,dynamics=Din\^amicas,mechanics=Mec\^anicas,
+  interface=Interface e Assets,
+  goals=Objetivos do Jogo,inspirations=Inspira\c{c}\~oes,
+  constraints=Restri\c{c}\~oes}
 \DeclareCanvasGuides{endogdc}{pt}{
   problem={Que problema real os jogadores devem aprender a enfrentar?},
+  situation={Contexto, problema ou oportunidade tratado pelo jogo.},
   player={Quem joga, o que j\'a sabe e o que o motiva.},
   content={Que conhecimento o jogo deve transmitir?},
   story={Cen\'ario, personagens e enredo que d\~ao sentido ao jogo.},
   learning={O que os jogadores devem saber fazer depois de jogar?},
   feedback={Como o jogo mostra progresso e erros?},
+  process={Como o jogo, as escolhas e o retorno promovem a aprendizagem.},
   aesthetics={Que emo\c{c}\~oes o jogo deve despertar?},
   dynamics={Que comportamentos surgem durante o jogo?},
   mechanics={Regras, a\c{c}\~oes e componentes.},
+  interface={Telas, tabuleiro, cartas, \'audio e recursos visuais.},
   goals={Como o jogador vence ou termina?},
   inspirations={Jogos e obras que inspiram este.},
   constraints={Limites de tempo, or\c{c}amento, plataforma e

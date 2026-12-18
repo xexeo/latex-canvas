@@ -59,12 +59,12 @@
   costs={Customer acquisition, distribution, hosting, people.},
   revenue={Revenue model, lifetime value, revenue, margin.}}
 \DeclareCanvasLabels{spc}{en}{name=Software Project Canvas,
-  project=SYSTEM:,
+  project=SYSTEM:,launch=RELEASE DATE:,
   credit={Software Project Canvas \textcopyright{} 2021 by Geraldo
     Xex\'eo is licensed under CC BY-SA 4.0},
   design={Original design by Yasmin Lima},
-  problems=Problems \& Opportunities,goals=Goals \& Targets,
-  nfr=Non-Functional Requirements \& Constraints,
+  problems=Problems \& Opportunities,goals=Objectives \& Targets,
+  nfr=Nonfunctional Requirements \& Constraints,
   fr=Functional Requirements,stakeholders=Stakeholders,team=Team,
   assumptions=Inputs \& Assumptions,deliverables=Deliverables,
   risks=Risks,effort=Effort,
@@ -173,20 +173,30 @@
 \DeclareCanvasLabels{endogdc}{en}{name=ENDO-GDC,
   credit={ENDO-GDC \textcopyright{} 2019--2021 LUDES/COPPE/UFRJ
     (B.\,B. Taucei and G. Xex\'eo), MIT License},
-  problem=Problem,player=Player/Learner,content=Pedagogical Content,
-  story=Story,learning=Learning Goals,feedback=Educational Feedback,
+  credit-v2={ENDO-GDC 2.0 (Proposal) \textcopyright{} 2023 Geraldo
+    Xex\'eo (LUDES/COPPE/UFRJ), MIT License},
+  game-field=Game:,version-field=Version:,authors-field=Authors:,
+  date-field=Date:,game-band={Game (MDA, interface, examples)},
+  problem=Problem,situation=Situation,player=Player/Learner,
+  content=Instructional Content,story=Story,narrative=Narrative,
+  learning=Learning Objectives,feedback=Educational Feedback,
+  process=Play-Based Learning Process,
   aesthetics=Aesthetics,dynamics=Dynamics,mechanics=Mechanics,
-  goals=Game Goals,inspirations=Inspirations,constraints=Constraints}
+  interface=Interface \& Assets,
+  goals=Game Objectives,inspirations=Inspirations,constraints=Constraints}
 \DeclareCanvasGuides{endogdc}{en}{
   problem={Which real problem should the players learn to face?},
+  situation={Context, problem or opportunity addressed by the game.},
   player={Who plays, what they know and what motivates them.},
   content={Which knowledge must the game carry?},
   story={Setting, characters and plot that frame the play.},
   learning={What should the players be able to do after playing?},
   feedback={How does the game show progress and mistakes?},
+  process={How play, choices and feedback build the intended learning.},
   aesthetics={Which emotions should the play evoke?},
   dynamics={Which behaviours emerge during play?},
   mechanics={Rules, actions and components.},
+  interface={Screens, board, cards, audio and visual assets.},
   goals={How does a player win or finish?},
   inspirations={Games and works that inspire this one.},
   constraints={Limits of time, budget, platform and audience.}}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="canvaskit icon">
+  <!-- Outer rounded canvas frame -->
+  <rect x="2" y="8" width="60" height="48" rx="7" fill="#1B365D"/>
+  <!-- Top row: 3 canvas regions (left tall, middle top, right tall) -->
+  <!-- Left tall tile (coral) -->
+  <rect x="6" y="12" width="15" height="27" rx="2.5" fill="#E86A4A"/>
+  <!-- Center-top tile (amber) -->
+  <rect x="24" y="12" width="16" height="12" rx="2.5" fill="#F0B43B"/>
+  <!-- Center-bottom tile (teal) -->
+  <rect x="24" y="27" width="16" height="12" rx="2.5" fill="#32A89C"/>
+  <!-- Right tall tile (blue) with subtle sticky-note fold -->
+  <path d="M43 14.5 A2.5 2.5 0 0 1 45.5 12 H55.5 A2.5 2.5 0 0 1 58 14.5 V32.5 L51.5 39 H45.5 A2.5 2.5 0 0 1 43 36.5 Z" fill="#4B8FD6"/>
+  <path d="M51.5 39 V34.2 A1.7 1.7 0 0 1 53.2 32.5 H58 Z" fill="#A9CFF4"/>
+  <!-- Bottom bar: 2 foundation regions -->
+  <rect x="6" y="42" width="24.5" height="10" rx="2.5" fill="#6DB356"/>
+  <rect x="33.5" y="42" width="24.5" height="10" rx="2.5" fill="#DCE8F5"/>
+</svg>

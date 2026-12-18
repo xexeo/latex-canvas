@@ -48,10 +48,10 @@
   \pgfmathsetmacro\ckW{(100-\ckAx)/2}\pgfmathsetmacro\ckHH{\ckH/2}%
   \pgfmathsetmacro\ckXb{\ckAx+\ckW}\pgfmathsetmacro\ckYb{\ckY+\ckHH}%
   \ckSWOTaxes{\ckAx}{\ckY}{\ckW}{\ckHH}%
-  \CanvasRegion{strengths}{\ckAx}{\ckY}{\ckW}{\ckHH}{1}%
-  \CanvasRegion{weaknesses}{\ckXb}{\ckY}{\ckW}{\ckHH}{2}%
-  \CanvasRegion{opportunities}{\ckAx}{\ckYb}{\ckW}{\ckHH}{3}%
-  \CanvasRegion{threats}{\ckXb}{\ckYb}{\ckW}{\ckHH}{4}%
+  \CanvasRegion[icon=trophy]{strengths}{\ckAx}{\ckY}{\ckW}{\ckHH}{1}%
+  \CanvasRegion[icon=warning]{weaknesses}{\ckXb}{\ckY}{\ckW}{\ckHH}{2}%
+  \CanvasRegion[icon=lightbulb]{opportunities}{\ckAx}{\ckYb}{\ckW}{\ckHH}{3}%
+  \CanvasRegion[icon=dice]{threats}{\ckXb}{\ckYb}{\ckW}{\ckHH}{4}%
   \CanvasFooter}
 \DeclareCanvasLayout{swot}{tows}{100}{60}{%
   \ckSWOTframe

@@ -36,33 +36,33 @@
   \CanvasSlotHTML{5}{FCE4D6}{B4530F}\CanvasSlotHTML{6}{F6D8E6}{9E2A62}%
   \CanvasSlotHTML{7}{E6E0F0}{6A3D9A}\CanvasColor{line}{black!25}}
 \gdef\ckLeanBottom{%
-  \CanvasRegion{costs}{0}{\ckB}{50}{\ckF}{6}%
-  \CanvasRegion{revenue}{50}{\ckB}{50}{\ckF}{7}%
+  \CanvasRegion[icon=tag]{costs}{0}{\ckB}{50}{\ckF}{6}%
+  \CanvasRegion[icon=piggybank]{revenue}{50}{\ckB}{50}{\ckF}{7}%
   \CanvasFooter}
 \DeclareCanvasLayout{lean}{classic}{100}{60}{%
   \ckBMCheader
-  \CanvasRegion{problem}{0}{\ckA}{20}{\ckH}{1}%
-  \CanvasRegion{solution}{20}{\ckA}{20}{\ckHH}{2}%
-  \CanvasRegion{metrics}{20}{\ckM}{20}{\ckHH}{2}%
-  \CanvasRegion{uvp}{40}{\ckA}{20}{\ckH}{3}%
-  \CanvasRegion{advantage}{60}{\ckA}{20}{\ckHH}{4}%
-  \CanvasRegion{channels}{60}{\ckM}{20}{\ckHH}{4}%
-  \CanvasRegion{segments}{80}{\ckA}{20}{\ckH}{5}%
+  \CanvasRegion[icon=warning]{problem}{0}{\ckA}{20}{\ckH}{1}%
+  \CanvasRegion[icon=lightbulb]{solution}{20}{\ckA}{20}{\ckHH}{2}%
+  \CanvasRegion[icon=chart]{metrics}{20}{\ckM}{20}{\ckHH}{2}%
+  \CanvasRegion[icon=gift]{uvp}{40}{\ckA}{20}{\ckH}{3}%
+  \CanvasRegion[icon=trophy]{advantage}{60}{\ckA}{20}{\ckHH}{4}%
+  \CanvasRegion[icon=truck]{channels}{60}{\ckM}{20}{\ckHH}{4}%
+  \CanvasRegion[icon=users]{segments}{80}{\ckA}{20}{\ckH}{5}%
   \ckLeanBottom}
 \DeclareCanvasLayout{lean}{current}{100}{60}{%
   \ckBMCheader
   \pgfmathsetmacro\ckP{\CanvasParam{subsplit}{.64}*\ckH}%
   \pgfmathsetmacro\ckQ{\ckH-\ckP}%
   \pgfmathsetmacro\ckS{\ckA+\ckP}%
-  \CanvasRegion{problem}{0}{\ckA}{20}{\ckP}{1}%
+  \CanvasRegion[icon=warning]{problem}{0}{\ckA}{20}{\ckP}{1}%
   \CanvasRegion[dashed]{alternatives}{0}{\ckS}{20}{\ckQ}{1}%
-  \CanvasRegion{solution}{20}{\ckA}{20}{\ckHH}{2}%
-  \CanvasRegion{metrics}{20}{\ckM}{20}{\ckHH}{2}%
-  \CanvasRegion{uvp}{40}{\ckA}{20}{\ckP}{3}%
+  \CanvasRegion[icon=lightbulb]{solution}{20}{\ckA}{20}{\ckHH}{2}%
+  \CanvasRegion[icon=chart]{metrics}{20}{\ckM}{20}{\ckHH}{2}%
+  \CanvasRegion[icon=gift]{uvp}{40}{\ckA}{20}{\ckP}{3}%
   \CanvasRegion[dashed]{concept}{40}{\ckS}{20}{\ckQ}{3}%
-  \CanvasRegion{advantage}{60}{\ckA}{20}{\ckHH}{4}%
-  \CanvasRegion{channels}{60}{\ckM}{20}{\ckHH}{4}%
-  \CanvasRegion{segments}{80}{\ckA}{20}{\ckP}{5}%
+  \CanvasRegion[icon=trophy]{advantage}{60}{\ckA}{20}{\ckHH}{4}%
+  \CanvasRegion[icon=truck]{channels}{60}{\ckM}{20}{\ckHH}{4}%
+  \CanvasRegion[icon=users]{segments}{80}{\ckA}{20}{\ckP}{5}%
   \CanvasRegion[dashed]{earlyadopters}{80}{\ckS}{20}{\ckQ}{5}%
   \ckLeanBottom}
 \DeclareCanvasVariantAlias{lean}{default,original,2010}{classic}

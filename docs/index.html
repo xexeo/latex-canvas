@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>canvaskit — Planning Canvases for LaTeX &amp; TikZ</title>
+  <meta name="description" content="Open-source LaTeX/TikZ package for Business Model, Value Proposition, Lean, Software Project (all 6 starting orders), ENDO-GDC 1.0 &amp; 2.0, Project Model, HoPE, SEMAT, Empathy Map, Customer Journey Map, and SWOT/TOWS canvases, with reusable vector TikZ icons.">
+  <meta name="author" content="Geraldo Xexéo">
+  <meta name="theme-color" content="#1B365D">
+  <link rel="author" href="https://xexeo.net">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="canonical" href="https://xexeo.github.io/latex-canvas/">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/latex-canvas/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/latex-canvas/pt-BR/">
+  <link rel="alternate" hreflang="x-default" href="https://xexeo.github.io/latex-canvas/">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="nav-brand" href="./" aria-label="canvaskit home">
+        <img src="assets/canvaskit-wordmark.svg" alt="canvaskit">
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#canvases">Canvases</a>
+        <a href="#spc-endogdc">SPC &amp; ENDO-GDC</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#downloads">Docs &amp; PDFs</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-gh" href="https://github.com/xexeo/latex-canvas">GitHub ↗</a>
+        <span class="lang-switch" aria-label="Language">
+          <a href="./" aria-current="page" lang="en">EN</a>
+          <a href="pt-BR/" lang="pt-BR">PT-BR</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <img class="hero-logo" src="assets/canvaskit-logo.svg" alt="canvaskit — Planning canvases for LaTeX &amp; TikZ">
+        <h1>Publication-ready planning canvases, <em>drawn in LaTeX</em>.</h1>
+        <p class="lead">
+          Write cards directly in your LaTeX source and let <strong>canvaskit</strong> draw Business Model, Value Proposition, Lean, Software Project (all 6 starting orders), ENDO-GDC 1.0 &amp; 2.0, Project Model, HoPE, SEMAT, Empathy Map, Customer Journey, and SWOT/TOWS canvases with crisp vector TikZ icons, auto-fitting text, and A4/US Letter layouts.
+        </p>
+        <div class="badges">
+          <span class="badge accent">v2.2.0</span>
+          <span class="badge">13+ Built-in Canvases</span>
+          <span class="badge teal">29 Pure-TikZ Vector Icons</span>
+          <span class="badge">A4 &amp; US Letter</span>
+          <span class="badge">EN &amp; PT-BR</span>
+          <span class="badge">pdfLaTeX · LuaLaTeX · XeLaTeX</span>
+          <span class="badge">MIT License</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#quickstart">Get Started</a>
+          <a class="btn btn-accent" href="#downloads">Download Manuals &amp; Examples ↓</a>
+          <a class="btn btn-secondary" href="https://github.com/xexeo/latex-canvas">View on GitHub ↗</a>
+        </div>
+        <div class="hero-showcase">
+          <figure>
+            <a href="assets/previews/spc-original.png"><img src="assets/previews/spc-original.png" alt="Software Project Canvas rendered by canvaskit"></a>
+            <figcaption>Software Project Canvas (6 starting orders)</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/previews/endogdc-v2.png"><img src="assets/previews/endogdc-v2.png" alt="ENDO-GDC 2.0 rendered by canvaskit"></a>
+            <figcaption>ENDO-GDC 2.0 (Proposal)</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/previews/bmc.png"><img src="assets/previews/bmc.png" alt="Business Model Canvas rendered by canvaskit"></a>
+            <figcaption>Business Model Canvas (with icons &amp; order)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>Built for papers, theses, books, and workshops.</h2>
+        <p class="section-sub">Every canvas is defined declaratively on top of a small formal theory of canvases, using pure TikZ with zero external image or icon font dependencies.</p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Page &amp; Inline Modes</h3>
+            <p>Render a full landscape page with 10 mm margins (auto-rotated in portrait documents) or drop any canvas inline inside a <code>figure</code>, <code>minipage</code>, or two-column article.</p>
+          </article>
+          <article class="card">
+            <h3>29 Reusable Vector TikZ Icons</h3>
+            <p>Crisp geometric icons scale automatically with canvas font size across pdfLaTeX, LuaLaTeX, and XeLaTeX. Toggle them anytime with <code>icons=false</code> or declare your own with <code>\DeclareCanvasIcon</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Region-by-Region Fit Engine</h3>
+            <p>Text that overflows a region shrinks gracefully region by region, while empty regions display their guide questions in muted gray so blank posters double as workshop worksheets.</p>
+          </article>
+          <article class="card">
+            <h3>Bilingual &amp; Extensible</h3>
+            <p>Labels, hints, guide questions, and credits ship in English (<code>lang=en</code>) and Portuguese (<code>lang=pt</code>), with <code>lang=auto</code> following <code>babel</code> or <code>polyglossia</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Themes, Palettes &amp; Sticky Notes</h3>
+            <p>Use authentic poster palettes, print-ready <code>theme=bw</code> or <code>theme=gray</code>, any <code>xcolor</code> tint, and card styles <code>list</code>, <code>plain</code>, or <code>notes</code> (sticky notes).</p>
+          </article>
+          <article class="card">
+            <h3>Public Declaration API</h3>
+            <p>Define new canvases in minutes with <code>\DeclareCanvasType</code>, <code>\DeclareCanvasRegion</code>, <code>\DeclareCanvasLayout</code>, <code>\DeclareCanvasVariant</code>, and <code>\DeclareCanvasIcon</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="spc-endogdc">
+      <div class="wrap">
+        <h2>Full support for Software Project Canvas &amp; ENDO-GDC.</h2>
+        <p class="section-sub">Version 2.2.0 brings complete coverage of all six <a href="https://xexeo.github.io/Software-Project-Canvas/">Software Project Canvas</a> starting orders and both <a href="https://ludes-pesc.github.io/ENDO-GDC/">ENDO-GDC</a> 1.0 and 2.0 (Proposal) layouts, complete with their icons.</p>
+
+        <h3 style="color:var(--ink-dark);margin-bottom:8px;">Software Project Canvas — All 6 Starting Orders</h3>
+        <p style="color:var(--soft);font-size:0.94rem;">Choose the column order that matches what your team already knows; all ten planning areas, icons, hints, and colors stay consistent.</p>
+        <div class="orders-grid">
+          <div class="order-card">
+            <h4>1. Start with the problem</h4>
+            <div class="seq"><span class="why">Why?</span>→<span class="what">What?</span>→<span class="who">Who?</span></div>
+            <p><code>variant=original</code> (default) · aliases: <code>standard</code>, <code>why-what-who</code></p>
+          </div>
+          <div class="order-card">
+            <h4>2. Start with the people</h4>
+            <div class="seq"><span class="who">Who?</span>→<span class="why">Why?</span>→<span class="what">What?</span></div>
+            <p><code>variant=stakeholders</code> · aliases: <code>people</code>, <code>people-first</code>, <code>who-why-what</code></p>
+          </div>
+          <div class="order-card">
+            <h4>3. Connect problems &amp; people</h4>
+            <div class="seq"><span class="why">Why?</span>→<span class="who">Who?</span>→<span class="what">What?</span></div>
+            <p><code>variant=problems</code> · aliases: <code>problem-people</code>, <code>why-who-what</code></p>
+          </div>
+          <div class="order-card">
+            <h4>4. Start with a user story</h4>
+            <div class="seq"><span class="who">Who?</span>→<span class="what">What?</span>→<span class="why">Why?</span></div>
+            <p><code>variant=userstory</code> · aliases: <code>user-story</code>, <code>who-what-why</code>, <code>historia</code></p>
+          </div>
+          <div class="order-card">
+            <h4>5. Examine a solution’s rationale</h4>
+            <div class="seq"><span class="what">What?</span>→<span class="why">Why?</span>→<span class="who">Who?</span></div>
+            <p><code>variant=rationale</code> · aliases: <code>solution-rationale</code>, <code>what-why-who</code></p>
+          </div>
+          <div class="order-card">
+            <h4>6. Find who would use a solution</h4>
+            <div class="seq"><span class="what">What?</span>→<span class="who">Who?</span>→<span class="why">Why?</span></div>
+            <p><code>variant=solution</code> · aliases: <code>solution-users</code>, <code>what-who-why</code></p>
+          </div>
+        </div>
+
+        <h3 style="color:var(--ink-dark);margin:24px 0 12px;">ENDO-GDC 1.0 &amp; ENDO-GDC 2.0 (Proposal)</h3>
+        <div class="grid-2">
+          <article class="canvas-card">
+            <a class="thumb" href="assets/previews/endogdc-v1.png"><img src="assets/previews/endogdc-v1.png" alt="ENDO-GDC 1.0 canvas" loading="lazy"></a>
+            <div class="meta">
+              <div class="top-row">
+                <h3>ENDO-GDC 1.0</h3>
+                <span class="env-pill">\begin{endogdc}</span>
+              </div>
+              <p>The published ERSI-RJ 2021 layout with Problem, Player/Learner, Instructional Content, Story, Learning Objectives, Educational Feedback, MDA (Aesthetics, Dynamics, Mechanics), Game Objectives, Inspirations, and Constraints — each with its left-aligned icon.</p>
+              <div class="variants">Variants: <code>standard</code>, <code>1.0</code>, <code>v1</code></div>
+            </div>
+          </article>
+          <article class="canvas-card">
+            <a class="thumb" href="assets/previews/endogdc-v2.png"><img src="assets/previews/endogdc-v2.png" alt="ENDO-GDC 2.0 proposal canvas" loading="lazy"></a>
+            <div class="meta">
+              <div class="top-row">
+                <h3>ENDO-GDC 2.0 (Proposal)</h3>
+                <span class="env-pill">variant=2.0</span>
+              </div>
+              <p>Adds the header bar (Game, Version, Authors, Date), Situation, Narrative, Play-Based Learning Process, and a unified central Game block pairing Aesthetics, Dynamics, and Mechanics alongside Interface &amp; Assets.</p>
+              <div class="variants">Variants: <code>v2</code>, <code>2.0</code>, <code>proposal</code>, <code>proposta</code></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="canvases">
+      <div class="wrap">
+        <h2>Canvas Gallery</h2>
+        <p class="section-sub">Click any preview to open the full-resolution render generated directly from <code>canvaskit-examples-a4.pdf</code>.</p>
+        <div class="gallery">
+          <article class="canvas-card">
+            <a class="thumb" href="assets/previews/bmc.png"><img src="assets/previews/bmc.png" alt="Business Model Canvas" loading="lazy"></a>
+            <div class="meta">
+              <div class="top-row"><h3>Business Model Canvas</h3><span class="env-pill">bmc</span></div>
+              <p>Osterwalder &amp; Pigneur’s 9-block business model with fill-order badges and vector icons.</p>
+              <div class="variants">Variants: <code>standard</code>, <code>questions</code></div>
+            </div>
+          </article>
+          <article class="canvas-card">
+            <a class="thumb" href="assets/previews/vpc.png"><img src="assets/previews/vpc.png" alt="Value Proposition Canvas" loading="lazy"></a>
+            <div class="meta">
+              <div class="top-row"><h3>Value Proposition Canvas</h3><span class="env-pill">vpc</span></div>
+              <p>Square Value Map and circular Customer Profile with fit arrow.</p>
+              <div class="variants">Variants: <code>full</code>, <code>profile</code>, <code>map</code></div>
+            </div>
+          </article>
+          <article class="canvas-card">
+            <a class="thumb" href="assets/previews/lean.png"><img src="assets/previews/lean.png" alt="Lean Canvas" loading="lazy"></a>
+            <div class="meta">
+              <div class="top-row"><h3>Lean Canvas</h3><span class="env-pill">leancanvas</span></div>
+              <p>Ash Maurya’s startup canvas in both 2010 classic and current sub-area layouts.</p>
+              <div class="variants">Variants: <code>classic</code>, <code>current</code></div>
+            </div>
+          </article>
+          <article class="canvas-card">
+            <a class="thumb" href="assets/previews/spc-userstory.png"><img src="assets/previews/spc-userstory.png" alt="Software Project Canvas" loading="lazy"></a>
+            <div class="meta">
+              <div class="top-row"><h3>Software Project Canvas</h3><span class="env-pill">spc</span></div>
+              <p>5W2H collaborative software planning canvas with all 6 starting orders and 10 icons.</p>
+              <div class="variants">Variants: <code>original</code>, <code>stakeholders</code>, <code>problems</code>, <code>userstory</code>, <code>rationale</code>, <code>solution</code>, <code>datawarehouse</code></div>
+            </div>
+          </article>
+          <article class="canvas-card">
+            <a class="thumb" href="assets/previews/dw.png"><img src="assets/previews/dw.png" alt="Data Warehouse Project Canvas" loading="lazy"></a>
+            <div class="meta">
+              <div class="top-row"><h3>Data Warehouse Canvas</h3><span class="env-pill">dwcanvas</span></div>
+              <p>Specializes the SPC for BI demands, source systems, benefits, and commitments.</p>
+              <div class="variants">Variant: <code>original</code></div>
+            </div>
+          </article>
+          <article class="canvas-card">
+            <a class="thumb" href="assets/previews/ds.png"><img src="assets/previews/ds.png" alt="Data Science Canvas" loading="lazy"></a>
+            <div class="meta">
+              <div class="top-row"><h3>Data Science Canvas</h3><span class="env-pill">dscanvas</span></div>
+              <p>Aligns stakeholders, problems, data needed, data sources, visualizations, and steps.</p>
+              <div class="variants">Variant: <code>standard</code></div>
+            </div>
+          </article>
+          <article class="canvas-card">
+            <a class="thumb" href="assets/previews/pmc.png"><img src="assets/previews/pmc.png" alt="Project Model Canvas" loading="lazy"></a>
+            <div class="meta">
+              <div class="top-row"><h3>Project Model Canvas</h3><span class="env-pill">pmcanvas</span></div>
+              <p>José Finocchio Júnior’s 13-block project charter canvas, with optional 5W2H header bands.</p>
+              <div class="variants">Variants: <code>original</code>, <code>questions</code></div>
+            </div>
+          </article>
+          <article class="canvas-card">
+            <a class="thumb" href="assets/previews/hope.png"><img src="assets/previews/hope.png" alt="HoPE Canvas" loading="lazy"></a>
+            <div class="meta">
+              <div class="top-row"><h3>HoPE Canvas</h3><span class="env-pill">hopecanvas</span></div>
+              <p>Claudio Dipolitto’s House of Purpose Expression with Ikigai roof and sticky notes.</p>
+              <div class="variants">Variants: <code>original</code>, <code>sokrates2026</code></div>
+            </div>
+          </article>
+          <article class="canvas-card">
+            <a class="thumb" href="assets/previews/semat.png"><img src="assets/previews/semat.png" alt="SEMAT Canvas" loading="lazy"></a>
+            <div class="meta">
+              <div class="top-row"><h3>SEMAT Canvas</h3><span class="env-pill">sematcanvas</span></div>
+              <p>Arranges the seven OMG Essence alphas with optional Customer / Solution / Endeavor areas.</p>
+              <div class="variants">Variants: <code>standard</code>, <code>areas</code></div>
+            </div>
+          </article>
+          <article class="canvas-card">
+            <a class="thumb" href="assets/previews/empathy.png"><img src="assets/previews/empathy.png" alt="Empathy Map" loading="lazy"></a>
+            <div class="meta">
+              <div class="top-row"><h3>Empathy Map</h3><span class="env-pill">empathymap</span></div>
+              <p>Dave Gray’s classic 4-quadrant map and the 2017 XPLANE Empathy Map Canvas.</p>
+              <div class="variants">Variants: <code>classic</code>, <code>xplane</code></div>
+            </div>
+          </article>
+          <article class="canvas-card">
+            <a class="thumb" href="assets/previews/cjm.png"><img src="assets/previews/cjm.png" alt="Customer Journey Map" loading="lazy"></a>
+            <div class="meta">
+              <div class="top-row"><h3>Customer Journey Map</h3><span class="env-pill">journeymap</span></div>
+              <p>Parametric stages and emotion curve across actions, touchpoints, thoughts, pains, and opportunities.</p>
+              <div class="variants">Keys: <code>stages={...}</code>, <code>emotions={...}</code></div>
+            </div>
+          </article>
+          <article class="canvas-card">
+            <a class="thumb" href="assets/previews/swot.png"><img src="assets/previews/swot.png" alt="SWOT Analysis" loading="lazy"></a>
+            <div class="meta">
+              <div class="top-row"><h3>SWOT / FOFA &amp; TOWS</h3><span class="env-pill">swot</span></div>
+              <p>Classic 2×2 SWOT/FOFA grid with axes and Weihrich’s full TOWS strategy matrix.</p>
+              <div class="variants">Variants: <code>classic</code>, <code>plain</code>, <code>tows</code></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="quickstart">
+      <div class="wrap">
+        <h2>Quick Start &amp; Installation</h2>
+        <p class="section-sub">Extract the package from <code>canvaskit.dtx</code> with <code>tex canvaskit.ins</code>, copy <code>canvaskit.sty</code>, <code>canvaskit-*.def</code>, and <code>canvaskit-*.ldf</code> to your project or <code>TEXMFHOME/tex/latex/canvaskit/</code>, and start writing.</p>
+        <div class="grid-2">
+          <div>
+            <h3 style="color:var(--ink-dark);margin-bottom:10px;">Software Project Canvas (User Story Order)</h3>
+<pre><span class="kw">\documentclass</span>{article}
+<span class="kw">\usepackage</span>{canvaskit}
+<span class="kw">\begin</span>{document}
+<span class="kw">\begin</span>{spc}[variant=userstory,
+    title=Online enrolment,date=March 2027]
+  <span class="kw">\card</span>{stakeholders}{Students, secretary}
+  <span class="kw">\card</span>{fr}{Submit enrolment online}
+  <span class="kw">\card</span>{goals}{Enrolment in one day}
+  <span class="kw">\card</span>{risks}{Legacy integration}
+<span class="kw">\end</span>{spc}
+<span class="kw">\end</span>{document}</pre>
+          </div>
+          <div>
+            <h3 style="color:var(--ink-dark);margin-bottom:10px;">ENDO-GDC 2.0 (Proposal)</h3>
+<pre><span class="kw">\begin</span>{endogdc}[variant=2.0,
+    title=Water Cycle Quest,version=2.0,
+    author=LUDES/COPPE/UFRJ,date=2026]
+  <span class="kw">\card</span>{situation}{Connect evaporation and rain}
+  <span class="kw">\card</span>{player}{Middle-school students (11--14)}
+  <span class="kw">\card</span>{learning}{Explain phase transitions}
+  <span class="kw">\card</span>{process}{Choices trigger visible state changes}
+  <span class="kw">\card</span>{mechanics}{Energy tokens and weather cards}
+  <span class="kw">\card</span>{interface}{Board, droplet tokens, cards}
+<span class="kw">\end</span>{endogdc}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads">
+      <div class="wrap">
+        <h2>Documentation &amp; Downloads</h2>
+        <p class="section-sub">Read the full English and Portuguese manuals, one-page quick references, and complete A4/US Letter example galleries.</p>
+        <div class="downloads">
+          <a class="dl-item" href="https://raw.githubusercontent.com/xexeo/latex-canvas/main/canvaskit.pdf">
+            <div><strong>Full Manual &amp; Theory (EN)</strong><small>canvaskit.pdf · User guide &amp; implementation</small></div>
+            <span class="dl-tag">PDF ↗</span>
+          </a>
+          <a class="dl-item" href="https://raw.githubusercontent.com/xexeo/latex-canvas/main/canvaskit-manual-pt.pdf">
+            <div><strong>Manual Completo (PT-BR)</strong><small>canvaskit-manual-pt.pdf · Teoria e guia</small></div>
+            <span class="dl-tag">PDF ↗</span>
+          </a>
+          <a class="dl-item" href="https://raw.githubusercontent.com/xexeo/latex-canvas/main/canvaskit-quickref-en.pdf">
+            <div><strong>Quick Reference (EN)</strong><small>canvaskit-quickref-en.pdf · Cheat sheet</small></div>
+            <span class="dl-tag">PDF ↗</span>
+          </a>
+          <a class="dl-item" href="https://raw.githubusercontent.com/xexeo/latex-canvas/main/canvaskit-quickref-pt.pdf">
+            <div><strong>Referência Rápida (PT-BR)</strong><small>canvaskit-quickref-pt.pdf · Resumo</small></div>
+            <span class="dl-tag">PDF ↗</span>
+          </a>
+          <a class="dl-item" href="https://raw.githubusercontent.com/xexeo/latex-canvas/main/canvaskit-examples-a4.pdf">
+            <div><strong>All Examples — A4</strong><small>canvaskit-examples-a4.pdf · 35 pages</small></div>
+            <span class="dl-tag">PDF ↗</span>
+          </a>
+          <a class="dl-item" href="https://raw.githubusercontent.com/xexeo/latex-canvas/main/canvaskit-examples-letter.pdf">
+            <div><strong>All Examples — US Letter</strong><small>canvaskit-examples-letter.pdf · 35 pages</small></div>
+            <span class="dl-tag">PDF ↗</span>
+          </a>
+          <a class="dl-item" href="assets/canvaskit-logo.svg" download>
+            <div><strong>canvaskit Logo (SVG)</strong><small>Scalable vector brand mark</small></div>
+            <span class="dl-tag">SVG ↓</span>
+          </a>
+          <a class="dl-item" href="assets/canvaskit-logo.png" download>
+            <div><strong>canvaskit Logo (PNG)</strong><small>High-resolution transparent PNG</small></div>
+            <span class="dl-tag">PNG ↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt faq" id="faq">
+      <div class="wrap">
+        <h2>Frequently Asked Questions</h2>
+        <details>
+          <summary>Do the icons require FontAwesome or XeLaTeX?</summary>
+          <p>No. All 29 built-in icons are drawn directly with pure TikZ paths inside <code>canvaskit.sty</code>, so they compile identically in pdfLaTeX, LuaLaTeX, and XeLaTeX with no extra packages. Pass <code>icons=false</code> on any canvas (or globally via <code>\canvaskitsetup{icons=false}</code>) to hide them.</p>
+        </details>
+        <details>
+          <summary>Can I switch between the 6 Software Project Canvas orders without rewriting cards?</summary>
+          <p>Yes. Every SPC variant uses the exact same 10 region identifiers (and English/Portuguese aliases). Change only <code>variant=original|stakeholders|problems|userstory|rationale|solution</code> to reorder the first three columns.</p>
+        </details>
+        <details>
+          <summary>How do ENDO-GDC 1.0 and 2.0 differ in canvaskit?</summary>
+          <p><code>\begin{endogdc}</code> draws ENDO-GDC 1.0 by default. Adding <code>variant=2.0</code> (or <code>v2</code> / <code>proposal</code>) switches to the ENDO-GDC 2.0 proposal layout with its header bar, Situation, Play-Based Learning Process, Narrative, and the unified Game block (MDA + Interface &amp; Assets).</p>
+        </details>
+        <details>
+          <summary>Can I define my own custom canvas or custom icons?</summary>
+          <p>Yes. Use <code>\DeclareCanvasIcon{name}{tikz}</code> to define new 10×10 vector icons, and <code>\DeclareCanvasType</code>, <code>\DeclareCanvasRegion</code>, <code>\DeclareCanvasLayout</code>, and <code>\DeclareCanvasVariant</code> to build your own canvas — the manual includes a complete worked Team Canvas example.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="assets/canvaskit-wordmark.svg" alt="canvaskit">
+        <p>© 2026 <a href="https://xexeo.net">Geraldo Xexéo</a> · Programa de Engenharia de Sistemas e Computação, COPPE, Universidade Federal do Rio de Janeiro.</p>
+        <p>Package code &amp; documentation under the <a href="https://github.com/xexeo/latex-canvas/blob/main/LICENSE">MIT License</a>. Individual canvases keep their authors’ licences.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/xexeo/latex-canvas">GitHub ↗</a>
+        <a href="https://xexeo.github.io/Software-Project-Canvas/">Software Project Canvas ↗</a>
+        <a href="https://ludes-pesc.github.io/ENDO-GDC/">ENDO-GDC ↗</a>
+        <a href="https://xexeo.github.io/bpmnx/">bpmnx ↗</a>
+        <a href="https://coppe-ufrj.github.io/CoppeTeX/">CoppeTeX ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
