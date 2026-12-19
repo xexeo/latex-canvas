@@ -656,19 +656,6 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 %
 % \section{Environments and cards}
 %
-% \DescribeEnv{bmc}
-% \DescribeEnv{leancanvas}
-% \DescribeEnv{spc}
-% \DescribeEnv{dwcanvas}
-% \DescribeEnv{dscanvas}
-% \DescribeEnv{hopecanvas}
-% \DescribeEnv{sematcanvas}
-% \DescribeEnv{endogdc}
-% \DescribeEnv{vpc}
-% \DescribeEnv{empathymap}
-% \DescribeEnv{journeymap}
-% \DescribeEnv{swot}
-% \DescribeEnv{pmcanvas}
 % Each built-in canvas has its own environment (Table~\ref{tab:types}).
 % The file of a canvas is read the first time its environment is used, so
 % a document pays only for the canvases it draws.  |\usecanvas|\marg{list}
@@ -686,30 +673,32 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % name.  This is also how a canvas of your own is loaded
 % (Section~\ref{sec:own}).
 %
-% \begin{table}[htbp]
-% \centering\small
-% \caption{Canvas types, environments and variants.}\label{tab:types}
-% \begin{tabular}{@{}lllL{50mm}@{}}
+% \begingroup\small
+% \begin{longtable}{@{}lllL{50mm}@{}}
+% \caption{Canvas types, environments and variants.}\label{tab:types}\\
 % \toprule
 % Type & Environment & Canvas & Variants\\
-% \midrule
-% |bmc| & |bmc| & Business Model Canvas & \canvasvariants{bmc}\\
-% |lean| & |leancanvas| & Lean Canvas & \canvasvariants{lean}\\
-% |spc| & |spc| & Software Project Canvas & \canvasvariants{spc}\\
-% |dw| & |dwcanvas| & Data Warehouse Project Canvas & \canvasvariants{dw}\\
-% |ds| & |dscanvas| & Data Science Canvas & \canvasvariants{ds}\\
-% |hope| & |hopecanvas| & HoPE Canvas & \canvasvariants{hope}\\
-% |semat| & |sematcanvas| & SEMAT Canvas & \canvasvariants{semat}\\
-% |endogdc| & |endogdc| & ENDO-GDC & \canvasvariants{endogdc}\\
-% |vpc| & |vpc| & Value Proposition Canvas & \canvasvariants{vpc}\\
-% |empathy| & |empathymap| & Empathy Map & \canvasvariants{empathy}\\
-% |cjm| & |journeymap| & Customer Journey Map & \canvasvariants{cjm}\\
-% |swot| & |swot| & SWOT (FOFA) analysis & \canvasvariants{swot}\\
-% |pmc| & |pmcanvas| & Project Model Canvas & \canvasvariants{pmc}\\
-% |team| & |teamcanvas| & Team Canvas (example) & \canvasvariants{team}\\
-% \bottomrule
-% \end{tabular}
-% \end{table}
+% \midrule\endfirsthead
+% \toprule
+% Type & Environment & Canvas & Variants\\
+% \midrule\endhead
+% \bottomrule\endfoot
+% |bmc| & |bmc|\SpecialEnvIndex{bmc} & Business Model Canvas & \canvasvariants{bmc}\\
+% |lean| & |leancanvas|\SpecialEnvIndex{leancanvas} & Lean Canvas & \canvasvariants{lean}\\
+% |spc| & |spc|\SpecialEnvIndex{spc} & Software Project Canvas & \canvasvariants{spc}\\
+% |dw| & |dwcanvas|\SpecialEnvIndex{dwcanvas} & Data Warehouse Project Canvas & \canvasvariants{dw}\\
+% |ds| & |dscanvas|\SpecialEnvIndex{dscanvas} & Data Science Canvas & \canvasvariants{ds}\\
+% |hope| & |hopecanvas|\SpecialEnvIndex{hopecanvas} & HoPE Canvas & \canvasvariants{hope}\\
+% |semat| & |sematcanvas|\SpecialEnvIndex{sematcanvas} & SEMAT Canvas & \canvasvariants{semat}\\
+% |endogdc| & |endogdc|\SpecialEnvIndex{endogdc} & ENDO-GDC & \canvasvariants{endogdc}\\
+% |vpc| & |vpc|\SpecialEnvIndex{vpc} & Value Proposition Canvas & \canvasvariants{vpc}\\
+% |empathy| & |empathymap|\SpecialEnvIndex{empathymap} & Empathy Map & \canvasvariants{empathy}\\
+% |cjm| & |journeymap|\SpecialEnvIndex{journeymap} & Customer Journey Map & \canvasvariants{cjm}\\
+% |swot| & |swot|\SpecialEnvIndex{swot} & SWOT (FOFA) analysis & \canvasvariants{swot}\\
+% |pmc| & |pmcanvas|\SpecialEnvIndex{pmcanvas} & Project Model Canvas & \canvasvariants{pmc}\\
+% |team| & |teamcanvas|\SpecialEnvIndex{teamcanvas} & Team Canvas (example) & \canvasvariants{team}\\
+% \end{longtable}
+% \endgroup
 %
 % \DescribeMacro{\card}
 % |\card|\oarg{options}\marg{region}\marg{text} adds a card to a region.
@@ -6765,19 +6754,6 @@ Lua\LaTeX\ e Xe\LaTeX.  Ele \'e gerado a partir de |canvaskit.dtx| por
 
 \section{Ambientes e cart\~oes}
 
-\DescribeEnv{bmc}
-\DescribeEnv{leancanvas}
-\DescribeEnv{spc}
-\DescribeEnv{dwcanvas}
-\DescribeEnv{dscanvas}
-\DescribeEnv{hopecanvas}
-\DescribeEnv{sematcanvas}
-\DescribeEnv{endogdc}
-\DescribeEnv{vpc}
-\DescribeEnv{empathymap}
-\DescribeEnv{journeymap}
-\DescribeEnv{swot}
-\DescribeEnv{pmcanvas}
 Cada canvas embutido tem seu pr\'oprio ambiente (Tabela~\ref{tab:types}).
 O arquivo de um canvas \'e lido na primeira vez que o seu ambiente \'e
 usado, de modo que um documento paga apenas pelos canvas que desenha.
@@ -6796,30 +6772,32 @@ tipo, se necess\'ario.
 nome.  \'E tamb\'em assim que se carrega um canvas pr\'oprio
 (Se\c{c}\~ao~\ref{sec:own}).
 
-\begin{table}[htbp]
-\centering\small
-\caption{Tipos de canvas, ambientes e variantes.}\label{tab:types}
-\begin{tabular}{@{}lllL{50mm}@{}}
+\begingroup\small
+\begin{longtable}{@{}lllL{50mm}@{}}
+\caption{Tipos de canvas, ambientes e variantes.}\label{tab:types}\\
 \toprule
 Tipo & Ambiente & Canvas & Variantes\\
-\midrule
-|bmc| & |bmc| & Business Model Canvas & \canvasvariants{bmc}\\
-|lean| & |leancanvas| & Lean Canvas & \canvasvariants{lean}\\
-|spc| & |spc| & Software Project Canvas & \canvasvariants{spc}\\
-|dw| & |dwcanvas| & Data Warehouse Project Canvas & \canvasvariants{dw}\\
-|ds| & |dscanvas| & Data Science Canvas & \canvasvariants{ds}\\
-|hope| & |hopecanvas| & HoPE Canvas & \canvasvariants{hope}\\
-|semat| & |sematcanvas| & SEMAT Canvas & \canvasvariants{semat}\\
-|endogdc| & |endogdc| & ENDO-GDC & \canvasvariants{endogdc}\\
-|vpc| & |vpc| & Value Proposition Canvas & \canvasvariants{vpc}\\
-|empathy| & |empathymap| & Empathy Map & \canvasvariants{empathy}\\
-|cjm| & |journeymap| & Customer Journey Map & \canvasvariants{cjm}\\
-|swot| & |swot| & SWOT (FOFA) & \canvasvariants{swot}\\
-|pmc| & |pmcanvas| & Project Model Canvas & \canvasvariants{pmc}\\
-|team| & |teamcanvas| & Team Canvas (exemplo) & \canvasvariants{team}\\
-\bottomrule
-\end{tabular}
-\end{table}
+\midrule\endfirsthead
+\toprule
+Tipo & Ambiente & Canvas & Variantes\\
+\midrule\endhead
+\bottomrule\endfoot
+|bmc| & |bmc|\SpecialEnvIndex{bmc} & Business Model Canvas & \canvasvariants{bmc}\\
+|lean| & |leancanvas|\SpecialEnvIndex{leancanvas} & Lean Canvas & \canvasvariants{lean}\\
+|spc| & |spc|\SpecialEnvIndex{spc} & Software Project Canvas & \canvasvariants{spc}\\
+|dw| & |dwcanvas|\SpecialEnvIndex{dwcanvas} & Data Warehouse Project Canvas & \canvasvariants{dw}\\
+|ds| & |dscanvas|\SpecialEnvIndex{dscanvas} & Data Science Canvas & \canvasvariants{ds}\\
+|hope| & |hopecanvas|\SpecialEnvIndex{hopecanvas} & HoPE Canvas & \canvasvariants{hope}\\
+|semat| & |sematcanvas|\SpecialEnvIndex{sematcanvas} & SEMAT Canvas & \canvasvariants{semat}\\
+|endogdc| & |endogdc|\SpecialEnvIndex{endogdc} & ENDO-GDC & \canvasvariants{endogdc}\\
+|vpc| & |vpc|\SpecialEnvIndex{vpc} & Value Proposition Canvas & \canvasvariants{vpc}\\
+|empathy| & |empathymap|\SpecialEnvIndex{empathymap} & Empathy Map & \canvasvariants{empathy}\\
+|cjm| & |journeymap|\SpecialEnvIndex{journeymap} & Customer Journey Map & \canvasvariants{cjm}\\
+|swot| & |swot|\SpecialEnvIndex{swot} & SWOT (FOFA) & \canvasvariants{swot}\\
+|pmc| & |pmcanvas|\SpecialEnvIndex{pmcanvas} & Project Model Canvas & \canvasvariants{pmc}\\
+|team| & |teamcanvas|\SpecialEnvIndex{teamcanvas} & Team Canvas (exemplo) & \canvasvariants{team}\\
+\end{longtable}
+\endgroup
 
 \DescribeMacro{\card}
 |\card|\oarg{options}\marg{region}\marg{text} adiciona um cart\~ao a uma
