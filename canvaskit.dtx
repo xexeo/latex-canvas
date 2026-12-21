@@ -185,7 +185,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 %</driver>
 % \fi
 %
-% \CheckSum{6618}
+% \CheckSum{6718}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -696,6 +696,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % |cjm| & |journeymap|\SpecialEnvIndex{journeymap} & Customer Journey Map & \canvasvariants{cjm}\\
 % |swot| & |swot|\SpecialEnvIndex{swot} & SWOT (FOFA) analysis & \canvasvariants{swot}\\
 % |pmc| & |pmcanvas|\SpecialEnvIndex{pmcanvas} & Project Model Canvas & \canvasvariants{pmc}\\
+% |beam| & |beamcanvas|\SpecialEnvIndex{beamcanvas} & BEAM Canvas & \canvasvariants{beam}\\
 % |team| & |teamcanvas|\SpecialEnvIndex{teamcanvas} & Team Canvas (example) & \canvasvariants{team}\\
 % \end{longtable}
 % \endgroup
@@ -1445,6 +1446,24 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 %   \card{st}{Parcerias para manter o acervo}
 % \end{swot}
 %
+% \subsection{BEAM Canvas}\label{sec:beam}
+% Lawrence Corr's canvas for Business Event Analysis and Modeling (CC BY-SA 4.0) asks the seven Ws of a business event. The key |svo| fills the ``Subject Verb Object'' field, |title| the event and |author| the authors and version.
+%
+% \begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+% \toprule Identifier & English & Portuguese & Aliases\\
+% \midrule\endhead
+% \canvasregionrows{beam}
+% \bottomrule
+% \end{longtable}
+%
+% \begin{beamcanvas}[inline,title=Customer orders product,svo=Customer orders Product]
+%   \card{when}{Order date and time}
+%   \card{who}{Customer}
+%   \card{what}{Product}
+%   \card{howmany}{Quantity, revenue}
+% \end{beamcanvas}
+%
+%
 % \subsection{Project Model Canvas}\label{sec:pmc}
 %
 % The Project Model Canvas was created by Jos\'e Finocchio J\'unior
@@ -2154,7 +2173,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 \def\cnv@preload{}
 \DeclareOption*{%
   \edef\cnv@tmp{\detokenize{bmc,lean,spc,dw,ds,hope,semat,endogdc,vpc,%
-    empathy,cjm,swot,pmc,all,}}%
+    empathy,cjm,swot,pmc,beam,all,}}%
   \edef\cnv@tmpb{\detokenize\expandafter{\CurrentOption},}%
   \@expandtwoargs\in@{,\cnv@tmpb}{,\cnv@tmp}%
   \ifin@
@@ -4100,6 +4119,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 \cnv@register{journeymap}{cjm}
 \cnv@register{swot}{swot}
 \cnv@register{pmcanvas}{pmc}
+\cnv@register{beamcanvas}{beam}
 \ifx\cnv@preload\@empty\else\expandafter\usecanvas\expandafter{\cnv@preload}\fi
 %</package>
 %    \end{macrocode}
@@ -5128,6 +5148,69 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 %</swot>
 %    \end{macrocode}
 %
+% \subsection{BEAM Canvas}
+% Business Event Analysis and Modeling, by Lawrence Corr
+% (\emph{modelstorming.com}), licensed CC BY-SA 4.0: the seven Ws of a
+% business event, used in agile data warehouse design.  The key |svo|
+% fills the ``Subject Verb Object'' field.
+%    \begin{macrocode}
+%<*beam>
+\ProvidesFile{canvaskit-beam.def}[2026/12/21 v2.0.0 canvaskit: BEAM Canvas]
+\DeclareCanvasType{beam}{environment=beamcanvas}
+\DeclareCanvasKey{svo}{}
+\DeclareCanvasRegion[alias={quando}]{beam}{when}
+\DeclareCanvasRegion[alias={onde}]{beam}{where}
+\DeclareCanvasRegion[alias={como}]{beam}{how}
+\DeclareCanvasRegion[alias={quanto,howmuch}]{beam}{howmany}
+\DeclareCanvasRegion[alias={porque}]{beam}{why}
+\DeclareCanvasRegion[alias={quem}]{beam}{who}
+\DeclareCanvasRegion[alias={oque}]{beam}{what}
+\DeclareCanvasIcon{beam-calendar}{%
+  \draw (1.5,1.5) rectangle (8.5,8.2) (1.5,6.3) -- (8.5,6.3)
+        (3.3,7.6) -- (3.3,9.0) (6.7,7.6) -- (6.7,9.0);}
+\DeclareCanvasIcon{beam-pin}{%
+  \draw (5.0,1.0) .. controls (2.8,4.0) and (2.0,5.2) .. (2.0,6.3)
+        .. controls (2.0,10.2) and (8.0,10.2) .. (8.0,6.3)
+        .. controls (8.0,5.2) and (7.2,4.0) .. cycle;
+  \draw (5.0,6.4) circle[radius=1.1];}
+\DeclareCanvasIcon{beam-cube}{%
+  \draw (5.0,9.0) -- (8.6,7.1) -- (8.6,2.9) -- (5.0,1.0) -- (1.4,2.9)
+        -- (1.4,7.1) -- cycle (1.4,7.1) -- (5.0,5.2) -- (8.6,7.1)
+        (5.0,5.2) -- (5.0,1.0);}
+\DeclareCanvasIcon{beam-question}{%
+  \draw (5.0,6.0) circle[x radius=4.0,y radius=3.2];
+  \draw (2.8,3.3) -- (2.0,1.0) -- (4.8,2.8);
+  \draw (3.9,6.9) .. controls (3.9,8.4) and (6.3,8.4) .. (6.2,7.0)
+        .. controls (6.1,6.0) and (5.0,6.1) .. (5.0,5.0);
+  \fill (5.0,3.9) circle[radius=0.4];}
+\DeclareCanvasPalette{beam}{default}{%
+  \CanvasSlotHTML{1}{FFFFFF}{000000}\CanvasColor{line}{black}}
+\DeclareCanvasLayout{beam}{original}{100}{60}{%
+  \CanvasFrame{5}{3}%
+  \expandafter\def\csname cnv@f@svo\endcsname{\CanvasKeyValue{svo}}%
+  \CanvasName{0}{0}{19}{4.6}%
+  \CanvasField{19}{0}{29}{4.6}{event}{title}%
+  \CanvasField{48}{0}{32}{4.6}{svo}{svo}%
+  \CanvasField{80}{0}{20}{4.6}{authordate}{author}%
+  \pgfmathsetmacro\ckH{\CanvasBottom-\CanvasTop}%
+  \pgfmathsetmacro\ckYa{\CanvasTop+.25*\ckH}%
+  \pgfmathsetmacro\ckYm{\CanvasTop+.5*\ckH}%
+  \pgfmathsetmacro\ckYb{\CanvasTop+.75*\ckH}%
+  \pgfmathsetmacro\ckQ{.25*\ckH}\pgfmathsetmacro\ckHalf{.5*\ckH}%
+  \CanvasRegion[icon=beam-calendar]{when}{0}{\CanvasTop}{33.3}{\ckHalf}{1}%
+  \CanvasRegion[icon=beam-pin]{where}{0}{\ckYm}{33.3}{\ckHalf}{1}%
+  \CanvasRegion[icon=gears]{how}{33.3}{\CanvasTop}{33.4}{\ckQ}{1}%
+  \CanvasRegion[icon=chart]{howmany}{33.3}{\ckYa}{33.4}{\ckHalf}{1}%
+  \CanvasRegion[icon=beam-question]{why}{33.3}{\ckYb}{33.4}{\ckQ}{1}%
+  \CanvasRegion[icon=users]{who}{66.7}{\CanvasTop}{33.3}{\ckHalf}{1}%
+  \CanvasRegion[icon=beam-cube]{what}{66.7}{\ckYm}{33.3}{\ckHalf}{1}%
+  \CanvasFooter}
+\DeclareCanvasVariantAlias{beam}{default,standard}{original}
+\CanvasGeometry{beam}{a4}{gw=100,gh=68.6}
+\CanvasGeometry{beam}{letter}{gw=100,gh=75.5,font=1.05}
+%</beam>
+%    \end{macrocode}
+%
 % \subsection{Project Model Canvas}
 % The layout follows the template of Jos\'e Finocchio J\'unior as printed in
 % the PM~Canvas work instruction of the Government of Goi\'as (2018): five
@@ -5523,6 +5606,18 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 % Project Model Canvas (labels translated; Portuguese labels as printed on
 % the template).
 %    \begin{macrocode}
+\DeclareCanvasLabels{beam}{en}{name=BEAM Canvas,
+  credit={BEAM Canvas by Lawrence Corr (modelstorming.com), CC BY-SA 4.0; inspired by the Business Model Canvas},
+  event=Event / Title,svo=Subject Verb Object,authordate={Author(s), date/version},
+  when={When},where={Where},how={How},howmany={How Many},why={Why},who={Who},what={What}}
+\DeclareCanvasGuides{beam}{en}{
+  when={When does it happen? What other related dates or times are known or fixed at this time?},
+  where={Where does it happen? Where does it refer to?},
+  how={How (exactly) does it happen? How do we know it happened? How do we uniquely identify each event?},
+  howmany={How many or how much is involved? How long does it take?},
+  why={Why does it happen? Why do quantities vary?},
+  who={Who does what? How do we organize them? How do they change? Who else is involved?},
+  what={What is involved or used? How are they organized? How do they change?}}
 \DeclareCanvasLabels{pmc}{en}{name=Project Model Canvas,
   credit={Project Model Canvas by Jos\'e Finocchio J\'unior (pmcanvas.com.br,
     2013), distributed under a Creative Commons licence},
@@ -5839,6 +5934,18 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
   weaknesses={O que fazemos mal? O que nos falta?},
   opportunities={Que tend\^encias ou aberturas podemos usar?},
   threats={O que pode nos prejudicar: concorrentes, regras, mudan\c{c}as?}}
+\DeclareCanvasLabels{beam}{pt}{name=BEAM Canvas,
+  credit={BEAM Canvas, de Lawrence Corr (modelstorming.com), CC BY-SA 4.0; inspirado no Business Model Canvas},
+  event=Evento / T\'{\i}tulo,svo=Sujeito Verbo Objeto,authordate={Autor(es), data/vers\~ao},
+  when={Quando},where={Onde},how={Como},howmany={Quanto},why={Por qu\^e},who={Quem},what={O qu\^e}}
+\DeclareCanvasGuides{beam}{pt}{
+  when={Quando acontece? Que outras datas ou hor\'arios s\~ao conhecidos ou fixos neste momento?},
+  where={Onde acontece? A que lugar se refere?},
+  how={Como (exatamente) acontece? Como sabemos que aconteceu? Como identificamos cada evento?},
+  howmany={Quantos ou quanto est\~ao envolvidos? Quanto tempo leva?},
+  why={Por que acontece? Por que as quantidades variam?},
+  who={Quem faz o qu\^e? Como os organizamos? Como mudam? Quem mais est\'a envolvido?},
+  what={O que est\'a envolvido ou \'e usado? Como se organizam? Como mudam?}}
 \DeclareCanvasLabels{pmc}{pt}{name=Project Model Canvas,
   credit={Project Model Canvas de Jos\'e Finocchio J\'unior
     (pmcanvas.com.br, 2013), distribu\'{\i}do sob licen\c{c}a Creative
@@ -5889,7 +5996,7 @@ In \emph{Proceedings of the 27th Workshop on Requirements Engineering (WER
 Planning canvases drawn with TikZ: the Business Model Canvas, the Value
 Proposition Canvas, the Lean Canvas, the Empathy Map, the Customer Journey
 Map, SWOT/TOWS, the Project Model Canvas, the Software Project Canvas and
-others, filled from cards written in the LaTeX source. A canvas fills a
+the BEAM Canvas, others, filled from cards written in the LaTeX source. A canvas fills a
 landscape page of its own, tuned for A4 or US Letter, or sits inline in a
 minipage, a figure or a table cell.
 
@@ -5906,7 +6013,7 @@ minipage, a figure or a table cell.
 
 ## Features
 
-- Thirteen canvases, each with its own environment and variants, each in a
+- Fourteen canvases, each with its own environment and variants, each in a
   file of its own (`canvaskit-<name>.def`) read when first used.
 - Page mode: the canvas gets a landscape page with 10 mm margins; in a
   portrait document the page is turned (`/Rotate 90`), as with pdflscape.
@@ -5939,6 +6046,7 @@ minipage, a figure or a table cell.
 | `journeymap`  | Customer Journey Map           | common service-design format             | generic format        |
 | `swot`        | SWOT / FOFA, TOWS              | 1960s practice; TOWS by H. Weihrich (1982) | public-domain technique |
 | `pmcanvas`    | Project Model Canvas           | José Finocchio Júnior                    | "a Creative Commons licence", version not stated; drawn with credit |
+| `beamcanvas`  | BEAM Canvas                    | Lawrence Corr (modelstorming.com)        | CC BY-SA 4.0          |
 | `spc`         | Software Project Canvas        | Geraldo Xexéo; design by Yasmin Lima     | CC BY-SA 4.0          |
 | `dwcanvas`    | Data Warehouse Project Canvas  | Geraldo Xexéo; design by Yasmin Lima     | CC BY-SA 4.0          |
 | `dscanvas`    | Data Science Canvas            | Geraldo Xexéo; design by Yasmin Lima     | CC BY-SA 4.0          |
@@ -6061,6 +6169,7 @@ Environment & Canvas & Variants\\
 \verb|journeymap| & Customer Journey Map & \canvasvariants{cjm}\\
 \verb|swot| & SWOT / TOWS & \canvasvariants{swot}\\
 \verb|pmcanvas| & Project Model Canvas & \canvasvariants{pmc}\\
+\verb|beamcanvas| & BEAM Canvas & \canvasvariants{beam}\\
 \verb|spc| & Software Project Canvas & \canvasvariants{spc}\\
 \verb|dwcanvas| & Data Warehouse Project Canvas & \canvasvariants{dw}\\
 \verb|dscanvas| & Data Science Canvas & \canvasvariants{ds}\\
@@ -6233,6 +6342,7 @@ Ambiente & Canvas & Variantes\\
 \verb|journeymap| & Mapa da Jornada do Cliente & \canvasvariants{cjm}\\
 \verb|swot| & FOFA (SWOT) / TOWS & \canvasvariants{swot}\\
 \verb|pmcanvas| & Project Model Canvas & \canvasvariants{pmc}\\
+\verb|beamcanvas| & BEAM Canvas & \canvasvariants{beam}\\
 \verb|spc| & Software Project Canvas & \canvasvariants{spc}\\
 \verb|dwcanvas| & Data Warehouse Project Canvas & \canvasvariants{dw}\\
 \verb|dscanvas| & Data Science Canvas & \canvasvariants{ds}\\
@@ -6795,6 +6905,7 @@ Tipo & Ambiente & Canvas & Variantes\\
 |cjm| & |journeymap|\SpecialEnvIndex{journeymap} & Customer Journey Map & \canvasvariants{cjm}\\
 |swot| & |swot|\SpecialEnvIndex{swot} & SWOT (FOFA) & \canvasvariants{swot}\\
 |pmc| & |pmcanvas|\SpecialEnvIndex{pmcanvas} & Project Model Canvas & \canvasvariants{pmc}\\
+|beam| & |beamcanvas|\SpecialEnvIndex{beamcanvas} & BEAM Canvas & \canvasvariants{beam}\\
 |team| & |teamcanvas|\SpecialEnvIndex{teamcanvas} & Team Canvas (exemplo) & \canvasvariants{team}\\
 \end{longtable}
 \endgroup
@@ -7537,6 +7648,24 @@ estrat\'egia SO, WO, ST e WT.
   \card{ameacas}{Cortes de verba}
   \card{st}{Parcerias para manter o acervo}
 \end{swot}
+
+\subsection{BEAM Canvas}\label{sec:beam}
+O canvas de Lawrence Corr para \emph{Business Event Analysis and Modeling} (CC BY-SA 4.0) pergunta os sete Ws de um evento de neg\'ocio. A chave |svo| preenche o campo ``Sujeito Verbo Objeto'', |title| o evento e |author| os autores e a vers\~ao.
+
+\begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+\toprule Identificador & Ingl\^es & Portugu\^es & Apelidos\\
+\midrule\endhead
+\canvasregionrows{beam}
+\bottomrule
+\end{longtable}
+
+\begin{beamcanvas}[inline,lang=pt,title=Cliente pede produto,svo=Cliente pede Produto]
+  \card{quando}{Data e hora do pedido}
+  \card{quem}{Cliente}
+  \card{oque}{Produto}
+  \card{quanto}{Quantidade, receita}
+\end{beamcanvas}
+
 
 \subsection{Project Model Canvas}\label{sec:pmc}
 
@@ -8421,6 +8550,24 @@ colour, theme and language options.
 \begin{teamcanvas}[variant=workshop,lang=pt,title=Equipe Sokrates]
   \card{proposito}{Ensinar com IA de forma respons\'avel}
 \end{teamcanvas}
+\begin{beamcanvas}[title=Customer orders product,svo=Customer orders Product,author={A. Silva, 2026-12-21}]
+  \card{when}{Order date and time}
+  \card{where}{Web store}
+  \card{how}{Order number}
+  \card{howmany}{Quantity, revenue, discount}
+  \card{why}{Promotion}
+  \card{who}{Customer}
+  \card{what}{Product}
+\end{beamcanvas}
+\begin{beamcanvas}[title=Customer orders product,svo=Customer orders Product,author={A. Silva, 2026-12-21}]
+  \card{when}{Order date and time}
+  \card{where}{Web store}
+  \card{how}{Order number}
+  \card{howmany}{Quantity, revenue, discount}
+  \card{why}{Promotion}
+  \card{who}{Customer}
+  \card{what}{Product}
+\end{beamcanvas}
 \end{document}
 %CNVEXBODYEND
 %</examplesa4|examplesletter>
@@ -8451,6 +8598,7 @@ their own licences; see the manual, canvaskit.pdf.
   \file{canvaskit-cjm.def}{\from{canvaskit.dtx}{cjm}}
   \file{canvaskit-swot.def}{\from{canvaskit.dtx}{swot}}
   \file{canvaskit-pmc.def}{\from{canvaskit.dtx}{pmc}}
+  \file{canvaskit-beam.def}{\from{canvaskit.dtx}{beam}}
   \file{canvaskit-team.def}{\from{canvaskit.dtx}{team}}
   \file{canvaskit-en.ldf}{\from{canvaskit.dtx}{en}}
   \file{canvaskit-pt.ldf}{\from{canvaskit.dtx}{pt}}}

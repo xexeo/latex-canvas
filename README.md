@@ -6,7 +6,7 @@
 Planning canvases drawn with TikZ: the Business Model Canvas, the Value
 Proposition Canvas, the Lean Canvas, the Empathy Map, the Customer Journey
 Map, SWOT/TOWS, the Project Model Canvas, the Software Project Canvas and
-others, filled from cards written in the LaTeX source. A canvas fills a
+the BEAM Canvas, others, filled from cards written in the LaTeX source. A canvas fills a
 landscape page of its own, tuned for A4 or US Letter, or sits inline in a
 minipage, a figure or a table cell.
 
@@ -23,7 +23,7 @@ minipage, a figure or a table cell.
 
 ## Features
 
-- Thirteen canvases, each with its own environment and variants, each in a
+- Fourteen canvases, each with its own environment and variants, each in a
   file of its own (`canvaskit-<name>.def`) read when first used.
 - Page mode: the canvas gets a landscape page with 10 mm margins; in a
   portrait document the page is turned (`/Rotate 90`), as with pdflscape.
@@ -56,6 +56,7 @@ minipage, a figure or a table cell.
 | `journeymap`  | Customer Journey Map           | common service-design format             | generic format        |
 | `swot`        | SWOT / FOFA, TOWS              | 1960s practice; TOWS by H. Weihrich (1982) | public-domain technique |
 | `pmcanvas`    | Project Model Canvas           | Jos^^c3^^a9 Finocchio J^^c3^^banior                    | "a Creative Commons licence", version not stated; drawn with credit |
+| `beamcanvas`  | BEAM Canvas                    | Lawrence Corr (modelstorming.com)        | CC BY-SA 4.0          |
 | `spc`         | Software Project Canvas        | Geraldo Xex^^c3^^a9o; design by Yasmin Lima     | CC BY-SA 4.0          |
 | `dwcanvas`    | Data Warehouse Project Canvas  | Geraldo Xex^^c3^^a9o; design by Yasmin Lima     | CC BY-SA 4.0          |
 | `dscanvas`    | Data Science Canvas            | Geraldo Xex^^c3^^a9o; design by Yasmin Lima     | CC BY-SA 4.0          |

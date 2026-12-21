@@ -293,6 +293,18 @@
   weaknesses={O que fazemos mal? O que nos falta?},
   opportunities={Que tend\^encias ou aberturas podemos usar?},
   threats={O que pode nos prejudicar: concorrentes, regras, mudan\c{c}as?}}
+\DeclareCanvasLabels{beam}{pt}{name=BEAM Canvas,
+  credit={BEAM Canvas, de Lawrence Corr (modelstorming.com), CC BY-SA 4.0; inspirado no Business Model Canvas},
+  event=Evento / T\'{\i}tulo,svo=Sujeito Verbo Objeto,authordate={Autor(es), data/vers\~ao},
+  when={Quando},where={Onde},how={Como},howmany={Quanto},why={Por qu\^e},who={Quem},what={O qu\^e}}
+\DeclareCanvasGuides{beam}{pt}{
+  when={Quando acontece? Que outras datas ou hor\'arios s\~ao conhecidos ou fixos neste momento?},
+  where={Onde acontece? A que lugar se refere?},
+  how={Como (exatamente) acontece? Como sabemos que aconteceu? Como identificamos cada evento?},
+  howmany={Quantos ou quanto est\~ao envolvidos? Quanto tempo leva?},
+  why={Por que acontece? Por que as quantidades variam?},
+  who={Quem faz o qu\^e? Como os organizamos? Como mudam? Quem mais est\'a envolvido?},
+  what={O que est\'a envolvido ou \'e usado? Como se organizam? Como mudam?}}
 \DeclareCanvasLabels{pmc}{pt}{name=Project Model Canvas,
   credit={Project Model Canvas de Jos\'e Finocchio J\'unior
     (pmcanvas.com.br, 2013), distribu\'{\i}do sob licen\c{c}a Creative

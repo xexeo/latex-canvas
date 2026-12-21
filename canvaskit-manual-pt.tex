@@ -429,6 +429,7 @@ Tipo & Ambiente & Canvas & Variantes\\
 |cjm| & |journeymap|\SpecialEnvIndex{journeymap} & Customer Journey Map & \canvasvariants{cjm}\\
 |swot| & |swot|\SpecialEnvIndex{swot} & SWOT (FOFA) & \canvasvariants{swot}\\
 |pmc| & |pmcanvas|\SpecialEnvIndex{pmcanvas} & Project Model Canvas & \canvasvariants{pmc}\\
+|beam| & |beamcanvas|\SpecialEnvIndex{beamcanvas} & BEAM Canvas & \canvasvariants{beam}\\
 |team| & |teamcanvas|\SpecialEnvIndex{teamcanvas} & Team Canvas (exemplo) & \canvasvariants{team}\\
 \end{longtable}
 \endgroup
@@ -1171,6 +1172,24 @@ estrat\'egia SO, WO, ST e WT.
   \card{ameacas}{Cortes de verba}
   \card{st}{Parcerias para manter o acervo}
 \end{swot}
+
+\subsection{BEAM Canvas}\label{sec:beam}
+O canvas de Lawrence Corr para \emph{Business Event Analysis and Modeling} (CC BY-SA 4.0) pergunta os sete Ws de um evento de neg\'ocio. A chave |svo| preenche o campo ``Sujeito Verbo Objeto'', |title| o evento e |author| os autores e a vers\~ao.
+
+\begin{longtable}{@{}L{27mm}L{36mm}L{36mm}L{43mm}@{}}
+\toprule Identificador & Ingl\^es & Portugu\^es & Apelidos\\
+\midrule\endhead
+\canvasregionrows{beam}
+\bottomrule
+\end{longtable}
+
+\begin{beamcanvas}[inline,lang=pt,title=Cliente pede produto,svo=Cliente pede Produto]
+  \card{quando}{Data e hora do pedido}
+  \card{quem}{Cliente}
+  \card{oque}{Produto}
+  \card{quanto}{Quantidade, receita}
+\end{beamcanvas}
+
 
 \subsection{Project Model Canvas}\label{sec:pmc}
 

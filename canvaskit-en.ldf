@@ -274,6 +274,18 @@
   weaknesses={What do we do badly? What do we lack?},
   opportunities={Which trends or openings can we use?},
   threats={What could harm us: competitors, rules, changes?}}
+\DeclareCanvasLabels{beam}{en}{name=BEAM Canvas,
+  credit={BEAM Canvas by Lawrence Corr (modelstorming.com), CC BY-SA 4.0; inspired by the Business Model Canvas},
+  event=Event / Title,svo=Subject Verb Object,authordate={Author(s), date/version},
+  when={When},where={Where},how={How},howmany={How Many},why={Why},who={Who},what={What}}
+\DeclareCanvasGuides{beam}{en}{
+  when={When does it happen? What other related dates or times are known or fixed at this time?},
+  where={Where does it happen? Where does it refer to?},
+  how={How (exactly) does it happen? How do we know it happened? How do we uniquely identify each event?},
+  howmany={How many or how much is involved? How long does it take?},
+  why={Why does it happen? Why do quantities vary?},
+  who={Who does what? How do we organize them? How do they change? Who else is involved?},
+  what={What is involved or used? How are they organized? How do they change?}}
 \DeclareCanvasLabels{pmc}{en}{name=Project Model Canvas,
   credit={Project Model Canvas by Jos\'e Finocchio J\'unior (pmcanvas.com.br,
     2013), distributed under a Creative Commons licence},
